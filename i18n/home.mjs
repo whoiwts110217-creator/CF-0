@@ -262,6 +262,11 @@ export const COPY = {
     "fr": "Centre de contrôle",
     "pt": "Central de controle"
   },
+  "Focus workspace": {
+    "es": "Espacio de concentración",
+    "fr": "Espace de concentration",
+    "pt": "Espaço de foco"
+  },
   "Master Prompt": {
     "es": "Instrucciones principales",
     "fr": "Instructions principales",
