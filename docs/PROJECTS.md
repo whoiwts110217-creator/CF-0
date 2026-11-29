@@ -21,6 +21,23 @@
 
 **Shared objective:** reliable automation → owner-directed priorities → legitimate income → parallel creative and research projects, supporting sustainable generational wealth. The creative and business workstreams remain distinct while sharing the overall execution and evidence system.
 
+## November 29, 2026 — repository and Spider family reconciliation
+
+This dated navigation correction reflects the current owner-directed classification and the inspected GitHub source. Caveman Focus is the umbrella; CF-0 is the foundational research and continuity branch, also retaining its existing operational relay, CF-200 registry and shared infrastructure. This classification is not a claim about legal entities or a migration of source.
+
+| Repository / workstream | Role and preserved source |
+| --- | --- |
+| [CF-0](https://github.com/whoiwts110217-creator/CF-0) | Research, method, continuity, shared operating infrastructure and historical evidence. |
+| [CF-1](https://github.com/whoiwts110217-creator/CF-1) | Intentional CF-0 backup clone, not a competing research project. Both main refs resolved to `e958b410eb1f6300a79350f7b98f3bfd5e1d4b03` at inspection. Preserve separately; ongoing synchronization or independent disaster recovery is not established. |
+| [Spider](https://github.com/whoiwts110217-creator/spider) / CF-SPIDER-001 | Dedicated operational automation project family. Source snapshot [76ca3b0](https://github.com/whoiwts110217-creator/spider/tree/76ca3b0f507722f3f145cfd990801f438a631ba6) contains the Chrome extension, Python helper, skills, Silk ledger, SPHERE, MILLENNIUM, LEGO, Workbench and tests. |
+| [Archived desktop Spider](../archive/spider-desktop/README.md), [Spider puzzle](../archive/spider-puzzle/README.md), [Link Vault](../archive/link-vault/README.md) | Historical implementations and related navigation/tooling; link to the Spider family without treating them as byte-identical, superseded in every capability, or safe to delete. |
+| [Sphere site](https://github.com/whoiwts110217-creator/sphere-site) | Separate public visualization repository, linked to Spider's SPHERE subsystem. Cross-repository runtime synchronization remains to be verified. |
+| [Caveman Focus site](https://github.com/whoiwts110217-creator/cavemanfocus-site) | Separate public umbrella website repository, not the CF-0 research source itself. |
+
+Keep the distinct [Spider/Sphere historical project contract](SPIDER_SPHERE_PROJECT_CHAT_PROMPT.md), CF-200 Mission Control, AUTO-08, and public relay identities. They may share dependencies or capabilities but must not be silently merged into the active extension. Keep private releases private. Source presence does not establish current installed version, Windows operation, or feature parity.
+
+**Evidence and next action:** current CF-0/CF-1 Git refs and recursive source trees matched at inspection; the separate Spider tree was inspected. The next step is a source-level capability comparison between the dedicated Spider repository and its historical implementations, identifying unique functionality, regressions and reusable adapters before any migration. This navigation-only correction does not modify code, schedules, registry status, archive contents, or CF-1. The original approximately 37-project inventory remains unrecovered. Rollback: revert this index addition while preserving the Git history.
+
 ## CF-200 archive and method acceptance map (public source grades)
 
 **Scope:** A source-linked map of already published project families, not proof of complete historical recovery, private archive access, a production device, or a source-level research result. This index fulfills a *public navigation* requirement only. Source presence does not by itself change any CF-200 work-order status; the registry, per-task evidence, and CI must still be reconciled.
