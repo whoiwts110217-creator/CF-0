@@ -120,8 +120,15 @@ jobs:
           node --check focus/sample.mjs
           node --check focus/audio.mjs
           node --check focus/characters.mjs
+          node --check focus/world.mjs
+          node --check focus/crew.mjs
+          node --check focus/sandbox.mjs
+          node --check focus/cf0.mjs
+          node --check focus/render.mjs
+          node --check focus/ledger.mjs
+          node --check focus/game.mjs
           node --check focus/app.mjs
-          node --test focus/tests/core.test.mjs
+          node --test focus/tests/*.mjs
       - name: Test Spider Millennium Puzzle manual mobile workbench
         run: node --test archive/spider-puzzle/test_workbench.mjs archive/spider-puzzle/test_full.mjs archive/spider-puzzle/test_lab.mjs
       - name: Test the assembled Spider package
@@ -160,7 +167,7 @@ jobs:
           cp docs/spider-puzzle/index.html _site/spider-puzzle/atlas.html
           cp docs/spider/SPIDER_MILLENNIUM_PUZZLE_OWNER_INTENT_ALIASES_V1.json _site/spider-puzzle/owner-aliases.json
           mkdir -p _site/focus
-          cp focus/index.html focus/styles.css focus/app.mjs focus/core.mjs focus/store.mjs focus/sample.mjs focus/audio.mjs focus/characters.mjs _site/focus/
+          cp focus/index.html focus/camp.css focus/styles.css focus/app.mjs focus/core.mjs focus/store.mjs focus/sample.mjs focus/audio.mjs focus/characters.mjs focus/world.mjs focus/crew.mjs focus/sandbox.mjs focus/cf0.mjs focus/render.mjs focus/ledger.mjs focus/game.mjs _site/focus/
           mkdir -p _site/dreamkiller
           cp -R archive/concepts/dreamkiller/iphone-emu/site/. _site/dreamkiller/
           cp archive/concepts/dreamkiller/rom_v0_2/dreamkiller_road_v0_2.gb _site/dreamkiller/road-v02.gb

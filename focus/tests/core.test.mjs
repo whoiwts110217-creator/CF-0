@@ -292,7 +292,8 @@ test("break completion keeps the task and offers a return to focus", () => {
 test("focus people are the Dreamkiller pixels, not new drawings", () => {
   const art = readFileSync(new URL("../../archive/concepts/dreamkiller/rom_v0_2/art.py", import.meta.url), "utf8");
   for (const [name, rows] of Object.entries(TILES)) {
-    const block = art.slice(art.indexOf(`'${name}':[`));
+    const at = art.indexOf(`'${name}'`);
+    const block = art.slice(at, at + 500);
     for (const row of rows) assert.ok(block.includes(`'${row}'`), `${name} missing ${row}`);
   }
   const idle = layoutCast("idle", "idle");
@@ -300,23 +301,15 @@ test("focus people are the Dreamkiller pixels, not new drawings", () => {
   assert.notDeepEqual(heroTiles("idle"), heroTiles("walk"));
   assert.notDeepEqual(idle.dots, walking.dots);
   assert.deepEqual(layoutCast("complete", "idle").placed.map((piece) => piece.id), ["wayfarer", "pip", "player", "shade"]);
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="sidebar-cast"/);
-  assert.match(html, /id="header-cast"/);
 });
 
-test("the page is a static workspace with the timer, views, and no new framework", () => {
+test("the camp page is the game and the ledger is the plain list", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
-  for (const id of ["sidebar", "view", "search", "notifications", "session-chip", "timer-live", "status-live"]) {
-    assert.match(html, new RegExp(`id="${id}"`));
-  }
-  for (const view of ["Today", "Tasks", "Focus", "Projects", "Schedule", "Notes", "Statistics", "Settings"]) {
-    assert.match(html, new RegExp(view));
-  }
-  assert.match(html, /type="module" src="\.\/app\.mjs"/);
+  const css = readFileSync(new URL("../camp.css", import.meta.url), "utf8");
+  for (const id of ["camp", "ledger", "status-live", "timer-live", "pad"]) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(html, /Ledger/);
+  assert.match(html, /type="module" src="\.\/game\.mjs"/);
   assert.doesNotMatch(html, /react|tailwind|cdn\.|jquery/i);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.equal(canUseAudio({}), false);
 });
