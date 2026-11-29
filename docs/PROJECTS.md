@@ -36,7 +36,9 @@ This dated navigation correction reflects the current owner-directed classificat
 
 Keep the distinct [Spider/Sphere historical project contract](SPIDER_SPHERE_PROJECT_CHAT_PROMPT.md), CF-200 Mission Control, AUTO-08, and public relay identities. They may share dependencies or capabilities but must not be silently merged into the active extension. Keep private releases private. Source presence does not establish current installed version, Windows operation, or feature parity.
 
-**Evidence and next action:** current CF-0/CF-1 Git refs and recursive source trees matched at inspection; the separate Spider tree was inspected. The next step is a source-level capability comparison between the dedicated Spider repository and its historical implementations, identifying unique functionality, regressions and reusable adapters before any migration. This navigation-only correction does not modify code, schedules, registry status, archive contents, or CF-1. The original approximately 37-project inventory remains unrecovered. Rollback: revert this index addition while preserving the Git history.
+**Evidence and next action:** current CF-0/CF-1 Git refs and recursive source trees matched at inspection; the separate Spider tree was inspected. The historical-to-current capability comparison below is preserved for reference. The active Spider Cloud line is the engineering focus; earlier implementations are archived, not migration targets. This navigation-only correction does not modify code, schedules, registry status, archive contents, or CF-1. The original approximately 37-project inventory remains unrecovered. Rollback: revert this index addition while preserving the Git history.
+
+**Owner classification update (November 29):** Spider Cloud 2.6.1 and newer is the active development line. Earlier and parallel Spider desktop, unified and puzzle projects are historical, regardless of independent version numbering. Find them through the [single Spider archive entry point](../archive/spider/README.md). Do not continue developing or automatically merge archived implementations; preserve existing source paths and website dependencies. The following crosswalk is retained as historical inspection evidence and a reference for the active line, not a mandate to revive old projects.
 
 ### Spider family capability crosswalk — first source inspection, November 29
 
@@ -56,7 +58,7 @@ Compare the historical [desktop architecture](../archive/spider-desktop/ARCHITEC
 2. The current browser drag implementation releases after the movement loop without a finally cleanup. The archived Hands review independently reproduced a related interrupted-drag defect in different code. Test injected movement failure and safe release; never auto-run the archived Windows patch against an installed system.
 3. The current Python desktop click maps every non-right button to left; reject unsupported values before movement or clicks. Targeted typing checks initial focus, but final foreground reporting is after typing; evaluate immediate pre-action focus checks and failure injection separately. This is not a reproduced physical incident.
 
-Next: reproduce these risks with isolated mocks and, where appropriate, an actual browser fixture; repair in a separate Spider review branch only after preserving ledger semantics and owner controls. No live desktop actions, new capabilities, registry promotions or private data publication occurred during this inspection.
+Next for the active line: reproduce its source risks with isolated mocks and, where appropriate, an actual browser fixture; repair in a separate Spider review branch only after preserving ledger semantics and owner controls. Historical defects remain archived evidence. No live desktop actions, new capabilities, registry promotions or private data publication occurred during this inspection.
 
 ## CF-200 archive and method acceptance map (public source grades)
 
