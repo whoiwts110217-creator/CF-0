@@ -14,7 +14,10 @@
 <div id="storage-banner" class="banner" hidden></div>
 <div class="app">
   <aside id="sidebar" class="sidebar" aria-label="Workspace">
-    <a class="wordmark" href="#/focus">Caveman <span>Focus</span></a>
+    <div class="brand-row">
+      <div id="sidebar-cast" class="cast cast-side"></div>
+      <a class="wordmark" href="#/focus">Caveman <span>Focus</span></a>
+    </div>
     <nav class="side-nav" aria-label="Views">
       <a href="#/today">Today</a>
       <a href="#/tasks">Tasks</a>
@@ -39,7 +42,10 @@
       <button type="button" id="menu-button" class="btn secondary" data-action="toggle-menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
       <div class="title-block">
         <p id="today-date" class="eyebrow"></p>
-        <h1 id="view-title">Focus</h1>
+        <div class="title-row">
+          <h1 id="view-title">Focus</h1>
+          <div id="header-cast" class="cast cast-sm"></div>
+        </div>
       </div>
       <div class="tools">
         <form id="search-form" class="search-form" role="search">

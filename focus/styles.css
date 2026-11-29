@@ -117,6 +117,12 @@ a { color: inherit; }
   flex-direction: column;
   gap: 18px;
 }
+.brand-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.title-row { display: flex; align-items: flex-end; gap: 10px; }
+.cast svg { display: block; height: 64px; width: auto; shape-rendering: crispEdges; }
+.cast-sm svg { height: 36px; }
+.cast-side svg { height: 48px; }
+.cast-lg svg { height: 104px; }
 .wordmark {
   font-family: var(--serif);
   font-size: 1.35rem;
@@ -389,6 +395,7 @@ body.focus-mode .focus-layout { width: min(760px, 100%); margin: 0 auto; }
   main { padding: 8px 14px 24px; }
   .workspace { padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
   .timer-face { width: min(200px, 62vw); }
+  .cast-lg svg { height: 72px; }
   .timer-card { padding: 14px 12px; }
   .panel, .card, .task-card { padding: 14px; }
   .stat { padding: 8px 10px; }

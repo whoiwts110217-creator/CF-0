@@ -15,6 +15,7 @@ import {
 import { browserStore, loadState, memoryStore, saveState } from "../store.mjs";
 import { sampleWorkspace } from "../sample.mjs";
 import { canUseAudio } from "../audio.mjs";
+import { TILES, heroTiles, layoutCast } from "../characters.mjs";
 
 const NOW = new Date(2026, 10, 29, 15, 0, 0, 0).getTime();
 const minute = 60000;
@@ -286,6 +287,22 @@ test("break completion keeps the task and offers a return to focus", () => {
   const extended = chooseNext(done.state, "extend", NOW + 5 * minute, ctx);
   assert.equal(extended.state.timer.mode, "short");
   assert.equal(extended.state.timer.status, "running");
+});
+
+test("focus people are the Dreamkiller pixels, not new drawings", () => {
+  const art = readFileSync(new URL("../../archive/concepts/dreamkiller/rom_v0_2/art.py", import.meta.url), "utf8");
+  for (const [name, rows] of Object.entries(TILES)) {
+    const block = art.slice(art.indexOf(`'${name}':[`));
+    for (const row of rows) assert.ok(block.includes(`'${row}'`), `${name} missing ${row}`);
+  }
+  const idle = layoutCast("idle", "idle");
+  const walking = layoutCast("focus", "walk");
+  assert.notDeepEqual(heroTiles("idle"), heroTiles("walk"));
+  assert.notDeepEqual(idle.dots, walking.dots);
+  assert.deepEqual(layoutCast("complete", "idle").placed.map((piece) => piece.id), ["wayfarer", "pip", "player", "shade"]);
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="sidebar-cast"/);
+  assert.match(html, /id="header-cast"/);
 });
 
 test("the page is a static workspace with the timer, views, and no new framework", () => {

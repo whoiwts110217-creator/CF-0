@@ -14,6 +14,7 @@ import {
 import { createAmbient, canUseAudio, playCompletionTone } from "./audio.mjs";
 import { browserStore, loadState, saveState } from "./store.mjs";
 import { sampleWorkspace } from "./sample.mjs";
+import { drawCast, moodForTimer } from "./characters.mjs";
 
 const VIEW_TITLES = {
   today: "Today",
@@ -44,6 +45,7 @@ let noteSaveTimer = 0;
 let dragId = "";
 let ambient = null;
 let lastTimerAnnouncement = "";
+let lastCastKey = "";
 let lastReminderScan = 0;
 let modalResolver = null;
 
@@ -170,6 +172,7 @@ function paintClock(now = Date.now()) {
       chip.classList.remove("is-live");
     }
   }
+  paintCasts(now);
   if (!timer.awaitingChoice) {
     const minute = Math.ceil(remaining / 60000);
     const status = timer.status === "running" ? "running" : timer.status === "paused" ? "paused" : "ready";
@@ -223,8 +226,30 @@ function tick() {
   paintClock(now);
 }
 
+function castNode(mood, frame, className) {
+  const node = h("div", { class: className });
+  node.append(drawCast(document, mood, frame));
+  return node;
+}
+
+function paintCasts(now = Date.now()) {
+  const mood = moodForTimer(state.timer);
+  const reduce = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame = mood === "focus" && !reduce && Math.floor(now / 480) % 2 === 1 ? "walk" : "idle";
+  const key = `${mood}:${frame}`;
+  if (key === lastCastKey && document.querySelector("#sidebar-cast svg")) return;
+  lastCastKey = key;
+  for (const [id, className] of [["sidebar-cast", "cast cast-side"], ["header-cast", "cast cast-sm"], ["timer-cast", "cast cast-lg"]]) {
+    const slot = document.querySelector("#" + id);
+    if (!slot) continue;
+    slot.className = className;
+    slot.replaceChildren(drawCast(document, id === "sidebar-cast" ? "idle" : mood, frame));
+  }
+}
+
 function emptyCopy(title, body, action) {
   return h("div", { class: "empty" }, [
+    castNode("idle", "idle", "cast cast-lg"),
     h("h2", { text: title }),
     h("p", { text: body }),
     action || null,
@@ -435,6 +460,7 @@ function renderFocus() {
           h("p", { class: "timer-mode", text: timer.awaitingChoice ? `${modeLabel(timer.finishedMode)} finished` : modeLabel(timer.mode) }),
         ]),
       ]),
+      h("div", { id: "timer-cast", class: "cast cast-lg" }),
       h("p", { id: "clock-meta", class: "hint", text: "" }),
       h("div", { class: "controls" }, [
         h("button", { type: "button", class: "btn", "data-action": running ? "pause" : "start", text: running ? "Pause" : paused ? "Resume" : "Start" }),
@@ -928,6 +954,7 @@ function render() {
   renderBanner();
   renderNotifications();
   renderSearch();
+  lastCastKey = "";
   paintClock();
 }
 
