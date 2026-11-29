@@ -38,6 +38,26 @@ Keep the distinct [Spider/Sphere historical project contract](SPIDER_SPHERE_PROJ
 
 **Evidence and next action:** current CF-0/CF-1 Git refs and recursive source trees matched at inspection; the separate Spider tree was inspected. The next step is a source-level capability comparison between the dedicated Spider repository and its historical implementations, identifying unique functionality, regressions and reusable adapters before any migration. This navigation-only correction does not modify code, schedules, registry status, archive contents, or CF-1. The original approximately 37-project inventory remains unrecovered. Rollback: revert this index addition while preserving the Git history.
 
+### Spider family capability crosswalk — first source inspection, November 29
+
+Compare the historical [desktop architecture](../archive/spider-desktop/ARCHITECTURE.md), [assembled candidate](../archive/spider-puzzle/README.md) and [Hands review](spider-puzzle/HANDS_REVIEW.md) with the dedicated Spider source at [76ca3b0](https://github.com/whoiwts110217-creator/spider/tree/76ca3b0f507722f3f145cfd990801f438a631ba6). These are source findings, not live Windows acceptance or proof of full feature parity.
+
+| Capability | Current implementation / evidence | Reconciliation decision |
+| --- | --- | --- |
+| Browser and AI operator | [Engine](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/extension/lib/engine.js), [browser actions](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/extension/lib/tab.js) | Keep extension-first browser route; compare older standalone operator as an optional adapter, not a replacement. |
+| Desktop and Python | [Native helper](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/helper/spider_helper.py), [Windows UIA/OCR](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/helper/winui.py) | Source includes focus, typing, keyboard, click, screenshot, UIA and OCR. Preserve older desktop package; independent worker orchestration and standalone feature parity remain unverified. |
+| Skills and learning | [Skills implementation](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/extension/lib/skills.js) | Bundled/imported and learned recipes exist; verify equivalence to historical Skill Forge permission, version, test and rollback contracts rather than assuming it. |
+| Evidence and continuity | [Silk](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/extension/lib/silk.js), [MILLENNIUM](https://github.com/whoiwts110217-creator/spider/blob/76ca3b0f507722f3f145cfd990801f438a631ba6/extension/lib/blocks.js) | Preserve hash-chain format and separate environment evidence grades; do not create a duplicate ledger. |
+| Historical assembled package | 94 complete original files reconstructed; 298 Linux source/synthetic tests reported in the archived README | Retain independently. Historical tests are not current runtime acceptance. Existing isolated Hands repair is not production-integrated. |
+
+**Prioritized source risks (hypotheses until reproduced):**
+
+1. Silk opens IndexedDB once and directly reuses the connection; no version-change/close recovery is visible in the inspected module. Append awaits the add request rather than transaction completion. Test forced connection closure, failed commit, restart, concurrent append and integrity recheck; preserve fail-closed behavior, prohibit blind action replay, and never clear or rewrite the ledger to recover.
+2. The current browser drag implementation releases after the movement loop without a finally cleanup. The archived Hands review independently reproduced a related interrupted-drag defect in different code. Test injected movement failure and safe release; never auto-run the archived Windows patch against an installed system.
+3. The current Python desktop click maps every non-right button to left; reject unsupported values before movement or clicks. Targeted typing checks initial focus, but final foreground reporting is after typing; evaluate immediate pre-action focus checks and failure injection separately. This is not a reproduced physical incident.
+
+Next: reproduce these risks with isolated mocks and, where appropriate, an actual browser fixture; repair in a separate Spider review branch only after preserving ledger semantics and owner controls. No live desktop actions, new capabilities, registry promotions or private data publication occurred during this inspection.
+
 ## CF-200 archive and method acceptance map (public source grades)
 
 **Scope:** A source-linked map of already published project families, not proof of complete historical recovery, private archive access, a production device, or a source-level research result. This index fulfills a *public navigation* requirement only. Source presence does not by itself change any CF-200 work-order status; the registry, per-task evidence, and CI must still be reconciled.
