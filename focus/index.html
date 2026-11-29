@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Caveman Focus is a camp you play. Real CF-0 work shows up as quests, and relay commands are sent only when you arm them.">
+<title>Caveman Focus</title>
+<link rel="stylesheet" href="./camp.css">
+</head>
+<body>
+<a class="skip-link" href="#ledger">Skip to the Ledger</a>
+<canvas id="camp" width="960" height="540" aria-label="The camp. Arrow keys or the pad move the Wayfarer."></canvas>
+<div id="hud">
+  <p id="day-label"></p>
+  <p id="clock-label"></p>
+  <p id="status-live" class="sr-only" aria-live="polite"></p>
+  <p id="timer-live" class="sr-only" aria-live="polite"></p>
+  <div class="hud-actions">
+    <button type="button" id="start-focus" data-action="expedition">Expedition</button>
+    <button type="button" data-action="journal">Journal</button>
+    <button type="button" data-action="ledger">Ledger</button>
+    <button type="button" data-action="map">Regions</button>
+    <button type="button" data-action="bench">Bench</button>
+    <button type="button" data-action="ask">Ask</button>
+  </div>
+</div>
+<div id="pad" aria-label="Move">
+  <button type="button" data-move="0,-1" aria-label="North">N</button>
+  <button type="button" data-move="-1,0" aria-label="West">W</button>
+  <button type="button" data-move="1,0" aria-label="East">E</button>
+  <button type="button" data-move="0,1" aria-label="South">S</button>
+  <button type="button" data-action="use">Use</button>
+</div>
+<div id="panel" hidden></div>
+<section id="ledger" hidden>
+  <h1>Ledger</h1>
+  <p>The same quests, notes, sessions and settings as the camp. This list does not require walking.</p>
+  <div id="ledger-body"></div>
+  <button type="button" data-action="close-ledger">Back to camp</button>
+</section>
+<script type="module" src="./game.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --bg: #101c19;
+  --panel: #1b2a26;
+  --ink: #f6f4eb;
+  --moss: #b5c7be;
+  --lichen: #d4ec91;
+  --line: #3d554b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+body { min-height: 100dvh; overflow: hidden; }
+#camp { display: block; width: 100vw; height: 100dvh; background: #101c19; image-rendering: pixelated; touch-action: none; }
+#hud, #pad, #panel, #ledger { font-size: 0.95rem; }
+#hud {
+  position: fixed; left: 12px; right: 12px; top: 10px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  pointer-events: none;
+}
+#hud button, #pad button, #panel button, #ledger button, #panel input, #panel select, #panel textarea, #ledger input, #ledger select, #ledger textarea {
+  pointer-events: auto; min-height: 44px; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px;
+}
+#hud p { margin: 0; background: #101c19ee; padding: 6px 8px; }
+.hud-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#pad {
+  position: fixed; right: 10px; bottom: 10px; display: none;
+  grid-template-columns: repeat(3, 52px); gap: 6px;
+}
+#panel, #ledger {
+  position: fixed; top: 64px; left: 12px; bottom: 12px; width: min(460px, calc(100% - 24px));
+  overflow: auto; background: #101c19f2; border: 1px solid var(--lichen); padding: 14px;
+}
+#ledger { width: min(720px, calc(100% - 24px)); }
+h1, h2 { font-weight: 650; letter-spacing: -0.03em; }
+.demo { border: 1px solid var(--lichen); padding: 8px; }
+a { color: var(--lichen); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.skip-link { position: absolute; left: 8px; top: -40px; background: var(--lichen); color: #101c19; padding: 8px; z-index: 5; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--lichen); outline-offset: 2px; }
+@media (max-width: 820px) {
+  #pad { display: grid; }
+  #hud { top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

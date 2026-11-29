@@ -21,6 +21,7 @@ ROUTES = {
     "clarity-brief/": "Clarity Brief",
     "clarity-check/": "Clarity Check",
     "link-vault/": "LINK VAULT",
+    "focus/": "Caveman Focus",
 }
 
 
