@@ -11,9 +11,20 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 - Unit tests and a Chromium smoke cover that loop.
 - This ledger names the verified commit, the evidence, and the next step.
 
+## Round 2 checklist
+
+Each line is the owner’s round-2 ask, then whether it is done, and whether a browser session showed it.
+
+1. **Real records.** Done and browser-tested. Invoice lines edit to a real total (qty 2 × 40 = 80, other lines left unpriced, not emailed). The quote form computed material 20, 2 stock units, markup total 23, and “next bar in 8.” A vendor bill “Steel supplier” for 80 showed unpaid 80 and status FLOAT GAP. The board has BACKLOG / NEXT / NOW / DONE, and the day moves cards (the midnight summary reported DONE 390 and NOW 6).
+2. **2026 HD visuals and first-person walk.** Partly done. Orbit and Walk both work. Walk was browser-tested: the button said “Walk mode. WASD moves…”, the view dropped to eye height, and the camera moved from 4.80,4.55 to 4.67,4.42 while W was held. Chairs have legs, monitors have bezels, people sit at desks, and rooms other than the one you are in drop plants and lamps (level of detail). Bloom stays a mild pass. This is still a stylized office, not a photoreal 2026 scene.
+3. **Meetings and the end-of-day summary.** Done and browser-tested. Meeting steps file agenda lines and “Action:” board cards. After 60× crossed midnight, the page showed “Daily summary 2026-12-14” with invoice, quote total 23, payables, board counts, and meeting action counts. It said nothing was emailed.
+4. **Rooms.** Done for four working rooms, architected for 100, browser-tested. The list read “4 loaded / 100”. Quote Calculator swapped the crew and the camera. Vendor Payables, which has no crew file, stayed unloaded and said so. Each loaded agent keeps its own memory namespace and schedule. The other 96 rooms are names only.
+5. **Argue-loop feedback.** Done and browser-tested. Saving “The lamp is too bright” produced a proposal that does not edit the program. Pushing back with “Make it warmer, not just dimmer” replaced the proposal. Accept stored that revision and said the page source was not changed.
+6. **Self-growth.** Done and browser-tested. “Who is on duty” three times queued a shortcut proposal. Approve left “1 local shortcut(s) approved. The program was not changed.”
+
 ## Current verified checkpoint
 
-Commit: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. The previous verified office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
+Commit: filled in after this gap-check commit. The records-and-rooms commit is `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. The first office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
 
 This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
 
@@ -74,4 +85,4 @@ This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (Swi
 
 ## Next executable step
 
-Generate `data/room-005.json` the same way as rooms 001–004 and confirm Vendor Payables loads from its door without resetting Invoice Desk memory. Then add break modes to the focus timer.
+Ship `data/room-005.json` and confirm Vendor Payables loads beside Invoice Desk without clearing that room’s invoice. A photoreal character pass is still open if the stylized crew is not enough.

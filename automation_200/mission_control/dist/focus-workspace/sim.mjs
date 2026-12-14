@@ -2,7 +2,7 @@
 
 import { DAY_MS, MAX_CATCHUP_MS, MINUTE_MS, clampSpeed, dayKeyFromDate, formatClock, lightingForMinute, minuteOfDay, startOfLocalDay } from "./clock.mjs";
 import { emptyQuoteInputs, quoteFromInputs } from "./quote.mjs";
-import { addInvoiceLine, advanceWork, argueFeedback, dailySummary, ensureDraftInvoice, ensureQuote, noteQuoteStep, observeCommand, openMeetingStep, proposeFeedback, reviewProposal, setInvoiceFields } from "./records.mjs";
+import { addInvoiceLine, advanceWork, argueFeedback, dailySummary, ensureDraftInvoice, ensurePayablesSummary, ensureQuote, noteQuoteStep, observeCommand, openMeetingStep, proposeFeedback, reviewProposal, setInvoiceFields } from "./records.mjs";
 import { blockAt, buildDayPlan, insertInterrupt, isOnDuty } from "./schedule.mjs";
 import { indexUtterances, routeCommand } from "./router.mjs";
 import {
@@ -455,6 +455,9 @@ function addBill(state, input, wallNow) {
     sample: false,
     origin: "user",
   });
+  const agent = state.agents.find(person => person.roomId === state.doc.activeRoom) || state.agents[0];
+  item.roomId = agent?.roomId || "room-001";
+  ensurePayablesSummary(state.doc, agent || { id: null, name: "Office", roomId: item.roomId }, dayKey);
   log(state, null, `Added vendor bill “${item.title}”.`, "user");
   return item;
 }

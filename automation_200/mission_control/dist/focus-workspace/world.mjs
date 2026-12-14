@@ -54,7 +54,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     const shell = new THREE.Group();
     shell.name = `room-shell-${slot}`;
     shell.position.x = slot * 24;
-    buildRoom(shell, slot === 0 || quality === "high");
+    buildRoom(shell, slot === 0);
     scene.add(shell);
     shells.push(shell);
   }
@@ -289,12 +289,13 @@ function stepPerson(person, now) {
     person.position.z += dz * 0.06;
     person.rotation.y = Math.atan2(dx, dz);
   }
-  const swing = person.userData.walking ? Math.sin(now * 0.008) * 0.5 : Math.sin(now * 0.002) * 0.04;
-  person.userData.limbs.armL.rotation.x = swing;
-  person.userData.limbs.armR.rotation.x = -swing;
-  person.userData.limbs.legL.rotation.x = -swing * 0.7;
-  person.userData.limbs.legR.rotation.x = swing * 0.7;
-  person.position.y = person.userData.walking ? Math.abs(Math.sin(now * 0.016)) * 0.03 : 0;
+  const swing = person.userData.walking ? Math.sin(now * 0.01) * 0.7 : Math.sin(now * 0.002) * 0.05;
+  const seated = !person.userData.walking && person.userData.station === "desk";
+  person.userData.limbs.armL.rotation.x = seated ? 0.45 : swing;
+  person.userData.limbs.armR.rotation.x = seated ? 0.4 : -swing;
+  person.userData.limbs.legL.rotation.x = seated ? -1.15 : -swing * 0.85;
+  person.userData.limbs.legR.rotation.x = seated ? -1.15 : swing * 0.85;
+  person.position.y = person.userData.walking ? Math.abs(Math.sin(now * 0.02)) * 0.04 : (seated ? -0.1 : 0);
 }
 
 function roomSlot(roomId) {
@@ -320,7 +321,7 @@ function buildHallway(scene, count) {
   }
 }
 
-function buildRoom(scene) {
+function buildRoom(scene, detailed = true) {
   for (const pos of [[-3.2, 2.95, -1.2], [3.2, 2.95, -1.2], [0, 2.95, 2.4]]) {
     const light = new THREE.PointLight(0xffe1b8, 12, 11, 2);
     light.position.set(pos[0], pos[1], pos[2]);
@@ -355,7 +356,7 @@ function buildRoom(scene) {
   rug.userData.decorative = true;
   scene.add(rug);
 
-  DESKS.forEach((desk, index) => addDesk(scene, desk, index, walnut, dark, metal, plant, pot));
+  DESKS.forEach((desk, index) => addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed));
   addCopier(scene, metal, dark);
   addTrash(scene, metal);
   addFridge(scene, metal);
@@ -365,6 +366,7 @@ function buildRoom(scene) {
   addInbox(scene, walnut);
   addFeedback(scene, walnut);
   addPhone(scene, dark);
+  if (!detailed) return;
   for (const spot of [[-6.4, -4.6], [6.2, 2.2], [-2.2, 3.6]]) addPlant(scene, spot[0], spot[1], plant, pot);
   [[-3.2, -1.2], [3.2, -1.2], [0, 2.4]].forEach(pos => {
     const fixture = box(0.7, 0.05, 0.35, trim);
@@ -409,7 +411,7 @@ function addNorthWindows(scene, plaster, glassMat) {
   void openings;
 }
 
-function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
+function addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed = true) {
   const group = new THREE.Group();
   group.position.set(desk.x, 0, desk.z);
   const top = box(1.46, 0.06, 0.72, walnut);
@@ -421,8 +423,10 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
     return mesh;
   };
   const screenMat = new THREE.MeshStandardMaterial({ color: 0x17324a, emissive: 0x1d4e89, emissiveIntensity: 0.7, roughness: 0.35 });
+  const bezel = box(0.74, 0.5, 0.03, dark);
+  bezel.position.set(0, 1.12, -0.3);
   const screen = box(0.66, 0.4, 0.035, screenMat);
-  screen.position.set(0, 1.12, -0.28);
+  screen.position.set(0, 1.12, -0.27);
   screen.name = `screen-${index}`;
   screen.material.map = textTexture(`${index + 1}`, "…", 512, 320, "#d7ecff", "#12324a");
   screen.material.emissiveMap = screen.material.map;
@@ -430,7 +434,7 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
   neck.position.set(0, 0.88, -0.28);
   const keys = box(0.46, 0.025, 0.16, dark);
   keys.position.set(0, 0.785, 0.08);
-  group.add(top, leg(-0.64, -0.28), leg(0.64, -0.28), leg(-0.64, 0.28), leg(0.64, 0.28), screen, neck, keys);
+  group.add(top, leg(-0.64, -0.28), leg(0.64, -0.28), leg(-0.64, 0.28), leg(0.64, 0.28), bezel, screen, neck, keys);
   const chair = new THREE.Group();
   chair.position.set(0, 0, 0.78);
   const seat = box(0.46, 0.06, 0.46, mat(0x3e4650, { roughness: 0.7 }));
@@ -438,6 +442,11 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
   const back = box(0.46, 0.42, 0.05, mat(0x3e4650, { roughness: 0.7 }));
   back.position.set(0, 0.74, 0.2);
   chair.add(seat, back);
+  for (const [x, z] of [[-0.18, -0.16], [0.18, -0.16], [-0.18, 0.16], [0.18, 0.16]]) {
+    const chairLeg = box(0.04, 0.46, 0.04, dark);
+    chairLeg.position.set(x, 0.23, z);
+    chair.add(chairLeg);
+  }
   group.add(chair);
   const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.08, 16), mat(0xf4f1ea, { roughness: 0.4 }));
   mug.position.set(0.52, 0.81, 0.12);
@@ -447,8 +456,8 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
     new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffb45a, emissiveIntensity: 0.9, roughness: 0.35 }),
   );
   lamp.position.set(-0.48, 0.92, -0.05);
-  group.add(mug, lamp);
-  if (index % 2 === 0) {
+  if (detailed) group.add(mug, lamp);
+  if (detailed && index % 2 === 0) {
     const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), plant);
     foliage.position.set(-0.52, 0.9, 0.1);
     const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.06, 10), pot);

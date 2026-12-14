@@ -489,6 +489,10 @@ function paint(force) {
   $("focus-readout").textContent = session
     ? `Focus ${session.status}. ${Math.round(elapsedMs(session, Date.now()) / 1000)}s of ${Math.round(session.plannedMs / 1000)}s. Honest time ignores pauses.`
     : `Honest focus blocks counted: ${office.document().honestCompletions || 0}.`;
+  if (world && document.body.dataset.walk === "true") {
+    const pose = world.cameraPosition();
+    document.body.dataset.cam = `${pose.x.toFixed(2)},${pose.z.toFixed(2)}`;
+  }
   const near = world?.nearest();
   $("interact-prompt").hidden = !near;
   if (near) $("interact-prompt").textContent = `E · ${near.label}`;
@@ -680,8 +684,9 @@ function paintEditor() {
 
 function paintPayables() {
   const host = $("payables-ledger");
-  const bills = office.document().items.filter(item => item.kind === "bill" && item.status === "active");
-  const summary = [...office.document().items].reverse().find(item => item.kind === "payable-summary");
+  const room = office.view().activeRoom;
+  const bills = office.document().items.filter(item => item.kind === "bill" && item.status === "active" && (!item.roomId || item.roomId === room));
+  const summary = office.document().items.find(item => item.kind === "payable-summary" && item.roomId === room);
   host.replaceChildren();
   const note = document.createElement("p");
   note.className = "fine";
@@ -739,7 +744,10 @@ function paintProposals() {
   host.replaceChildren();
   if (!queued.length) {
     const li = document.createElement("li");
-    li.textContent = "No proposals. Ask for the same thing three times and one shows up here.";
+    const approved = office.document().localSkills?.length || 0;
+    li.textContent = approved
+      ? `${approved} local shortcut(s) approved. The program was not changed.`
+      : "No proposals. Ask for the same thing three times and one shows up here.";
     host.append(li);
     return;
   }
