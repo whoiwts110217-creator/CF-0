@@ -13,7 +13,9 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 
 ## Current verified checkpoint
 
-Commit: filled in after the commit that contains the passing tests and the browser pass recorded below.
+Commit: `348108437dbefe9c131fe36d35a401421f4b13e5`
+
+Unit tests (14) and the Chromium smoke passed on that commit. The browser session below was the same tree: night and 10:00 screenshots, then the invoice, copy, trash, undo, and reload checks. A later commit may only update this ledger.
 
 ## Completed, with evidence
 
