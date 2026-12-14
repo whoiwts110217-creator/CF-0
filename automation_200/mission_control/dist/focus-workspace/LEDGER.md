@@ -29,7 +29,7 @@ Each line is one ask from the round-3 message. Status is split into implemented,
    - Still open. There is no tool-gun, no group, and no link. Furniture does not move.
 4. **Filing cabinet.**
    - Implemented. The room has a three-drawer cabinet. The inbox panel lists drawers (Master Records, Working Documents) and the station each card was placed on. A paper stack appears on the cabinet when a card’s station is the cabinet.
-   - Tested. After the File drop, the panel read “Master Records · 1” and the status line named that invoice. Clicking the cabinet in the room reports how many cards are in it.
+   - Tested. After the File drop, the panel read “Master Records · 1” and the status line named that invoice. Rays that hit the cabinet geometry filed the same card under Master Records.
    - Still open. Drawers do not animate. The paper stack is a count, not a labeled folder.
 5. **Breaks, streaks, and the stats wall.**
    - Implemented. 5 minute and 15 minute breaks use the focus timer with `mode: "break"`. A break cannot count as an honest block and cannot extend a streak. A streak is consecutive local days that contain an honest focus block (at least 60 seconds, not cancelled, not a break). The stats wall shows current streak, best streak, honest blocks, and a bar of cards per day.
