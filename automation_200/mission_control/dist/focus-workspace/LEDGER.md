@@ -24,7 +24,7 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Commit: filled in after this gap-check commit. The records-and-rooms commit is `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. The first office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
+Commit: `5f4dd59` (gap check). Records and rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. First office loop: `348108437dbefe9c131fe36d35a401421f4b13e5`.
 
 This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
 
