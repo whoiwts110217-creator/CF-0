@@ -10,7 +10,7 @@ import { bestUtterance, indexUtterances, routeCommand, stripWake } from "../dist
 import { blockAt, buildDayPlan, insertInterrupt, isOnDuty } from "../dist/focus-workspace/schedule.mjs";
 import { createOffice } from "../dist/focus-workspace/sim.mjs";
 import { createMemoryDriver, loadDocument, readSettings, saveDocument, writeSettings, SETTINGS_KEY } from "../dist/focus-workspace/storage.mjs";
-import { elapsedMs, pauseFocus, startFocus } from "../dist/focus-workspace/timer.mjs";
+import { elapsedMs, pauseFocus, startFocus, streakFromHistory } from "../dist/focus-workspace/timer.mjs";
 
 const root = new URL("../dist/focus-workspace/data/", import.meta.url);
 const library = JSON.parse(readFileSync(new URL("task-library.json", root), "utf8")).tasks;
@@ -263,6 +263,44 @@ test("crossing midnight files one daily summary", () => {
   assert.match(summary.body, /Nothing was emailed/);
   const summaries = office.document().items.filter(item => item.id === summary.id);
   assert.equal(summaries.length, 1);
+});
+
+test("a break does not count and a streak is consecutive honest days", () => {
+  const history = [
+    { countedForStreak: false, mode: "break", endedAt: at(10, 5) },
+    { countedForStreak: true, mode: "focus", endedAt: at(10, 30) },
+    { countedForStreak: true, mode: "focus", endedAt: new Date(2026, 5, 16, 10).getTime() },
+  ];
+  const live = streakFromHistory(history, "2026-06-16");
+  assert.equal(live.current, 2);
+  assert.equal(live.best, 2);
+  const lapsed = streakFromHistory(history, "2026-06-18");
+  assert.equal(lapsed.current, 0);
+  assert.equal(lapsed.best, 2);
+  const office = createOffice({ agents, library, utterances, skills, now: at(10, 0), seed: 4, motionMs: 0 });
+  const started = office.startBreak(5, at(10, 1));
+  assert.equal(started.ok, true);
+  assert.equal(office.document().session.mode, "break");
+  office.tick(at(10, 1) + 5 * 60 * 1000);
+  assert.equal(office.document().honestCompletions, 0);
+  assert.equal(streakFromHistory(office.document().sessionHistory, "2026-06-15").current, 0);
+  office.command("Hey CF, start a 1 minute focus", at(10, 8));
+  office.tick(at(10, 8) + 60 * 1000);
+  assert.equal(office.document().honestCompletions, 1);
+  assert.equal(streakFromHistory(office.document().sessionHistory, "2026-06-15").current, 1);
+});
+
+test("filing keeps the card body and records where it was placed", () => {
+  const office = createOffice({ agents, library, utterances, skills, now: at(10, 0), seed: 4, motionMs: 0 });
+  office.command("Hey CF, new invoice from the template shape", at(10, 0));
+  const invoice = office.document().items.find(item => item.kind === "invoice" && item.status === "active" && !item.issued);
+  const body = invoice.body;
+  const filed = office.file(invoice.id, "Master Records", "filing");
+  assert.equal(filed.ok, true);
+  assert.equal(filed.item.body, body);
+  assert.equal(filed.item.folder, "Master Records");
+  assert.equal(filed.item.placed.station, "filing");
+  assert.equal(filed.item.placed.folder, "Master Records");
 });
 
 test("the workspace page is static and self-contained", () => {

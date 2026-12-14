@@ -2,7 +2,7 @@ import { floorPercent, STATIONS } from "./layout.mjs";
 import { createLlm } from "./llm.mjs";
 import { createOffice } from "./sim.mjs";
 import { createIdbDriver, createMemoryDriver, exportPayload, loadDocument, readSettings, saveDocument, writeSettings } from "./storage.mjs";
-import { elapsedMs } from "./timer.mjs";
+import { elapsedMs, streakFromHistory } from "./timer.mjs";
 import { createVoice, speak } from "./voice.mjs";
 
 const $ = id => document.getElementById(id);
@@ -258,12 +258,8 @@ function bind() {
     paint(true);
     persist();
   });
-  $("start-break").onclick = () => {
-    const result = office.startBreak(5, Date.now());
-    setStatus(result.message || result.error);
-    paint(true);
-    persist();
-  };
+  $("start-break").onclick = () => beginBreak(5);
+  $("start-long-break").onclick = () => beginBreak(15);
   $("llm-send").onclick = async () => {
     llm.setEndpoint($("llm-endpoint").value);
     const line = $("command-input").value.trim();
@@ -295,13 +291,13 @@ function bind() {
       zone.classList.remove("hot");
       const id = event.dataTransfer.getData("text/plain");
       if (zone.id === "trash-zone") voidTrash(id);
-      else if (zone.id === "file-zone") voidFile(id, "Master Records");
+      else if (zone.id === "file-zone") voidFile(id, "Master Records", "file-zone");
       else voidCopy(id);
     });
     zone.addEventListener("keydown", event => {
       if (event.key !== "Enter" || !selectedId) return;
       if (zone.id === "trash-zone") voidTrash(selectedId);
-      else if (zone.id === "file-zone") voidFile(selectedId, "Master Records");
+      else if (zone.id === "file-zone") voidFile(selectedId, "Master Records", "file-zone");
       else voidCopy(selectedId);
     });
   }
@@ -318,13 +314,14 @@ function bind() {
     const hit = world?.stationAt(event.clientX, event.clientY);
     if (hit === "trash") voidTrash(id);
     else if (hit === "copier") voidCopy(id);
-    else if (hit === "filing" || hit === "desk") voidFile(id, hit === "filing" ? "Master Records" : "Working Documents");
+    else if (hit === "filing" || hit === "desk") voidFile(id, hit === "filing" ? "Master Records" : "Working Documents", hit);
     world?.highlight(null);
   });
   canvas.addEventListener("click", event => {
     if (!world) return;
     const hit = world.stationAt(event.clientX, event.clientY);
     if (hit === "feedback") openFeedback(feedbackSpot);
+    else if (hit === "filing") setStatus(cabinetStatus());
     else if (hit?.door != null) {
       const room = building.rooms[hit.door];
       if (room) chooseRoom(room);
@@ -349,6 +346,8 @@ function bind() {
       if (!near || event.target.matches("input, textarea")) return;
       if (near.name === "trash" && selectedId) voidTrash(selectedId);
       else if (near.name === "copier" && selectedId) voidCopy(selectedId);
+      else if (near.name === "filing" && selectedId) voidFile(selectedId, "Master Records", "filing");
+      else if (near.name === "filing") setStatus(cabinetStatus());
       else if (near.name === "feedback") openFeedback(feedbackSpot);
       else setStatus(`${near.label}.`);
     }
@@ -480,14 +479,17 @@ function paint(force) {
     paintFloor(crew);
   }
   const items = visibleItems();
-  const inboxSig = items.map(item => `${item.id}:${item.status}`).join("|") + settings.preferences.showRoutine;
+  const inboxSig = items.map(item => `${item.id}:${item.status}:${item.folder || ""}`).join("|")
+    + settings.preferences.showRoutine
+    + ":" + (office.document().sessionHistory?.length || 0);
   if (inboxSig !== lastInbox || force) {
     lastInbox = inboxSig;
     paintInbox(items);
     paintBoard();
     paintEditor();
     paintPayables();
-    paintStats();
+    paintStats(snap.dayKey);
+    paintCabinet();
     paintRooms(snap.activeRoom);
     paintProposals();
   }
@@ -500,9 +502,18 @@ function paint(force) {
   const summary = [...office.document().items].reverse().find(item => item.kind === "summary");
   $("daily-summary").textContent = summary ? `${summary.title}\n${summary.body}` : "No daily summary yet. One is filed at midnight.";
   const session = office.document().session;
-  $("focus-readout").textContent = session
-    ? `Focus ${session.status}. ${Math.round(elapsedMs(session, Date.now()) / 1000)}s of ${Math.round(session.plannedMs / 1000)}s. Honest time ignores pauses.`
-    : `Honest focus blocks counted: ${office.document().honestCompletions || 0}.`;
+  const streak = streakFromHistory(office.document().sessionHistory, snap.dayKey);
+  if (session) {
+    const kind = session.mode === "break" ? "Break" : "Focus";
+    const note = session.mode === "break"
+      ? "A break does not count as focus and does not extend the streak."
+      : "Honest time ignores pauses. Under 60 seconds does not count.";
+    $("focus-readout").textContent = `${kind} ${session.status}. ${Math.round(elapsedMs(session, Date.now()) / 1000)}s of ${Math.round(session.plannedMs / 1000)}s. ${note}`;
+  } else {
+    $("focus-readout").textContent = `Current streak ${streak.current} day(s). Best ${streak.best}. Honest focus blocks: ${office.document().honestCompletions || 0}.`;
+  }
+  const filedOnCabinet = office.document().items.filter(item => item.status === "active" && item.placed?.station === "filing").length;
+  world?.setShelf(filedOnCabinet);
   if (world && document.body.dataset.walk === "true") {
     const pose = world.cameraPosition();
     document.body.dataset.cam = `${pose.x.toFixed(2)},${pose.z.toFixed(2)}`;
@@ -571,7 +582,8 @@ function paintInbox(items) {
     button.dataset.id = item.id;
     button.draggable = true;
     button.setAttribute("aria-pressed", String(item.id === selectedId));
-    button.innerHTML = `<strong>${item.title}</strong><span class="meta">${item.kind} · ${item.agentName || "Office"} · ${item.dayKey}</span>`;
+    const place = item.folder ? ` · ${item.folder}` : "";
+    button.innerHTML = `<strong>${item.title}</strong><span class="meta">${item.kind} · ${item.agentName || "Office"} · ${item.dayKey}${place}</span>`;
     button.onclick = () => {
       selectedId = item.id;
       office.select(item.id);
@@ -696,8 +708,9 @@ function paintEditor() {
   host.append(body);
 }
 
-function paintStats() {
+function paintStats(dayKey) {
   const doc = office.document();
+  const streak = streakFromHistory(doc.sessionHistory, dayKey);
   const counts = new Map();
   for (const item of doc.items) {
     if (!item.dayKey || item.kind === "routine" || item.kind === "summary") continue;
@@ -709,7 +722,8 @@ function paintStats() {
   host.replaceChildren();
   const head = document.createElement("p");
   head.className = "fine";
-  head.textContent = `Days with filed work: ${days.length}. Honest focus blocks: ${doc.honestCompletions || 0}. A break does not add to that count.`;
+  head.id = "streak-readout";
+  head.textContent = `Current streak: ${streak.current} day(s). Best streak: ${streak.best}. Honest focus blocks: ${doc.honestCompletions || 0}. A break does not add to either.`;
   host.append(head);
   for (const [day, count] of days) {
     const row = document.createElement("div");
@@ -859,8 +873,54 @@ function voidTrash(id) {
   persist();
 }
 
-function voidFile(id, folder) {
-  const result = office.file(id, folder);
+function beginBreak(minutes) {
+  const result = office.startBreak(minutes, Date.now());
+  setStatus(result.message || result.error);
+  paint(true);
+  persist();
+}
+
+function cabinetStatus() {
+  const filed = office.document().items.filter(item => item.status === "active" && item.folder);
+  if (!filed.length) return "Filing cabinet is empty. Drag a card onto it, or onto File.";
+  return `Filing cabinet. ${filed.length} card(s): ${filed.slice(0, 3).map(item => item.title).join(", ")}.`;
+}
+
+function paintCabinet() {
+  const host = $("cabinet");
+  const filed = office.document().items.filter(item => item.status === "active" && item.folder);
+  host.replaceChildren();
+  if (!filed.length) {
+    const empty = document.createElement("p");
+    empty.className = "fine";
+    empty.id = "cabinet-empty";
+    empty.textContent = "Cabinet is empty. Drag a card onto File, or onto the cabinet in the room.";
+    host.append(empty);
+    return;
+  }
+  const groups = new Map();
+  for (const item of filed) {
+    const name = item.folder;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(item);
+  }
+  for (const [name, rows] of groups) {
+    const heading = document.createElement("p");
+    heading.className = "fine";
+    heading.textContent = `${name} · ${rows.length}`;
+    const list = document.createElement("ul");
+    list.id = name === "Master Records" ? "cabinet-master" : "cabinet-working";
+    for (const item of rows) {
+      const li = document.createElement("li");
+      li.textContent = `${item.title} · placed on ${item.placed?.station || "filing"}`;
+      list.append(li);
+    }
+    host.append(heading, list);
+  }
+}
+
+function voidFile(id, folder, station) {
+  const result = office.file(id, folder, station);
   setStatus(result.ok ? `Filed “${result.item.title}” under ${result.item.folder}.` : result.error);
   paint(true);
   persist();

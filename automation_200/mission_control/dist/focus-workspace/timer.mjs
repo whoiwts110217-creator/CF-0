@@ -1,6 +1,42 @@
 /** Focus sessions stored as timestamps. Pause time is not focus time. */
 
+import { dayKeyFromDate } from "./clock.mjs";
+
 export const HONEST_MIN_MS = 60 * 1000;
+
+function shiftDayKey(key, delta) {
+  const [year, month, day] = String(key || "").split("-").map(Number);
+  const date = new Date(year, (month || 1) - 1, day || 1);
+  date.setDate(date.getDate() + delta);
+  return dayKeyFromDate(date);
+}
+
+/** Consecutive local days that contain an honest focus block. A break never counts. */
+export function streakFromHistory(history, todayKey) {
+  const days = new Set();
+  for (const record of history || []) {
+    if (!record?.countedForStreak || record.endedAt == null) continue;
+    days.add(dayKeyFromDate(new Date(record.endedAt)));
+  }
+  const sorted = [...days].sort();
+  let best = 0;
+  let run = 0;
+  let previous = "";
+  for (const key of sorted) {
+    run = previous && shiftDayKey(previous, 1) === key ? run + 1 : 1;
+    if (run > best) best = run;
+    previous = key;
+  }
+  let current = 0;
+  let cursor = todayKey && days.has(todayKey) ? todayKey : (todayKey ? shiftDayKey(todayKey, -1) : "");
+  if (cursor && days.has(cursor)) {
+    while (cursor && days.has(cursor)) {
+      current += 1;
+      cursor = shiftDayKey(cursor, -1);
+    }
+  }
+  return { current, best, days: days.size };
+}
 
 export function startFocus(session, { now, minutes = 25, taskTitle = "" }) {
   if (session && (session.status === "running" || session.status === "paused")) {

@@ -53,8 +53,8 @@ The purchased production target in the long spec is `https://cavemanfocus.com` o
 
 `LEDGER.md` is the account. The next slices:
 
-1. The other 96 rooms need their crew files. The building index and `adoptRoom` already load a room when `data/room-NNN.json` exists.
-2. The full focus timer: breaks, streaks, and charts. Anti-farm for short sessions is already in `timer.mjs`.
-3. Grab, move, and place, saved on the card.
-4. Richer characters and a stronger bloom if the current pass is still too flat.
+1. The picture is still a stylized office. Bloom and soft shadows are on. SSAO turned the frame black on the software renderer and is not in the live path.
+2. Characters are original low-poly figures with a few poses, not a clothed cast.
+3. The focus timer has a 5 minute break, a 15 minute break, a streak of honest days, and a stats-wall chart. It does not auto-continue or play ambient audio.
+4. A card can be dragged onto File, the cabinet, or a desk. The cabinet lists what was filed and keeps the card body. There is no tool-gun, group, or link.
 5. No self-edits and no relay allowlist changes. Approving a proposal only stores a local shortcut.

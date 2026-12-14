@@ -82,7 +82,7 @@ export function createOffice({
     setLifecycle(id, next) { setLifecycle(state, id, next); },
     resetAgent(id) { resetOne(state, id); },
     addBill(input, wallNow) { return addBill(state, input, wallNow ?? state.wall); },
-    file(id, folder) { return fileItem(state, id, folder); },
+    file(id, folder, station) { return fileItem(state, id, folder, station); },
     startBreak(minutes, wallNow) { return startBreak(state, minutes, wallNow ?? state.wall); },
     loadedAgents() { return state.agents.length; },
     updateQuote(id, inputs) { return updateQuote(state, id, inputs); },
@@ -443,11 +443,15 @@ function copy(state, id, wallNow) {
   return result;
 }
 
-function fileItem(state, id, folder) {
+function fileItem(state, id, folder, station) {
   const item = state.doc.items.find(row => row.id === id && row.status === "active");
   if (!item) return { ok: false, error: "That card is not in the active inbox." };
   item.folder = folder || "Working Documents";
-  item.body = `Filed under ${item.folder}. Still on this device.`;
+  item.placed = {
+    station: station || "filing",
+    folder: item.folder,
+    at: new Date(state.wall).toISOString(),
+  };
   log(state, null, `Filed “${item.title}” under ${item.folder}.`, "filing");
   return { ok: true, item };
 }

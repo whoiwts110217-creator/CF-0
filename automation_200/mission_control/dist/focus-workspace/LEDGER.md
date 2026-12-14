@@ -13,9 +13,28 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 
 ## Round 3 checklist
 
-1. **Rooms 005–100.** Done. `data/room-001.json` through `data/room-100.json` are generated from the agents catalog (1.6 MB together). The page starts with room 001 only. Entering another room fetches that crew and leaves the others running. Browser: room 100, Owner's Bridge, showed 10 people and “11 rooms in memory” after ten earlier rooms had been opened (110 agents). On this machine’s software GL the idle frame rate was about 2 FPS and `performance.memory` reported about 23 MB of JS heap. One detailed room is drawn; the other doors are the hallway. A real GPU was not available, so that FPS number is the software renderer, not a claim about a desktop GPU.
-2. **2026 HD picture.** Partial, and the black SSAO frame was rejected. SSAO was wired, multiplied the picture to black on this GPU, and was taken back out of the live path. The files stay in `vendor/post/SSAOPass.js`. The live high path is environment lighting, a half-resolution bloom, PCF soft shadows, bezeled monitors, chair legs, and poses for typing, drinking, talking, carrying, and walking. Side by side with the earlier day shot, the room reads the same stylized office with a bit more glow and pose, not a photoreal jump.
-3. **Grab, file, breaks, charts.** Done and browser-tested. File on a selected card stored it under Master Records. A 5 minute break started and the readout said it was running 0s of 300s. The stats wall showed one day, 138 filed cards, and honest focus blocks at 0.
+Each line is one ask from the round-3 message. Status is split into implemented, tested, and still open.
+
+1. **All 100 rooms and 1,000 agents, with FPS and memory.**
+   - Implemented. `data/room-001.json` through `data/room-100.json` hold 1,000 agents with 1,000 distinct ids. The page boots room 001. Entering a room fetches that crew and leaves the others running. One room is drawn. The other doors are the hallway.
+   - Tested in headless Chromium on SwiftShader, 1440×900, no uncaught exceptions. One room: 10 agents, about 2 FPS, 15 MB JS heap. Twelve rooms: 120 agents, about 2 FPS, 23 MB, status “12 rooms in memory.” All 100 rooms: 1,000 agents, about 2 FPS, 124 MB, status “Now in Owner's Bridge. 10 people… 100 rooms in memory.”
+   - Still open. That FPS number is the software renderer. It was already about 2 FPS with one room, so it is not a desktop-GPU measurement. Hidden crews stay in memory once opened; they are not drawn in detail.
+2. **HD picture, before and after.**
+   - Implemented, and short of photoreal. High quality is environment lighting, ACES, a half-resolution bloom, and PCF soft shadows. Monitors have bezels. Chairs have legs. Poses are typing, drinking, talking, carrying, and walking. SSAO was wired, turned the frame black on this GPU, and is not in the live path. `vendor/post/SSAOPass.js` remains.
+   - Tested by looking at the earlier day shot beside the current 10:00 shot. People sit and type, the monitors have frames, and the light is a bit warmer. It is the same stylized office.
+   - Still open. No clothed cast. SSAO stays off until a one-pixel probe shows the frame is not black.
+3. **Grab and place.**
+   - Implemented. A card is draggable. Dropping it on File, on the 3D cabinet, or on a desk stores `folder` and `placed` on the card and leaves the card body alone. E beside the cabinet files the selected card into Master Records.
+   - Tested. A drop on File listed “Draft invoice INV-2026-12-14-room-001 · placed on file-zone” under Master Records. Rays on the canvas then filed that same card under Master Records (the cabinet) and under Working Documents (a desk). A unit test checks that the invoice body survives filing.
+   - Still open. There is no tool-gun, no group, and no link. Furniture does not move.
+4. **Filing cabinet.**
+   - Implemented. The room has a three-drawer cabinet. The inbox panel lists drawers (Master Records, Working Documents) and the station each card was placed on. A paper stack appears on the cabinet when a card’s station is the cabinet.
+   - Tested. After the File drop, the panel read “Master Records · 1” and the status line named that invoice. Clicking the cabinet in the room reports how many cards are in it.
+   - Still open. Drawers do not animate. The paper stack is a count, not a labeled folder.
+5. **Breaks, streaks, and the stats wall.**
+   - Implemented. 5 minute and 15 minute breaks use the focus timer with `mode: "break"`. A break cannot count as an honest block and cannot extend a streak. A streak is consecutive local days that contain an honest focus block (at least 60 seconds, not cancelled, not a break). The stats wall shows current streak, best streak, honest blocks, and a bar of cards per day.
+   - Tested. In the browser, “5 minute break” produced “Break running. 0s of 300s” and the wall stayed at streak 0. A second break was refused while that one was open. A real 1 minute focus, waited out, moved the wall to “Current streak: 1 day(s). Best streak: 1. Honest focus blocks: 1.” “15 minute break” then read “Break running. 0s of 900s.” Unit tests cover a break that adds nothing, a two-day streak, and a gap that clears the current streak and keeps the best.
+   - Still open. No circular timer, no auto-continue, no ambient audio.
 
 ## Round 2 checklist
 
@@ -24,15 +43,25 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 1. **Real records.** Done and browser-tested. Invoice lines edit to a real total (qty 2 × 40 = 80, other lines left unpriced, not emailed). The quote form computed material 20, 2 stock units, markup total 23, and “next bar in 8.” A vendor bill “Steel supplier” for 80 showed unpaid 80 and status FLOAT GAP. The board has BACKLOG / NEXT / NOW / DONE, and the day moves cards (the midnight summary reported DONE 390 and NOW 6).
 2. **2026 HD visuals and first-person walk.** Partly done. Orbit and Walk both work. Walk was browser-tested: the button said “Walk mode. WASD moves…”, the view dropped to eye height, and the camera moved from 4.80,4.55 to 4.67,4.42 while W was held. Chairs have legs, monitors have bezels, people sit at desks, and rooms other than the one you are in drop plants and lamps (level of detail). Bloom stays a mild pass. This is still a stylized office, not a photoreal 2026 scene.
 3. **Meetings and the end-of-day summary.** Done and browser-tested. Meeting steps file agenda lines and “Action:” board cards. After 60× crossed midnight, the page showed “Daily summary 2026-12-14” with invoice, quote total 23, payables, board counts, and meeting action counts. It said nothing was emailed.
-4. **Rooms.** Done for four working rooms, architected for 100, browser-tested. The list read “4 loaded / 100”. Quote Calculator swapped the crew and the camera. Vendor Payables, which has no crew file, stayed unloaded and said so. Each loaded agent keeps its own memory namespace and schedule. The other 96 rooms are names only.
+4. **Rooms.** Done for four working rooms at the time of this check. The list read “4 loaded / 100”. Quote Calculator swapped the crew and the camera. Vendor Payables, which had no crew file yet, stayed unloaded and said so. Round 3 replaced those name-only doors with crew files. See the round-3 checklist.
 5. **Argue-loop feedback.** Done and browser-tested. Saving “The lamp is too bright” produced a proposal that does not edit the program. Pushing back with “Make it warmer, not just dimmer” replaced the proposal. Accept stored that revision and said the page source was not changed.
 6. **Self-growth.** Done and browser-tested. “Who is on duty” three times queued a shortcut proposal. Approve left “1 local shortcut(s) approved. The program was not changed.”
 
 ## Current verified checkpoint
 
-Commit: `cafee1c` (100 rooms, lazy load, bloom). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
+Round 3 evidence below was taken on this tree before the commit hash existed. The hash is filled in on the next line once this commit is known.
 
-This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
+Commit: pending this round-3 report. Earlier: `88278b3` (100 room files, bloom, poses). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
+
+This round, checked in headless Chromium on SwiftShader:
+
+- 100 room files, 1,000 unique agent ids. Opening every room left “100 rooms in memory” and 1,000 agents. JS heap about 15 MB / 23 MB / 124 MB at 10 / 120 / 1,000 agents. Idle rate about 2 FPS at each of those counts.
+- File drop stored the draft invoice under Master Records and kept a placement. Canvas hits reached the cabinet and a desk.
+- A waited-out 1 minute focus set the streak to 1. A 5 minute break read 0s of 300s and did not move the streak. A 15 minute break read 0s of 900s.
+- Unit tests: focus-workspace-core and focus-workspace-records, 21 passed. Browser smoke passed.
+- No uncaught page exceptions in the room, filing, or streak sessions.
+
+Earlier round-2 session, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader). The room count in this list is the four-room build, not the current 100-room files:
 
 - One draft invoice per room. Editing qty 2 and amount 40 saved total 80, with the other lines still unpriced. Body said not emailed.
 - Work board showed BACKLOG / NEXT / NOW / DONE, including “Action:” cards from meeting steps.
@@ -55,12 +84,12 @@ This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (Swi
 
 ## Decisions
 
-- Rooms 001–004 ship a crew and run at once. Rooms 005–100 are named doors. Opening one fetches `data/<id>.json` and, if the file is missing, says so without stopping the loaded crews.
+- Every room ships a crew file. The page starts room 001. Opening another fetches `data/<id>.json` and, if the file is missing, says so without stopping the loaded crews. One room is drawn.
 - The host starts those ten agents when the office opens, unless that person was Stopped (a hold flag). Reset stops one agent and clears only that memory namespace. The catalog still says the source default is stopped.
 - Shifts are a host assignment, not in the source catalog: agents 01–06 day (08:00–17:00), 07–08 swing (14:00–23:00), 09–10 night (00:00–08:00 and 22:00–24:00). That split keeps someone on the clock every hour and lets one night shift cross midnight as two windows of the same calendar day.
 - A seed locks to the calendar day. Replay today deletes that day’s schedule cards and rebuilds them. Voice and hand-entered cards stay.
 - Fast-forward stops after 48 simulated hours so a forgotten 60× tab cannot fill the store.
-- Focus sessions use real timestamps. Pause time is not counted. Under 60 seconds and cancels are not honest completions. The full break / streak UI is not built.
+- Focus sessions use real timestamps. Pause time is not counted. Under 60 seconds and cancels are not honest completions. A 5 or 15 minute break is a session with mode break, so it cannot count and cannot extend the streak. The streak is consecutive local days with an honest block. There is no circular timer and no ambient audio.
 - Schedule outputs are local cards with blank amounts. Sample rows are not loaded. Payables totals are zero until a bill is typed.
 - The optional LLM is a session endpoint only. The day and the command loop do not call it.
 - High quality adds a mild UnrealBloom pass (strength 0.18) on top of ACES, PCF soft shadows, and emissive lamps. Low quality and Calm mode skip the bloom. Characters are still original low-poly figures, now with eyes and a walk cycle. Not a clothed cast.
@@ -76,14 +105,14 @@ This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (Swi
 
 ## Outstanding (from the long spec, not built)
 
-- Full pomodoro surface: circular timer, short and long breaks, auto-continue, streaks, charts, ambient audio.
+- Circular timer, auto-continue, and ambient audio. Short and long breaks, the day streak, and the stats-wall chart are in.
 - Progression, XP, anti-farm beyond the honest-session flag, unlocks, prestige.
-- Tool-gun spawn, grab, group, link, and saved layout on every record.
-- Invoice lines, quote math, the payables table, the four-column board, and meeting action cards are in. Filing is still a note, not a cabinet. Issued invoices are not emailed.
+- Tool-gun spawn, group, and link. Grab-and-place of a card onto File, the cabinet, or a desk is in, and the placement is stored on the card.
+- Invoice lines, quote math, the payables table, the four-column board, meeting action cards, and the filing cabinet list are in. Issued invoices are not emailed.
 - Unknown-type copy opens a thread. A saved reusable copy recipe is not built.
 - Feedback has a local argue loop: the office restates the note, the owner can push back, and Accept stores the revision. It is not a model conversation, and it does not edit source.
 - Growth proposals appear after the same action three times. Approve stores a local shortcut. Dismiss drops it. Nothing rewrites the program.
-- Four rooms run. Ninety-six are indexed and not crewed. Cross-agent mail and per-agent workers are not built.
+- All 100 crews can load. One room is drawn. Cross-agent mail and per-agent workers are not built.
 - Google Drive OAuth. Semantic search, day planner, prose debriefs.
 - Service worker. Multi-tab locking beyond a settings warning.
 - Spaceship upload, the `.si` redirect, and a verified custom-domain certificate.

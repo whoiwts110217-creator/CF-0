@@ -53,7 +53,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
 
   const shell = new THREE.Group();
   shell.name = "room-shell-0";
-  buildRoom(shell, true);
+  const filingPapers = [];
+  buildRoom(shell, true, filingPapers);
   scene.add(shell);
   buildHallway(scene, 100);
 
@@ -158,6 +159,10 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       renderer.toneMappingExposure = calm ? 1 : light.exposure;
     },
     setClock(text) { paintClock(clockLabel, text); },
+    setShelf(count) {
+      const shown = Math.max(0, Math.min(filingPapers.length, Number(count) || 0));
+      filingPapers.forEach((paper, index) => { paper.visible = index < shown; });
+    },
     setAgents(list, activeRoom) {
       const shown = new Set(list.map(agent => agent.id));
       for (const [id, person] of people) if (!shown.has(id)) person.visible = false;
@@ -359,7 +364,7 @@ function buildHallway(scene, count) {
   }
 }
 
-function buildRoom(scene, detailed = true) {
+function buildRoom(scene, detailed = true, filingPapers = []) {
   for (const pos of [[-3.2, 2.95, -1.2], [3.2, 2.95, -1.2], [0, 2.95, 2.4]]) {
     const light = new THREE.PointLight(0xffe1b8, 12, 11, 2);
     light.position.set(pos[0], pos[1], pos[2]);
@@ -399,7 +404,7 @@ function buildRoom(scene, detailed = true) {
   addTrash(scene, metal);
   addFridge(scene, metal);
   addMicrowave(scene, metal, dark);
-  addFiling(scene, metal);
+  addFiling(scene, metal, filingPapers);
   addWhiteboard(scene, trim, dark);
   addInbox(scene, walnut);
   addFeedback(scene, walnut);
@@ -569,7 +574,7 @@ function addMicrowave(scene, metal, dark) {
   scene.add(group);
 }
 
-function addFiling(scene, metal) {
+function addFiling(scene, metal, filingPapers) {
   const group = new THREE.Group();
   group.position.set(STATIONS.filing.x, 0, STATIONS.filing.z);
   group.name = "station-filing";
@@ -582,6 +587,12 @@ function addFiling(scene, metal) {
     const pull = box(0.28, 0.03, 0.02, mat(0x222, { metalness: 0.7, roughness: 0.3 }));
     pull.position.set(0, 0.28 + i * 0.32, 0.31);
     group.add(pull);
+    const paper = box(0.32, 0.015, 0.22, mat(0xf4efe4, { roughness: 0.8 }));
+    paper.position.set(0, 1.18 + i * 0.02, 0.02);
+    paper.visible = false;
+    paper.castShadow = true;
+    group.add(paper);
+    filingPapers.push(paper);
   }
   scene.add(group);
 }
