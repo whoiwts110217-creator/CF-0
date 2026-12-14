@@ -13,7 +13,7 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 
 ## Current verified checkpoint
 
-Commit: filled after this round's commit. The previous verified office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
+Commit: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. The previous verified office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
 
 This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
 
