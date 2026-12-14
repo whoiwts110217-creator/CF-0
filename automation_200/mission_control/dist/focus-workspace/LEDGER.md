@@ -30,7 +30,7 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Commit: filled after the round-3 commit. Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
+Commit: `cafee1c` (100 rooms, lazy load, bloom). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
 
 This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
 
