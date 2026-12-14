@@ -97,13 +97,13 @@ def write_rooms(agents_doc: dict, skills_doc: dict, keep: int = 4) -> None:
         })
         if loaded:
             packed = pack_room(room, by_id, agents_doc.get("schema"))
-            (HERE / f"{room['id']}.json").write_text(json.dumps(packed, indent=2) + "\n", encoding="utf-8")
+            (HERE / f"{room['id']}.json").write_text(json.dumps(packed, separators=(",", ":")) + "\n", encoding="utf-8")
     building = {
         "schema": "cf0.focus_workspace.building.v1",
         "room_pitch": 24,
         "loaded_count": keep,
         "room_count": len(index),
-        "note": "Rooms marked loaded ship a crew file. The rest are doors in the index. Opening one fetches data/<id>.json and adds that crew without restarting the others.",
+        "note": "Every room ships a crew file. The page starts one room and fetches the others when you enter them. Each crew keeps its own memory namespace and schedule.",
         "rooms": index,
     }
     (HERE / "building.json").write_text(json.dumps(building, indent=2) + "\n", encoding="utf-8")
@@ -607,7 +607,7 @@ def main() -> None:
     parser.add_argument("--skills", type=Path, required=True)
     parser.add_argument("--utterances", type=Path, required=True)
     args = parser.parse_args()
-    write_rooms(load(args.agents), load(args.skills), keep=4)
+    write_rooms(load(args.agents), load(args.skills), keep=100)
     write_skills(load(args.skills))
     write_utterances(load(args.utterances))
     write_library()

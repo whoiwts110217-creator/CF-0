@@ -11,6 +11,12 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 - Unit tests and a Chromium smoke cover that loop.
 - This ledger names the verified commit, the evidence, and the next step.
 
+## Round 3 checklist
+
+1. **Rooms 005–100.** Done. `data/room-001.json` through `data/room-100.json` are generated from the agents catalog (1.6 MB together). The page starts with room 001 only. Entering another room fetches that crew and leaves the others running. Browser: room 100, Owner's Bridge, showed 10 people and “11 rooms in memory” after ten earlier rooms had been opened (110 agents). On this machine’s software GL the idle frame rate was about 2 FPS and `performance.memory` reported about 23 MB of JS heap. One detailed room is drawn; the other doors are the hallway. A real GPU was not available, so that FPS number is the software renderer, not a claim about a desktop GPU.
+2. **2026 HD picture.** Partial, and the black SSAO frame was rejected. SSAO was wired, multiplied the picture to black on this GPU, and was taken back out of the live path. The files stay in `vendor/post/SSAOPass.js`. The live high path is environment lighting, a half-resolution bloom, PCF soft shadows, bezeled monitors, chair legs, and poses for typing, drinking, talking, carrying, and walking. Side by side with the earlier day shot, the room reads the same stylized office with a bit more glow and pose, not a photoreal jump.
+3. **Grab, file, breaks, charts.** Done and browser-tested. File on a selected card stored it under Master Records. A 5 minute break started and the readout said it was running 0s of 300s. The stats wall showed one day, 138 filed cards, and honest focus blocks at 0.
+
 ## Round 2 checklist
 
 Each line is the owner’s round-2 ask, then whether it is done, and whether a browser session showed it.
@@ -24,7 +30,7 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Commit: `5f4dd59` (gap check). Records and rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`. First office loop: `348108437dbefe9c131fe36d35a401421f4b13e5`.
+Commit: filled after the round-3 commit. Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
 
 This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
 
@@ -85,4 +91,4 @@ This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (Swi
 
 ## Next executable step
 
-Ship `data/room-005.json` and confirm Vendor Payables loads beside Invoice Desk without clearing that room’s invoice. A photoreal character pass is still open if the stylized crew is not enough.
+Turn SSAO back on only after a one-pixel probe shows the frame is not black, then replace the capsule people with a fuller original mesh if the owner still wants a photoreal cast.

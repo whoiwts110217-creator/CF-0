@@ -1,6 +1,7 @@
 /** Room plan in meters. Original layout, shared by the 3D view and the 2D fallback. */
 
 export const ROOM = { minX: -8, maxX: 8, minZ: -6, maxZ: 6, height: 3.15 };
+export const ROOM_PITCH = 12;
 
 export const DESKS = Array.from({ length: 10 }, (_, i) => ({
   x: -6 + (i % 5) * 3,

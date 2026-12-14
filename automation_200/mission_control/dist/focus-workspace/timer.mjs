@@ -56,7 +56,7 @@ export function resumeFocus(session, now) {
 
 export function finishFocus(session, now, { cancelled = false, needsReview = false } = {}) {
   const elapsed = elapsedMs(session, now);
-  const honest = !cancelled && elapsed >= HONEST_MIN_MS;
+  const honest = session.mode !== "break" && !cancelled && elapsed >= HONEST_MIN_MS;
   return {
     session: null,
     record: {

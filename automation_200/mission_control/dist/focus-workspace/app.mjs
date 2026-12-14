@@ -32,7 +32,10 @@ let lastClock = "";
 let lastInbox = "";
 let lastAgents = "";
 let lastLog = "";
-let building = { rooms: [], room_pitch: 24 };
+let building = { rooms: [], room_pitch: 12 };
+const adopted = new Set(["room-001"]);
+let fpsFrames = 0;
+let fpsAt = 0;
 let activeThread = null;
 let editorSig = "";
 
@@ -81,14 +84,6 @@ async function init() {
     motionMs: reducedMotion || settings.preferences.calmMode ? 0 : 5700,
   });
   office.setSpeed(settings.preferences.speed);
-  for (const entry of building.rooms.filter(item => item.loaded && item.id !== "room-001")) {
-    try {
-      const packed = await fetch(`./data/${entry.id}.json`).then(readJson);
-      office.adoptRoom(packed);
-    } catch {
-      setStatus(`${entry.name} is listed, but data/${entry.id}.json did not load.`);
-    }
-  }
   bind();
   applySettingsToForm();
   paint(true);
@@ -263,6 +258,12 @@ function bind() {
     paint(true);
     persist();
   });
+  $("start-break").onclick = () => {
+    const result = office.startBreak(5, Date.now());
+    setStatus(result.message || result.error);
+    paint(true);
+    persist();
+  };
   $("llm-send").onclick = async () => {
     llm.setEndpoint($("llm-endpoint").value);
     const line = $("command-input").value.trim();
@@ -286,7 +287,7 @@ function bind() {
     world?.setWalk(on);
     setStatus(on ? "Walk mode. WASD moves, mouse looks, Esc releases the pointer." : "Orbit mode. Drag to look around.");
   };
-  for (const zone of [$("trash-zone"), $("copier-zone")]) {
+  for (const zone of [$("trash-zone"), $("copier-zone"), $("file-zone")]) {
     zone.addEventListener("dragover", event => { event.preventDefault(); zone.classList.add("hot"); });
     zone.addEventListener("dragleave", () => zone.classList.remove("hot"));
     zone.addEventListener("drop", event => {
@@ -294,11 +295,13 @@ function bind() {
       zone.classList.remove("hot");
       const id = event.dataTransfer.getData("text/plain");
       if (zone.id === "trash-zone") voidTrash(id);
+      else if (zone.id === "file-zone") voidFile(id, "Master Records");
       else voidCopy(id);
     });
     zone.addEventListener("keydown", event => {
       if (event.key !== "Enter" || !selectedId) return;
       if (zone.id === "trash-zone") voidTrash(selectedId);
+      else if (zone.id === "file-zone") voidFile(selectedId, "Master Records");
       else voidCopy(selectedId);
     });
   }
@@ -315,6 +318,7 @@ function bind() {
     const hit = world?.stationAt(event.clientX, event.clientY);
     if (hit === "trash") voidTrash(id);
     else if (hit === "copier") voidCopy(id);
+    else if (hit === "filing" || hit === "desk") voidFile(id, hit === "filing" ? "Master Records" : "Working Documents");
     world?.highlight(null);
   });
   canvas.addEventListener("click", event => {
@@ -322,7 +326,7 @@ function bind() {
     const hit = world.stationAt(event.clientX, event.clientY);
     if (hit === "feedback") openFeedback(feedbackSpot);
     else if (hit?.door != null) {
-      const room = building.rooms.filter(item => item.loaded)[hit.door];
+      const room = building.rooms[hit.door];
       if (room) chooseRoom(room);
     } else if (hit?.agentId) selectAgent(hit.agentId);
   });
@@ -440,6 +444,15 @@ function startLoop() {
       }
     }
     if (events.length || Date.now() % 5000 < 32) persist();
+    fpsFrames += 1;
+    const stamp = performance.now();
+    if (stamp - fpsAt >= 1000) {
+      document.body.dataset.fps = String(fpsFrames);
+      document.body.dataset.heap = performance.memory ? String(Math.round(performance.memory.usedJSHeapSize / 1048576)) : "";
+      document.body.dataset.agents = String(office.loadedAgents());
+      fpsFrames = 0;
+      fpsAt = stamp;
+    }
     paint(false);
     requestAnimationFrame(step);
   };
@@ -458,8 +471,8 @@ function paint(force) {
     world?.setClock(snap.clock);
   }
   world?.setLighting(snap.lighting, settings.preferences.calmMode);
-  world?.setAgents(snap.agents, snap.activeRoom);
   const crew = snap.agents.filter(agent => agent.roomId === snap.activeRoom);
+  world?.setAgents(crew, snap.activeRoom);
   const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}`).join("|");
   if (agentSig !== lastAgents || force) {
     lastAgents = agentSig;
@@ -474,6 +487,7 @@ function paint(force) {
     paintBoard();
     paintEditor();
     paintPayables();
+    paintStats();
     paintRooms(snap.activeRoom);
     paintProposals();
   }
@@ -682,6 +696,34 @@ function paintEditor() {
   host.append(body);
 }
 
+function paintStats() {
+  const doc = office.document();
+  const counts = new Map();
+  for (const item of doc.items) {
+    if (!item.dayKey || item.kind === "routine" || item.kind === "summary") continue;
+    counts.set(item.dayKey, (counts.get(item.dayKey) || 0) + 1);
+  }
+  const days = [...counts.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-7);
+  const max = Math.max(1, ...days.map(row => row[1]));
+  const host = $("stats-wall");
+  host.replaceChildren();
+  const head = document.createElement("p");
+  head.className = "fine";
+  head.textContent = `Days with filed work: ${days.length}. Honest focus blocks: ${doc.honestCompletions || 0}. A break does not add to that count.`;
+  host.append(head);
+  for (const [day, count] of days) {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const label = document.createElement("span");
+    label.textContent = `${day} · ${count}`;
+    const bar = document.createElement("i");
+    bar.className = "bar";
+    bar.style.width = `${Math.max(6, Math.round(count / max * 100))}%`;
+    row.append(label, bar);
+    host.append(row);
+  }
+}
+
 function paintPayables() {
   const host = $("payables-ledger");
   const room = office.view().activeRoom;
@@ -708,31 +750,38 @@ function paintPayables() {
 
 function paintRooms(activeRoom) {
   const host = $("room-list");
-  const loaded = building.rooms.filter(room => room.loaded).length;
-  $("room-count").textContent = `${loaded} loaded / ${building.rooms.length}`;
-  const sig = `${activeRoom}:${building.rooms.length}`;
+  $("room-count").textContent = `${adopted.size} in memory / ${building.rooms.length}`;
+  const sig = `${activeRoom}:${adopted.size}:${building.rooms.length}`;
   if (host.dataset.sig === sig) return;
   host.dataset.sig = sig;
   host.replaceChildren();
   for (const room of building.rooms) {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = room.loaded ? room.name : `${room.name} · not loaded`;
+    button.textContent = adopted.has(room.id) ? `${room.name} · open` : room.name;
     button.setAttribute("aria-pressed", String(room.id === activeRoom));
     button.onclick = () => chooseRoom(room);
     host.append(button);
   }
 }
 
-function chooseRoom(room) {
-  if (!room.loaded) {
-    setStatus(`${room.name} is in the building index. This build has not shipped data/${room.id}.json, so that crew was not started. The other rooms keep running.`);
-    return;
+async function chooseRoom(room) {
+  if (!adopted.has(room.id)) {
+    setStatus(`Opening ${room.name}…`);
+    try {
+      const packed = await fetch(`./data/${room.id}.json`).then(readJson);
+      office.adoptRoom(packed);
+      adopted.add(room.id);
+    } catch {
+      setStatus(`${room.name} did not load. The rooms already open were not stopped.`);
+      return;
+    }
   }
   office.setActiveRoom(room.id);
-  const index = building.rooms.filter(item => item.loaded).findIndex(item => item.id === room.id);
+  const index = building.rooms.findIndex(item => item.id === room.id);
   world?.focusRoom(Math.max(0, index));
-  setStatus(`Now in ${room.name}. That crew keeps its own memory and schedule.`);
+  const crew = office.view().agents.filter(agent => agent.roomId === room.id).length;
+  setStatus(`Now in ${room.name}. ${crew} people, their own memory and schedule. ${adopted.size} rooms in memory.`);
   lastAgents = "";
   paint(true);
   persist();
@@ -806,6 +855,13 @@ function voidTrash(id) {
   if (!result.ok) { setStatus(result.error); return; }
   showToast(`Moved “${result.item.title}” to the trash.`, result.item.id);
   selectedId = null;
+  paint(true);
+  persist();
+}
+
+function voidFile(id, folder) {
+  const result = office.file(id, folder);
+  setStatus(result.ok ? `Filed “${result.item.title}” under ${result.item.folder}.` : result.error);
   paint(true);
   persist();
 }

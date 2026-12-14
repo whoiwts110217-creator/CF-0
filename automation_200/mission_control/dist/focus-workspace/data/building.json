@@ -1,9 +1,9 @@
 {
   "schema": "cf0.focus_workspace.building.v1",
   "room_pitch": 24,
-  "loaded_count": 4,
+  "loaded_count": 100,
   "room_count": 100,
-  "note": "Rooms marked loaded ship a crew file. The rest are doors in the index. Opening one fetches data/<id>.json and adds that crew without restarting the others.",
+  "note": "Every room ships a crew file. The page starts one room and fetches the others when you enter them. Each crew keeps its own memory namespace and schedule.",
   "rooms": [
     {
       "id": "room-001",
@@ -47,7 +47,7 @@
       "name": "Vendor Payables",
       "category": "business",
       "description": "Track vendor bills, due dates, and payment reality fields.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -56,7 +56,7 @@
       "name": "Receivables Window",
       "category": "business",
       "description": "Customer invoices and expected check dates, empty until real data.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -65,7 +65,7 @@
       "name": "Float Gap Watch",
       "category": "business",
       "description": "Flag when a customer check lands after a vendor bill is due.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -74,7 +74,7 @@
       "name": "Vendor List",
       "category": "business",
       "description": "Vendors, terms, and categories \u2014 no sample names in live mode.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -83,7 +83,7 @@
       "name": "Client Meeting Room",
       "category": "business",
       "description": "Prep agendas, risks, decisions, and follow-up tasks.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -92,7 +92,7 @@
       "name": "Meeting Recap Desk",
       "category": "business",
       "description": "Write recaps and attach decisions to the work board.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -101,7 +101,7 @@
       "name": "Follow-up Drafts",
       "category": "business",
       "description": "Draft outbound messages that never send without owner yes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -110,7 +110,7 @@
       "name": "Work Board Wall",
       "category": "business",
       "description": "NOW, NEXT, BACKLOG, and Done Log for who is doing what.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -119,7 +119,7 @@
       "name": "Daily Standup",
       "category": "business",
       "description": "Review the top board item that does not need the owner.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -128,7 +128,7 @@
       "name": "Done Log",
       "category": "business",
       "description": "Append-only local log of finished board items.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -137,7 +137,7 @@
       "name": "Filing Inbox",
       "category": "filing",
       "description": "Incoming items waiting to be classified.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -146,7 +146,7 @@
       "name": "Master Records Vault",
       "category": "filing",
       "description": "Stable identifiers and source-linked records.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -155,7 +155,7 @@
       "name": "Working Documents",
       "category": "filing",
       "description": "Drafts and packets in progress.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -164,7 +164,7 @@
       "name": "Account Command",
       "category": "filing",
       "description": "Local pointers to account materials; no credentials in the app.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -173,7 +173,7 @@
       "name": "Release Archive",
       "category": "filing",
       "description": "Versioned local release packs and notes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -182,7 +182,7 @@
       "name": "Standing Rules Bench",
       "category": "business",
       "description": "Owner-approval and sample-data rules as first-class settings.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -191,7 +191,7 @@
       "name": "Focus Station",
       "category": "focus",
       "description": "The live focus and break timer.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -200,7 +200,7 @@
       "name": "Break Lounge",
       "category": "focus",
       "description": "Short and long breaks with honest transitions.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -209,7 +209,7 @@
       "name": "Task Workbench",
       "category": "focus",
       "description": "Create, edit, complete, and filter tasks.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -218,7 +218,7 @@
       "name": "Today Dock",
       "category": "focus",
       "description": "Today's dated work and daily goal.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -227,7 +227,7 @@
       "name": "Unscheduled Inbox",
       "category": "focus",
       "description": "Tasks with no local date yet.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -236,7 +236,7 @@
       "name": "Project Board",
       "category": "focus",
       "description": "Projects, counts, and progress.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -245,7 +245,7 @@
       "name": "Notes Terminal",
       "category": "focus",
       "description": "Autosaved notes linked to tasks or sessions.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -254,7 +254,7 @@
       "name": "Memory Palace",
       "category": "focus",
       "description": "Placeable note objects for the same records.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -263,7 +263,7 @@
       "name": "Statistics Scoreboard",
       "category": "focus",
       "description": "Local self-recorded minutes, sessions, and charts.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -272,7 +272,7 @@
       "name": "Streak Hall",
       "category": "focus",
       "description": "Verified local streaks only.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -281,7 +281,7 @@
       "name": "Calendar Court",
       "category": "focus",
       "description": "Day and week views of real tasks and sessions.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -290,7 +290,7 @@
       "name": "Daily Planner",
       "category": "focus",
       "description": "Acceptable plans that write real order and dates.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -299,7 +299,7 @@
       "name": "Settings Bridge",
       "category": "focus",
       "description": "Durations, theme, quality, and Calm Mode.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -308,7 +308,7 @@
       "name": "Theme Atelier",
       "category": "focus",
       "description": "Unlocked themes that keep contrast.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -317,7 +317,7 @@
       "name": "Ambient Audio Booth",
       "category": "focus",
       "description": "Local bundled sounds only.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -326,7 +326,7 @@
       "name": "Notification Center",
       "category": "focus",
       "description": "In-app notices with honest permission states.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -335,7 +335,7 @@
       "name": "Energy Modeling",
       "category": "focus",
       "description": "Best focus hours from real timestamps.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -344,7 +344,7 @@
       "name": "Burnout Watch",
       "category": "focus",
       "description": "Warnings from skip, pause, and overload patterns.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -353,7 +353,7 @@
       "name": "Focus Contracts",
       "category": "focus",
       "description": "Signed local commitments.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -362,7 +362,7 @@
       "name": "Commitment Chamber",
       "category": "focus",
       "description": "Track contract success and honest breach.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -371,7 +371,7 @@
       "name": "Trash and Recovery",
       "category": "sandbox",
       "description": "Real delete with undo and confirmation.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -380,7 +380,7 @@
       "name": "Photocopy Shop",
       "category": "sandbox",
       "description": "Real duplicates and copy recipes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -389,7 +389,7 @@
       "name": "Recipe Archive",
       "category": "sandbox",
       "description": "Saved copy rules for unknown types.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -398,7 +398,7 @@
       "name": "Voice Feedback Hall",
       "category": "sandbox",
       "description": "Screenshot, highlight, and iterative threads.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -407,7 +407,7 @@
       "name": "Annotation Studio",
       "category": "sandbox",
       "description": "Region highlights on captured views.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -416,7 +416,7 @@
       "name": "Prop Workshop",
       "category": "sandbox",
       "description": "Spawn and place scenic or record-backed props.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -425,7 +425,7 @@
       "name": "Tool Gun Armory",
       "category": "sandbox",
       "description": "CRUD mappings for the interact ray.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -434,7 +434,7 @@
       "name": "Sandbox Yard",
       "category": "sandbox",
       "description": "Open placement floor for grouping records.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -443,7 +443,7 @@
       "name": "Spatial Layout",
       "category": "sandbox",
       "description": "Persist positions, rooms, and groups.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -452,7 +452,7 @@
       "name": "Camera and Navigation",
       "category": "sandbox",
       "description": "Walk, orbit, and snap-to-station.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -461,7 +461,7 @@
       "name": "HUD Foundry",
       "category": "sandbox",
       "description": "Accessible game-feel overlays.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -470,7 +470,7 @@
       "name": "Calm Mode Garden",
       "category": "sandbox",
       "description": "Reduced motion and 2-D fallback.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -479,7 +479,7 @@
       "name": "Low-Power Fallback",
       "category": "sandbox",
       "description": "No-WebGL and battery-friendly mode.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -488,7 +488,7 @@
       "name": "World Evolution",
       "category": "sandbox",
       "description": "Zones that grow from honest accomplishments.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -497,7 +497,7 @@
       "name": "Time-Travel Replay",
       "category": "sandbox",
       "description": "Replay a real day or week.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -506,7 +506,7 @@
       "name": "Growth Lab",
       "category": "growth",
       "description": "Suggestions that never apply code without approval.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -515,7 +515,7 @@
       "name": "Changelog Observatory",
       "category": "growth",
       "description": "Structured log of accepted changes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -524,7 +524,7 @@
       "name": "Prompt Smithy",
       "category": "growth",
       "description": "Versioned agent prompts.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -533,7 +533,7 @@
       "name": "LLM Gateway",
       "category": "growth",
       "description": "Honest model setup and no mocked replies.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -542,7 +542,7 @@
       "name": "Command Bar",
       "category": "growth",
       "description": "Natural-language commands with preview.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -551,7 +551,7 @@
       "name": "Skill Dojo",
       "category": "growth",
       "description": "Unlockable skills bound to real actions.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -560,7 +560,7 @@
       "name": "Achievement Gallery",
       "category": "growth",
       "description": "Awards from honest ledger events only.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -569,7 +569,7 @@
       "name": "Prestige Spire",
       "category": "growth",
       "description": "Cosmetic prestige that keeps history.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -578,7 +578,7 @@
       "name": "Agent Lifecycle Bay",
       "category": "growth",
       "description": "Start, stop, pause, and reset individuals.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -587,7 +587,7 @@
       "name": "Message Switchboard",
       "category": "growth",
       "description": "Permissioned cross-agent mail only.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -596,7 +596,7 @@
       "name": "Budget Treasury",
       "category": "growth",
       "description": "Per-agent rate and cost caps.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -605,7 +605,7 @@
       "name": "Independence Court",
       "category": "growth",
       "description": "Isolation, audits, and no shared memory.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -614,7 +614,7 @@
       "name": "NPC Coach Hall",
       "category": "growth",
       "description": "Companions that only cite real progress.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -623,7 +623,7 @@
       "name": "Semantic Search Library",
       "category": "growth",
       "description": "Search tasks, notes, threads, and the board.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -632,7 +632,7 @@
       "name": "Task Decomposition Lab",
       "category": "growth",
       "description": "Confirmed subtasks with session estimates.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -641,7 +641,7 @@
       "name": "Code Lab",
       "category": "cf0",
       "description": "Local notes and diffs for CF-0 source work.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -650,7 +650,7 @@
       "name": "Test Forge",
       "category": "cf0",
       "description": "Reminders to run the repo's real test commands.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -659,7 +659,7 @@
       "name": "Docs Scriptorium",
       "category": "cf0",
       "description": "Public-safe documentation drafting.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -668,7 +668,7 @@
       "name": "GitHub Gate",
       "category": "cf0",
       "description": "Public CF-0 reads with cache and rate-limit honesty.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -677,7 +677,7 @@
       "name": "CI Watchtower",
       "category": "cf0",
       "description": "Actions status as public evidence, not HP proof.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -686,7 +686,7 @@
       "name": "HP Relay Control",
       "category": "cf0",
       "description": "Only allowlisted commands, only with approval.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -695,7 +695,7 @@
       "name": "Command Queue Dock",
       "category": "cf0",
       "description": "Public-safe job and receipt awareness.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -704,7 +704,7 @@
       "name": "Receipt Vault",
       "category": "cf0",
       "description": "Read public-safe receipts; never store tokens.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -713,7 +713,7 @@
       "name": "Mission Control Room",
       "category": "cf0",
       "description": "Link to the existing Mission Control dashboard.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -722,7 +722,7 @@
       "name": "Continuity Office",
       "category": "cf0",
       "description": "Public continuity pointers, not private archives.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -731,7 +731,7 @@
       "name": "Privacy Chamber",
       "category": "cf0",
       "description": "Export, delete, and media-retention controls.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -740,7 +740,7 @@
       "name": "Security Vault",
       "category": "cf0",
       "description": "No secrets in git, Pages, or the public domain.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -749,7 +749,7 @@
       "name": "Accessibility Workshop",
       "category": "cf0",
       "description": "Keyboard, labels, contrast, reduced motion.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -758,7 +758,7 @@
       "name": "i18n Gallery",
       "category": "cf0",
       "description": "Do not churn homepage translations without need.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -767,7 +767,7 @@
       "name": "Mobile Fit Room",
       "category": "cf0",
       "description": "390px layouts and touch targets.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -776,7 +776,7 @@
       "name": "Offline Sync Depot",
       "category": "cf0",
       "description": "Device-local source of truth; sync off by default.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -785,7 +785,7 @@
       "name": "Keyboard Access",
       "category": "cf0",
       "description": "Every tool-gun action has a key path.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -794,7 +794,7 @@
       "name": "Screen Reader Lab",
       "category": "cf0",
       "description": "2-D overlay completeness.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -803,7 +803,7 @@
       "name": "Permission Concierge",
       "category": "cf0",
       "description": "Mic, notifications, and capture permission flows.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -812,7 +812,7 @@
       "name": "Public Site Workshop",
       "category": "cf0",
       "description": "cavemanfocus.com static deploy notes; no private data.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -821,7 +821,7 @@
       "name": "Thumbnail Studio",
       "category": "creative",
       "description": "Local thumbnail checklists and exports, not auto-posting.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -830,7 +830,7 @@
       "name": "Video Planning Office",
       "category": "creative",
       "description": "Ideas turned into real tasks after confirm.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -839,7 +839,7 @@
       "name": "Script Desk",
       "category": "creative",
       "description": "Draft scripts saved as notes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -848,7 +848,7 @@
       "name": "Research Archives",
       "category": "creative",
       "description": "Local research notes linked to public docs.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -857,7 +857,7 @@
       "name": "Experiment Bench",
       "category": "creative",
       "description": "Label hypotheses versus evidence.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -866,7 +866,7 @@
       "name": "Learning Lab",
       "category": "creative",
       "description": "Optional local practice; not a claimed efficacy study.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -875,7 +875,7 @@
       "name": "Owner Change Control",
       "category": "creative",
       "description": "Approval queue for code and permission changes.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -884,7 +884,7 @@
       "name": "Business Quest Board",
       "category": "creative",
       "description": "REALITY_GAME-style quests over real work.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -893,7 +893,7 @@
       "name": "Endgame Spire",
       "category": "creative",
       "description": "Mastery tiers from honest hours.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     },
     {
@@ -902,7 +902,7 @@
       "name": "Owner's Bridge",
       "category": "creative",
       "description": "Final-say confirmations and outbound gates.",
-      "loaded": false,
+      "loaded": true,
       "agent_count": 10
     }
   ]

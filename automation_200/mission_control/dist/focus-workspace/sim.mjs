@@ -82,6 +82,9 @@ export function createOffice({
     setLifecycle(id, next) { setLifecycle(state, id, next); },
     resetAgent(id) { resetOne(state, id); },
     addBill(input, wallNow) { return addBill(state, input, wallNow ?? state.wall); },
+    file(id, folder) { return fileItem(state, id, folder); },
+    startBreak(minutes, wallNow) { return startBreak(state, minutes, wallNow ?? state.wall); },
+    loadedAgents() { return state.agents.length; },
     updateQuote(id, inputs) { return updateQuote(state, id, inputs); },
     addThread(thread) {
       thread.proposal = thread.proposal || proposeFeedback(thread.revisions?.[0]?.text || "");
@@ -440,6 +443,25 @@ function copy(state, id, wallNow) {
   return result;
 }
 
+function fileItem(state, id, folder) {
+  const item = state.doc.items.find(row => row.id === id && row.status === "active");
+  if (!item) return { ok: false, error: "That card is not in the active inbox." };
+  item.folder = folder || "Working Documents";
+  item.body = `Filed under ${item.folder}. Still on this device.`;
+  log(state, null, `Filed “${item.title}” under ${item.folder}.`, "filing");
+  return { ok: true, item };
+}
+
+function startBreak(state, minutes, wallNow) {
+  const length = Math.max(1, Math.min(60, Number(minutes) || 5));
+  const started = startFocus(state.doc.session, { now: wallNow, minutes: length, taskTitle: "Break" });
+  if (started.error) return { ok: false, error: started.error };
+  started.session.mode = "break";
+  state.doc.session = started.session;
+  log(state, null, `Break started for ${length} minutes. It will not count as focus.`, "timer");
+  return { ok: true, message: `Break for ${length} minutes. This does not count as focus.` };
+}
+
 function addBill(state, input, wallNow) {
   const dayKey = dayKeyFromDate(new Date(state.sim));
   const item = pushItem(state, null, dayKey, {
@@ -666,6 +688,15 @@ function adoptRoom(state, room) {
   return added.length;
 }
 
+function poseFor(block) {
+  if (!block) return "idle";
+  if (block.category === "coffee" || block.category === "lunch") return "drink";
+  if (block.category === "meeting" || block.category === "standup") return "talk";
+  if (block.category === "print" || block.category === "filing" || block.station === "copier" || block.station === "filing") return "carry";
+  if (block.station === "desk") return "type";
+  return "idle";
+}
+
 function setLifecycle(state, id, next) {
   state.doc.lifecycle[id] = next;
   state.doc.holds[id] = next === "stopped";
@@ -717,6 +748,7 @@ function view(state) {
         task: block?.title || status,
         status,
         category: block?.category || "",
+        pose: poseFor(block),
       };
     }),
   };

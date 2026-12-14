@@ -7,6 +7,8 @@ import { EffectComposer } from "./vendor/post/EffectComposer.js";
 import { RenderPass } from "./vendor/post/RenderPass.js";
 import { UnrealBloomPass } from "./vendor/post/UnrealBloomPass.js";
 import { OutputPass } from "./vendor/post/OutputPass.js";
+import { SSAOPass } from "./vendor/post/SSAOPass.js";
+import { ROOM_PITCH } from "./layout.mjs";
 import { DESKS, ROOM, STATIONS, stationPosition } from "./layout.mjs";
 
 const SHIRTS = [0x2f5d50, 0x8c4a3a, 0x31456e, 0x6e5830, 0x3e5a34, 0x6a3a52, 0x2f555c, 0x74562e, 0x3d4a38, 0x5a4032];
@@ -49,16 +51,11 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   sun.shadow.normalBias = 0.035;
   scene.add(sun, sun.target);
 
-  const shells = [];
-  for (let slot = 0; slot < 4; slot += 1) {
-    const shell = new THREE.Group();
-    shell.name = `room-shell-${slot}`;
-    shell.position.x = slot * 24;
-    buildRoom(shell, slot === 0);
-    scene.add(shell);
-    shells.push(shell);
-  }
-  buildHallway(scene, 4);
+  const shell = new THREE.Group();
+  shell.name = "room-shell-0";
+  buildRoom(shell, true);
+  scene.add(shell);
+  buildHallway(scene, 100);
 
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(-0.4, 1.05, -0.6);
@@ -69,7 +66,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   controls.maxDistance = 16;
   controls.update();
 
-  const clockLabel = makeWallClock(shells[0]);
+  const clockLabel = makeWallClock(shell);
   const people = new Map();
   const pickables = [];
   scene.traverse(obj => {
@@ -80,7 +77,10 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   if (quality === "high") {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(800, 600), 0.18, 0.35, 0.86));
+    // SSAOPass is vendored, but its ambient-occlusion multiply went fully black
+    // on the software GL used here, so the live high path stays bloom plus soft shadows.
+    void SSAOPass;
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.4, 0.82));
     composer.addPass(new OutputPass());
   }
   const ring = new THREE.Mesh(
@@ -159,6 +159,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     },
     setClock(text) { paintClock(clockLabel, text); },
     setAgents(list, activeRoom) {
+      const shown = new Set(list.map(agent => agent.id));
+      for (const [id, person] of people) if (!shown.has(id)) person.visible = false;
       for (const agent of list) {
         let person = people.get(agent.id);
         if (!person) {
@@ -168,11 +170,13 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
           pickables.push(person);
         }
         const slot = roomSlot(agent.roomId);
+        const origin = slot * ROOM_PITCH;
         const show = agent.roomId === (activeRoom || "room-001") && agent.lifecycle !== "stopped" && (agent.onDuty || agent.status === "Interrupted");
         const wasVisible = person.visible;
         person.visible = show;
         const spot = stationPosition(agent.station, agent.index % 10);
-        person.userData.target.set(spot.x + slot * 24, 0, spot.z);
+        person.userData.target.set(spot.x + origin, 0, spot.z);
+        person.userData.pose = agent.pose || "idle";
         person.userData.station = agent.station;
         if (!person.userData.placed || (show && !wasVisible) || reducedMotion) {
           person.position.copy(person.userData.target);
@@ -183,14 +187,15 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
           person.userData.task = agent.task;
           person.userData.status = agent.status;
           paintLabel(person.userData.label, agent.name.split(" ").slice(-1)[0], agent.status);
-          const shell = scene.getObjectByName(`room-shell-${slot}`);
+          const shell = scene.getObjectByName("room-shell-0");
           const screen = shell?.getObjectByName(`screen-${agent.index % 10}`);
           if (screen) paintScreen(screen.material.map, agent.name.split(" ").slice(-1)[0], agent.task);
         }
       }
     },
     focusRoom(slot) {
-      roomX = slot * 24;
+      roomX = slot * ROOM_PITCH;
+      shell.position.x = roomX;
       controls.target.set(roomX - 0.4, 1.05, -0.6);
       if (!walk) camera.position.set(roomX + 4.8, 3.15, 4.55);
       sun.shadow.camera.left = -14;
@@ -266,7 +271,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     const strafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
     camera.position.x += Math.sin(yaw) * forward * speed + Math.cos(yaw) * strafe * speed;
     camera.position.z += Math.cos(yaw) * forward * speed - Math.sin(yaw) * strafe * speed;
-    camera.position.x = THREE.MathUtils.clamp(camera.position.x, ROOM.minX + 0.4, 24 * 3 + ROOM.maxX - 0.4);
+    camera.position.x = THREE.MathUtils.clamp(camera.position.x, ROOM.minX + 0.4, 99 * ROOM_PITCH + ROOM.maxX - 0.4);
     camera.position.z = THREE.MathUtils.clamp(camera.position.z, ROOM.minZ + 0.4, 9.2);
     camera.position.y = 1.65;
     camera.lookAt(
@@ -289,13 +294,46 @@ function stepPerson(person, now) {
     person.position.z += dz * 0.06;
     person.rotation.y = Math.atan2(dx, dz);
   }
-  const swing = person.userData.walking ? Math.sin(now * 0.01) * 0.7 : Math.sin(now * 0.002) * 0.05;
-  const seated = !person.userData.walking && person.userData.station === "desk";
-  person.userData.limbs.armL.rotation.x = seated ? 0.45 : swing;
-  person.userData.limbs.armR.rotation.x = seated ? 0.4 : -swing;
-  person.userData.limbs.legL.rotation.x = seated ? -1.15 : -swing * 0.85;
-  person.userData.limbs.legR.rotation.x = seated ? -1.15 : swing * 0.85;
-  person.position.y = person.userData.walking ? Math.abs(Math.sin(now * 0.02)) * 0.04 : (seated ? -0.1 : 0);
+  const pose = person.userData.walking ? "walk" : (person.userData.pose || "idle");
+  const swing = Math.sin(now * 0.01);
+  const arms = person.userData.limbs;
+  if (pose === "walk") {
+    arms.armL.rotation.x = swing * 0.7;
+    arms.armR.rotation.x = -swing * 0.7;
+    arms.legL.rotation.x = -swing * 0.85;
+    arms.legR.rotation.x = swing * 0.85;
+    person.position.y = Math.abs(Math.sin(now * 0.02)) * 0.04;
+  } else if (pose === "type") {
+    arms.armL.rotation.x = 0.9 + swing * 0.15;
+    arms.armR.rotation.x = 0.85 - swing * 0.15;
+    arms.legL.rotation.x = -1.15;
+    arms.legR.rotation.x = -1.15;
+    person.position.y = -0.1;
+  } else if (pose === "drink") {
+    arms.armL.rotation.x = 0.3;
+    arms.armR.rotation.x = -1.5;
+    arms.legL.rotation.x = 0;
+    arms.legR.rotation.x = 0;
+    person.position.y = 0;
+  } else if (pose === "talk") {
+    arms.armL.rotation.x = 0.2 + swing * 0.35;
+    arms.armR.rotation.x = -0.4;
+    arms.legL.rotation.x = 0;
+    arms.legR.rotation.x = 0;
+    person.position.y = 0;
+  } else if (pose === "carry") {
+    arms.armL.rotation.x = -0.8;
+    arms.armR.rotation.x = -0.8;
+    arms.legL.rotation.x = swing * 0.3;
+    arms.legR.rotation.x = -swing * 0.3;
+    person.position.y = 0;
+  } else {
+    arms.armL.rotation.x = swing * 0.05;
+    arms.armR.rotation.x = -swing * 0.05;
+    arms.legL.rotation.x = 0;
+    arms.legR.rotation.x = 0;
+    person.position.y = 0;
+  }
 }
 
 function roomSlot(roomId) {
@@ -305,18 +343,18 @@ function roomSlot(roomId) {
 
 function buildHallway(scene, count) {
   const floorMat = mat(0x6a5e52, { roughness: 0.84 });
-  const span = (count - 1) * 24 + 18;
+  const span = (count - 1) * ROOM_PITCH + 18;
   const floor = box(span, 0.06, 3.4, floorMat);
-  floor.position.set((count - 1) * 12, 0.03, 7.7);
+  floor.position.set(((count - 1) * ROOM_PITCH) / 2, 0.03, 7.7);
   floor.receiveShadow = true;
   scene.add(floor);
   for (let i = 0; i < count; i += 1) {
-    const door = box(1.35, 2.15, 0.1, mat(0x4e3428, { roughness: 0.55 }));
-    door.position.set(i * 24, 1.08, 6.2);
+    const door = box(1.1, 2.15, 0.1, mat(0x4e3428, { roughness: 0.55 }));
+    door.position.set(i * ROOM_PITCH, 1.08, 6.2);
     door.userData.station = "door";
     door.userData.roomSlot = i;
     door.name = `door-${i}`;
-    door.castShadow = true;
+    door.castShadow = false;
     scene.add(door);
   }
 }
