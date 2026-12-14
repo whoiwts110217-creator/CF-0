@@ -29,7 +29,7 @@ permissions:
 jobs:
   source-only-access-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,6 +50,8 @@ jobs:
         run: node --test archive/clarity-card/tests/*.test.mjs
       - name: Test learning lab at phone-width Chromium viewport
         run: node automation_200/mission_control/tests/browser_smoke.mjs
+      - name: Smoke the focus workspace command loop
+        run: node automation_200/mission_control/tests/focus-workspace-browser-smoke.mjs
       - name: Test $15 Clarity Brief public-safe service inquiry and existing links
         run: node --test archive/clarity-brief/tests/*.test.mjs
       - name: Test first-visit homepage at 390px and Spanish switch

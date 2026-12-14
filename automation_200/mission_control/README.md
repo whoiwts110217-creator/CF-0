@@ -16,6 +16,10 @@ A read-only dashboard for Kiara Lynn Rose Smith’s Caveman Focus. It reads publ
 - **Hosted verification November 9:** [GitHub Pages Mission Control](https://whoiwts110217-creator.github.io/CF-0/mission-control/) exposed the new *Show restricted* and *Tool power* controls in its delivered page. The older `cf0-mission-control.whoiwts110217.chatgpt.site` copy was missing them; prefer GitHub Pages. Page content presence is not proof of JavaScript refresh, HP deployment or session-level autonomy.
 - The application reads public GitHub URLs without authentication or write access.
 
+## Focus workspace
+
+[Focus workspace](dist/focus-workspace/) is a separate, device-local office for personal cards, a 24-hour crew, and typed or spoken requests. It is not a CF-200 work order, not the public relay, and not proof that the HP ran anything. Records stay in this browser (IndexedDB). The small settings key is `cf0.focus-workspace.v1`. How to run it, and what is still deferred, is in [dist/focus-workspace/README.md](dist/focus-workspace/README.md).
+
 ## Development
 
 Serve the dist folder with a static web server. The source distribution reads GitHub directly. Hosted packaging also includes a generated dist/snapshot.json baseline and its pinned commit.
