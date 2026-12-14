@@ -49,9 +49,9 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Round 3 evidence below was taken on this tree before the commit hash existed. The hash is filled in on the next line once this commit is known.
+Round 3 evidence below was taken on the tree that became `d3ef19a`.
 
-Commit: pending this round-3 report. Earlier: `88278b3` (100 room files, bloom, poses). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
+Commit: `d3ef19a` (cabinet placement, breaks, streak). Earlier: `88278b3` (100 room files, bloom, poses). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
 
 This round, checked in headless Chromium on SwiftShader:
 
