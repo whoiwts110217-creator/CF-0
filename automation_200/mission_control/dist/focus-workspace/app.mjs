@@ -32,6 +32,9 @@ let lastClock = "";
 let lastInbox = "";
 let lastAgents = "";
 let lastLog = "";
+let building = { rooms: [], room_pitch: 24 };
+let activeThread = null;
+let editorSig = "";
 
 const voice = createVoice({
   Recognition: window.SpeechRecognition || window.webkitSpeechRecognition,
@@ -45,12 +48,14 @@ const voice = createVoice({
 init().catch(error => setStatus(error.message || "The office failed to start."));
 
 async function init() {
-  const [room, libraryDoc, utteranceDoc, skillDoc] = await Promise.all([
+  const [room, libraryDoc, utteranceDoc, skillDoc, buildingDoc] = await Promise.all([
     fetch("./data/room-001.json").then(readJson),
     fetch("./data/task-library.json").then(readJson),
     fetch("./data/utterances.json").then(readJson),
     fetch("./data/skills.json").then(readJson),
+    fetch("./data/building.json").then(readJson),
   ]);
+  building = buildingDoc;
   const loaded = readSettings(localStorage);
   settings = loaded.settings;
   settingsPreserve = loaded.preserve === true;
@@ -76,6 +81,14 @@ async function init() {
     motionMs: reducedMotion || settings.preferences.calmMode ? 0 : 5700,
   });
   office.setSpeed(settings.preferences.speed);
+  for (const entry of building.rooms.filter(item => item.loaded && item.id !== "room-001")) {
+    try {
+      const packed = await fetch(`./data/${entry.id}.json`).then(readJson);
+      office.adoptRoom(packed);
+    } catch {
+      setStatus(`${entry.name} is listed, but data/${entry.id}.json did not load.`);
+    }
+  }
   bind();
   applySettingsToForm();
   paint(true);
@@ -162,6 +175,8 @@ function bind() {
   $("feedback-talk").addEventListener("pointerdown", event => { event.preventDefault(); feedbackVoice.start(); });
   $("feedback-talk").addEventListener("pointerup", () => feedbackVoice.stop());
   $("feedback-close").onclick = () => $("feedback-dialog").close();
+  $("feedback-reply").onclick = () => pushFeedback(false);
+  $("feedback-accept").onclick = () => pushFeedback(true);
   $("feedback-form").addEventListener("submit", event => {
     event.preventDefault();
     saveFeedback();
@@ -306,7 +321,10 @@ function bind() {
     if (!world) return;
     const hit = world.stationAt(event.clientX, event.clientY);
     if (hit === "feedback") openFeedback(feedbackSpot);
-    else if (hit?.agentId) selectAgent(hit.agentId);
+    else if (hit?.door != null) {
+      const room = building.rooms.filter(item => item.loaded)[hit.door];
+      if (room) chooseRoom(room);
+    } else if (hit?.agentId) selectAgent(hit.agentId);
   });
   canvas.addEventListener("pointerdown", () => {
     if ($("view-2d").checked) return;
@@ -440,18 +458,24 @@ function paint(force) {
     world?.setClock(snap.clock);
   }
   world?.setLighting(snap.lighting, settings.preferences.calmMode);
-  world?.setAgents(snap.agents);
-  const agentSig = snap.agents.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}`).join("|");
+  world?.setAgents(snap.agents, snap.activeRoom);
+  const crew = snap.agents.filter(agent => agent.roomId === snap.activeRoom);
+  const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}`).join("|");
   if (agentSig !== lastAgents || force) {
     lastAgents = agentSig;
-    paintAgents(snap.agents);
-    paintFloor(snap.agents);
+    paintAgents(crew);
+    paintFloor(crew);
   }
   const items = visibleItems();
   const inboxSig = items.map(item => `${item.id}:${item.status}`).join("|") + settings.preferences.showRoutine;
   if (inboxSig !== lastInbox || force) {
     lastInbox = inboxSig;
     paintInbox(items);
+    paintBoard();
+    paintEditor();
+    paintPayables();
+    paintRooms(snap.activeRoom);
+    paintProposals();
   }
   const log = office.document().log;
   const logSig = log.length ? log[log.length - 1].id : "0";
@@ -471,11 +495,14 @@ function paint(force) {
 }
 
 function visibleItems() {
-  return office.document().items.filter(item => {
+  const items = office.document().items.filter(item => {
     if (item.status === "trashed") return false;
     if (!settings.preferences.showRoutine && item.kind === "routine") return false;
     return true;
-  }).slice(-40).reverse();
+  });
+  const pinned = items.filter(item => ["invoice", "quote", "meeting", "bill", "summary", "payable-summary"].includes(item.kind));
+  const rest = items.filter(item => !pinned.includes(item)).slice(-24);
+  return [...pinned, ...rest].reverse();
 }
 
 function paintAgents(agents) {
@@ -575,6 +602,173 @@ function paintFloor(agents) {
     dot.textContent = `${agent.name.split(" ").slice(-1)} · ${agent.status}`;
     floorMap.append(dot);
   }
+}
+
+function paintBoard() {
+  const host = $("work-board");
+  host.replaceChildren();
+  const tasks = office.document().items.filter(item => item.kind === "task" && item.status === "active" && item.roomId === office.view().activeRoom);
+  for (const column of ["BACKLOG", "NEXT", "NOW", "DONE"]) {
+    const col = document.createElement("div");
+    col.className = "column";
+    const title = document.createElement("h3");
+    const rows = tasks.filter(item => item.column === column);
+    title.textContent = `${column} ${rows.length}`;
+    col.append(title);
+    for (const card of rows.slice(-4)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = card.title;
+      button.onclick = () => { selectedId = card.id; office.select(card.id); paint(true); };
+      col.append(button);
+    }
+    host.append(col);
+  }
+}
+
+function paintEditor() {
+  const item = office.document().items.find(row => row.id === selectedId && row.status === "active");
+  const sig = item ? `${item.id}:${item.total}:${item.fields?.lines?.length || 0}:${item.body}` : "";
+  if (sig === editorSig) return;
+  editorSig = sig;
+  const host = $("editor-body");
+  $("editor-title").textContent = item ? item.title : "Record";
+  host.replaceChildren();
+  if (!item || !["invoice", "quote", "meeting"].includes(item.kind)) {
+    const note = document.createElement("p");
+    note.className = "fine";
+    note.textContent = "Select an invoice, quote, or meeting.";
+    host.append(note);
+    return;
+  }
+  if (item.kind === "invoice") {
+    const form = document.createElement("form");
+    const lines = item.fields?.lines || [];
+    lines.forEach((line, index) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<input data-desc="${index}" value="${escapeAttr(line.description)}" aria-label="Line ${index + 1}"><input data-qty="${index}" value="${line.qty ?? 1}" inputmode="decimal" aria-label="Qty ${index + 1}" style="width:64px"><input data-amt="${index}" value="${line.amount ?? ""}" placeholder="amount" inputmode="decimal" aria-label="Amount ${index + 1}" style="width:88px">`;
+      form.append(row);
+    });
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.textContent = `Save lines · total ${item.total}`;
+    form.append(save);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const next = lines.map((line, index) => ({
+        description: form.querySelector(`[data-desc="${index}"]`).value,
+        qty: form.querySelector(`[data-qty="${index}"]`).value,
+        amount: form.querySelector(`[data-amt="${index}"]`).value,
+      }));
+      office.editInvoice(item.id, { lines: next });
+      editorSig = "";
+      paint(true);
+      persist();
+    });
+    const note = document.createElement("p");
+    note.className = "fine";
+    note.textContent = item.body;
+    host.append(form, note);
+    return;
+  }
+  const body = document.createElement("p");
+  body.className = "fine";
+  body.textContent = item.body || "";
+  host.append(body);
+}
+
+function paintPayables() {
+  const host = $("payables-ledger");
+  const bills = office.document().items.filter(item => item.kind === "bill" && item.status === "active");
+  const summary = [...office.document().items].reverse().find(item => item.kind === "payable-summary");
+  host.replaceChildren();
+  const note = document.createElement("p");
+  note.className = "fine";
+  note.textContent = summary?.body || "No vendor rows yet. Add one below. Totals stay at 0 until you do.";
+  host.append(note);
+  if (!bills.length) return;
+  const table = document.createElement("table");
+  table.innerHTML = "<thead><tr><th>Bill</th><th>Open</th><th>Status</th></tr></thead>";
+  const body = document.createElement("tbody");
+  for (const bill of bills) {
+    const row = summary?.summary?.rows?.find(item => item.id === bill.id);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${escapeText(bill.label || bill.title)}</td><td>${row ? row.open : bill.amount}</td><td>${row?.status || "—"}</td>`;
+    body.append(tr);
+  }
+  table.append(body);
+  host.append(table);
+}
+
+function paintRooms(activeRoom) {
+  const host = $("room-list");
+  const loaded = building.rooms.filter(room => room.loaded).length;
+  $("room-count").textContent = `${loaded} loaded / ${building.rooms.length}`;
+  const sig = `${activeRoom}:${building.rooms.length}`;
+  if (host.dataset.sig === sig) return;
+  host.dataset.sig = sig;
+  host.replaceChildren();
+  for (const room of building.rooms) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = room.loaded ? room.name : `${room.name} · not loaded`;
+    button.setAttribute("aria-pressed", String(room.id === activeRoom));
+    button.onclick = () => chooseRoom(room);
+    host.append(button);
+  }
+}
+
+function chooseRoom(room) {
+  if (!room.loaded) {
+    setStatus(`${room.name} is in the building index. This build has not shipped data/${room.id}.json, so that crew was not started. The other rooms keep running.`);
+    return;
+  }
+  office.setActiveRoom(room.id);
+  const index = building.rooms.filter(item => item.loaded).findIndex(item => item.id === room.id);
+  world?.focusRoom(Math.max(0, index));
+  setStatus(`Now in ${room.name}. That crew keeps its own memory and schedule.`);
+  lastAgents = "";
+  paint(true);
+  persist();
+}
+
+function paintProposals() {
+  const host = $("proposal-list");
+  const queued = (office.document().proposals || []).filter(item => item.status === "queued");
+  host.replaceChildren();
+  if (!queued.length) {
+    const li = document.createElement("li");
+    li.textContent = "No proposals. Ask for the same thing three times and one shows up here.";
+    host.append(li);
+    return;
+  }
+  for (const proposal of queued) {
+    const li = document.createElement("li");
+    const text = document.createElement("p");
+    text.textContent = `${proposal.title}. ${proposal.body}`;
+    const row = document.createElement("div");
+    row.className = "row";
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.textContent = "Approve";
+    approve.onclick = () => { office.review(proposal.id, "approve"); paint(true); persist(); setStatus("Approved on this device. The program was not changed."); };
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.textContent = "Dismiss";
+    dismiss.onclick = () => { office.review(proposal.id, "dismiss"); paint(true); persist(); };
+    row.append(approve, dismiss);
+    li.append(text, row);
+    host.append(li);
+  }
+}
+
+function escapeAttr(value) {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+function escapeText(value) {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 }
 
 function stationPoint(agent) {
@@ -688,18 +882,32 @@ function saveFeedback() {
   const text = $("feedback-text").value.trim();
   if (!text) { setStatus("Write or speak the note before saving."); return; }
   const img = $("shot");
-  office.addThread({
+  const thread = office.addThread({
     id: `thread-${Date.now().toString(36)}`,
     spot: feedbackSpot,
     highlight: shotRect,
     image: img.src || null,
     captureNote: $("feedback-capture").textContent,
-    revisions: [{ at: new Date().toISOString(), text, source: "typed" }],
+    revisions: [{ at: new Date().toISOString(), text, source: "typed", role: "owner" }],
     status: "open",
     createdAt: new Date().toISOString(),
   });
-  $("feedback-dialog").close();
-  setStatus("Feedback note saved on this device, tied to that spot.");
+  activeThread = thread.id;
+  $("feedback-proposal").textContent = thread.proposal || "";
+  $("feedback-text").value = "";
+  setStatus(thread.proposal || "Feedback note saved.");
+  persist();
+}
+
+function pushFeedback(accept) {
+  if (!activeThread) { setStatus("Save a note before pushing back."); return; }
+  const text = accept ? "accept" : $("feedback-text").value.trim();
+  if (!text) { setStatus("Say what to change, or accept the proposal."); return; }
+  const result = office.argueThread(activeThread, text, new Date().toISOString());
+  $("feedback-proposal").textContent = result.reply;
+  $("feedback-text").value = "";
+  setStatus(result.reply);
+  if (result.accepted) $("feedback-dialog").close();
   persist();
 }
 

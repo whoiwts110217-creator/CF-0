@@ -96,9 +96,9 @@ try {
     await pause(300);
   }
   assert.match(heard, /not issued/i, "voice command did not draft an invoice: " + heard);
-  const card = await value("document.querySelector('#inbox-list button.card')?.textContent || ''");
+  const card = await value("[...document.querySelectorAll('#inbox-list button.card')].find(node => /Draft invoice/.test(node.textContent))?.textContent || ''");
   assert.match(card, /Draft invoice/);
-  await value("document.querySelector('#inbox-list button.card').click(); document.getElementById('copier-zone').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));");
+  await value("const card=[...document.querySelectorAll('#inbox-list button.card')].find(node => /Draft invoice/.test(node.textContent)); card.click(); document.getElementById('copier-zone').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));");
   await pause(300);
   const copied = await value("document.getElementById('inbox-list').innerText");
   assert.match(copied, /\(copy\)/);

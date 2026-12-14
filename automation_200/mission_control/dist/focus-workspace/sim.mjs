@@ -2,7 +2,7 @@
 
 import { DAY_MS, MAX_CATCHUP_MS, MINUTE_MS, clampSpeed, dayKeyFromDate, formatClock, lightingForMinute, minuteOfDay, startOfLocalDay } from "./clock.mjs";
 import { emptyQuoteInputs, quoteFromInputs } from "./quote.mjs";
-import { summarizeBills } from "./payables.mjs";
+import { addInvoiceLine, advanceWork, argueFeedback, dailySummary, ensureDraftInvoice, ensureQuote, noteQuoteStep, observeCommand, openMeetingStep, proposeFeedback, reviewProposal, setInvoiceFields } from "./records.mjs";
 import { blockAt, buildDayPlan, insertInterrupt, isOnDuty } from "./schedule.mjs";
 import { indexUtterances, routeCommand } from "./router.mjs";
 import {
@@ -47,6 +47,11 @@ export function createOffice({
   if (!state.doc.lockedSeed) state.doc.lockedSeed = {};
   if (!state.doc.holds) state.doc.holds = {};
   if (!state.doc.lifecycle) state.doc.lifecycle = {};
+  if (!state.doc.applied) state.doc.applied = {};
+  if (!state.doc.proposals) state.doc.proposals = [];
+  if (!state.doc.observations) state.doc.observations = {};
+  if (!state.doc.localSkills) state.doc.localSkills = [];
+  if (!state.doc.activeRoom) state.doc.activeRoom = state.agents[0]?.roomId || "room-001";
   for (const agent of state.agents) {
     if (state.doc.holds[agent.id]) state.doc.lifecycle[agent.id] = "stopped";
     else if (!state.doc.lifecycle[agent.id]) state.doc.lifecycle[agent.id] = "running";
@@ -78,7 +83,32 @@ export function createOffice({
     resetAgent(id) { resetOne(state, id); },
     addBill(input, wallNow) { return addBill(state, input, wallNow ?? state.wall); },
     updateQuote(id, inputs) { return updateQuote(state, id, inputs); },
-    addThread(thread) { state.doc.threads.push(thread); return thread; },
+    addThread(thread) {
+      thread.proposal = thread.proposal || proposeFeedback(thread.revisions?.[0]?.text || "");
+      thread.revisions = thread.revisions || [];
+      if (thread.proposal) thread.revisions.push({ at: thread.createdAt, text: thread.proposal, source: "local", role: "agent" });
+      state.doc.threads.push(thread);
+      return thread;
+    },
+    argueThread(id, text, nowIso) {
+      const thread = state.doc.threads.find(item => item.id === id);
+      if (!thread) return { accepted: false, reply: "That feedback thread is not on this device." };
+      return argueFeedback(thread, text, nowIso);
+    },
+    editInvoice(id, patch) {
+      const invoice = state.doc.items.find(item => item.id === id && item.kind === "invoice");
+      if (!invoice || invoice.issued) return null;
+      return setInvoiceFields(invoice, patch);
+    },
+    markIssued(id) {
+      const invoice = state.doc.items.find(item => item.id === id && item.kind === "invoice");
+      if (!invoice) return null;
+      invoice.issued = true;
+      return setInvoiceFields(invoice, {});
+    },
+    review(id, decision) { return reviewProposal(state.doc, id, decision); },
+    setActiveRoom(roomId) { state.doc.activeRoom = roomId; },
+    adoptRoom(room) { return adoptRoom(state, room); },
     resolveThread(id) {
       const thread = state.doc.threads.find(item => item.id === id);
       if (thread) thread.status = "resolved";
@@ -152,6 +182,7 @@ function command(state, text, wallNow) {
   }
   mem.requests += 1;
   mem.events.push({ at: dayKey, text: routed.query, action: routed.action });
+  observeCommand(state.doc, routed.action);
   if (mem.events.length > 200) mem.events.splice(0, mem.events.length - 200);
   const blocks = state.plan.plans[agent.id]?.blocks || [];
   if (state.plan.plans[agent.id]) {
@@ -253,16 +284,12 @@ function perform(state, routed, wallNow, dayKey) {
 }
 
 function createInvoice(state, agent, dayKey) {
-  const n = state.doc.items.filter(item => item.kind === "invoice" && item.dayKey === dayKey).length + 1;
-  pushItem(state, agent, dayKey, {
-    kind: "invoice",
-    title: `Draft invoice INV-${dayKey}-${n}`,
-    body: "Draft only. Bill-to and amounts are blank. Issued is false. Nothing was emailed.",
-    issued: false,
-    fields: { from: "", billTo: "", number: `INV-${dayKey}-${n}`, date: dayKey, terms: "", lines: [], internalNote: "Not sent." },
-    total: 0,
-  });
-  return `${agent.name} drafted invoice INV-${dayKey}-${n}. It is not issued and it was not emailed.`;
+  const roomId = agent.roomId || "room-001";
+  const existed = state.doc.items.some(item => item.kind === "invoice" && item.status === "active" && !item.issued && item.dayKey === dayKey && item.roomId === roomId);
+  const invoice = ensureDraftInvoice(state.doc, agent, dayKey, existed ? "schedule" : "voice");
+  if (!existed) invoice.origin = "voice";
+  addInvoiceLine(invoice, "Owner request — amount blank");
+  return `${agent.name} drafted ${invoice.fields.number}. Total ${invoice.total}. It is not issued and it was not emailed.`;
 }
 
 function createOrUpdateQuote(state, agent, dayKey, params) {
@@ -298,16 +325,8 @@ function payablesCard(state, agent, dayKey) {
 }
 
 function meetingCard(state, agent, dayKey) {
-  pushItem(state, agent, dayKey, {
-    kind: "meeting",
-    title: "Meeting prep",
-    body: "Agenda is blank. No attendees were imported. Nothing was emailed.",
-    agenda: "",
-    risks: [],
-    decisions: [],
-    followUps: [],
-  });
-  return `${agent.name} opened a blank meeting prep at the whiteboard.`;
+  const result = openMeetingStep(state.doc, agent, dayKey, "Owner asked for meeting prep");
+  return `${agent.name} opened meeting prep. ${result.text}`;
 }
 
 function taskCard(state, agent, dayKey, title) {
@@ -493,13 +512,18 @@ function emitWindow(state, dayKey, prevMin, nextMin) {
       for (const block of blocks) {
         if (block.skipEmit) continue;
         if (!(block.end > prevMin && block.end <= nextMin)) continue;
-        const id = `sched-${block.id}`;
-        if (state.doc.items.some(item => item.id === id)) continue;
-        const item = itemFromBlock(state, agent, block, dayKey, id);
-        state.doc.items.push(item);
+        if (state.doc.applied[block.id]) continue;
+        state.doc.applied[block.id] = true;
+        const advanced = advanceWork(state.doc, agent, block, dayKey);
         const mem = ensureMemory(state.doc, agent);
         mem.events.push({ at: dayKey, text: block.title, action: "schedule" });
-        events.push(log(state, agent, block.title, "schedule"));
+        if (advanced) {
+          events.push(log(state, agent, advanced.text, "schedule"));
+        } else {
+          const item = itemFromBlock(state, agent, block, dayKey, `sched-${block.id}`);
+          if (!state.doc.items.some(row => row.id === item.id)) state.doc.items.push(item);
+          events.push(log(state, agent, block.title, "schedule"));
+        }
       }
     } catch (error) {
       state.doc.lifecycle[agent.id] = "quarantined";
@@ -543,24 +567,12 @@ function itemFromBlock(state, agent, block, dayKey, id) {
 function closeDay(state, dayKey) {
   const id = `summary-${dayKey}`;
   if (state.doc.items.some(item => item.id === id)) return null;
-  const todays = state.doc.items.filter(item => item.dayKey === dayKey && item.status !== "trashed");
-  const byAgent = new Map();
-  for (const item of todays) {
-    if (!item.agentName || item.kind === "summary") continue;
-    byAgent.set(item.agentName, (byAgent.get(item.agentName) || 0) + 1);
-  }
-  const lines = [...byAgent.entries()].map(([name, n]) => `${name}: ${n} cards`);
-  const work = todays.filter(item => !["routine", "summary"].includes(item.kind));
-  const body = [
-    lines.join("\n") || "No cards were filed.",
-    `Work products: ${work.length}.`,
-    "This summary is local history, not a verified shop total.",
-  ].join("\n");
+  const summary = dailySummary(state.doc, dayKey);
   const item = {
     id,
     kind: "summary",
-    title: `Daily summary ${dayKey}`,
-    body,
+    title: summary.title,
+    body: summary.body,
     status: "active",
     createdAt: new Date(state.sim).toISOString(),
     dayKey,
@@ -620,6 +632,9 @@ function replayToday(state, nextSeed) {
   state.seed = nextSeed;
   state.doc.items = state.doc.items.filter(item => !(item.origin === "schedule" && item.dayKey === key) && item.id !== `summary-${key}`);
   state.doc.log = state.doc.log.filter(line => !(line.origin === "schedule" && line.dayKey === key));
+  for (const appliedId of Object.keys(state.doc.applied || {})) {
+    if (String(appliedId).startsWith(key)) delete state.doc.applied[appliedId];
+  }
   state.plan = buildDayPlan({
     agents: state.agents,
     library: state.library,
@@ -628,6 +643,24 @@ function replayToday(state, nextSeed) {
   });
   const dayStart = startOfLocalDay(new Date(state.sim));
   advance(state, dayStart, state.sim);
+}
+
+function adoptRoom(state, room) {
+  const have = new Set(state.agents.map(agent => agent.id));
+  const added = [];
+  for (const agent of room.agents || []) {
+    if (have.has(agent.id)) continue;
+    const next = { ...agent, index: added.length, roomId: agent.roomId || room.room_id };
+    state.agents.push(next);
+    added.push(next);
+    state.doc.lifecycle[next.id] = state.doc.holds[next.id] ? "stopped" : "running";
+    ensureMemory(state.doc, next);
+    const dayKey = state.plan.dayKey;
+    const plan = buildDayPlan({ agents: [next], library: state.library, dayKey, seed: seedFor(state, dayKey) });
+    state.plan.plans[next.id] = plan.plans[next.id];
+  }
+  if (added.length) advance(state, startOfLocalDay(new Date(state.sim)), state.sim);
+  return added.length;
 }
 
 function setLifecycle(state, id, next) {
@@ -655,6 +688,7 @@ function view(state) {
     lighting,
     speed: state.speed,
     seed: seedFor(state, dayKey),
+    activeRoom: state.doc.activeRoom,
     session: state.doc.session,
     agents: state.agents.map(agent => {
       const life = state.doc.lifecycle[agent.id] || "stopped";
@@ -672,6 +706,8 @@ function view(state) {
         role: agent.role,
         shift: agent.shift,
         index: agent.index,
+        roomId: agent.roomId || "room-001",
+        roomName: agent.roomName || "",
         lifecycle: life,
         onDuty,
         station: block?.station || "entrance",

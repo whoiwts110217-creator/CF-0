@@ -7,7 +7,7 @@
   "category": "business",
   "description": "Create and issue invoices from the CF0 invoice template shape.",
   "agent_count": 10,
-  "omitted_rooms": "Rooms 2-100 stay in the owner catalog and are not shipped in v1.",
+  "loaded": true,
   "agents": [
     {
       "id": "agent-001-01",
@@ -45,7 +45,9 @@
         "quote.markup"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-01",
         "config_namespace": "cf0.config.agent-001-01",
@@ -119,7 +121,9 @@
         "quote.validate"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-02",
         "config_namespace": "cf0.config.agent-001-02",
@@ -193,7 +197,9 @@
         "quote.compare"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-03",
         "config_namespace": "cf0.config.agent-001-03",
@@ -265,7 +271,9 @@
         "invoice.create"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-04",
         "config_namespace": "cf0.config.agent-001-04",
@@ -340,7 +348,9 @@
         "invoice.export"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-05",
         "config_namespace": "cf0.config.agent-001-05",
@@ -414,7 +424,9 @@
         "payables.float_gap"
       ],
       "shift": "day",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-06",
         "config_namespace": "cf0.config.agent-001-06",
@@ -486,7 +498,9 @@
         "payables.partial"
       ],
       "shift": "swing",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-07",
         "config_namespace": "cf0.config.agent-001-07",
@@ -560,7 +574,9 @@
         "payables.summary"
       ],
       "shift": "swing",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-08",
         "config_namespace": "cf0.config.agent-001-08",
@@ -634,7 +650,9 @@
         "board.move"
       ],
       "shift": "night",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-09",
         "config_namespace": "cf0.config.agent-001-09",
@@ -706,7 +724,9 @@
         "board.owner_gate"
       ],
       "shift": "night",
-      "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+      "roomId": "room-001",
+      "roomName": "Invoice Desk",
+      "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
       "independence": {
         "memory_namespace": "cf0.agent.agent-001-10",
         "config_namespace": "cf0.config.agent-001-10",

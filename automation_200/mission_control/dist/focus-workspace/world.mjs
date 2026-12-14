@@ -3,6 +3,10 @@
 import * as THREE from "./vendor/three.module.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
+import { EffectComposer } from "./vendor/post/EffectComposer.js";
+import { RenderPass } from "./vendor/post/RenderPass.js";
+import { UnrealBloomPass } from "./vendor/post/UnrealBloomPass.js";
+import { OutputPass } from "./vendor/post/OutputPass.js";
 import { DESKS, ROOM, STATIONS, stationPosition } from "./layout.mjs";
 
 const SHIRTS = [0x2f5d50, 0x8c4a3a, 0x31456e, 0x6e5830, 0x3e5a34, 0x6a3a52, 0x2f555c, 0x74562e, 0x3d4a38, 0x5a4032];
@@ -21,7 +25,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb7d4f2);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.08, 80);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.08, 180);
   camera.position.set(4.8, 3.15, 4.55);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -45,12 +49,16 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   sun.shadow.normalBias = 0.035;
   scene.add(sun, sun.target);
 
-  const bulbs = [[-3.2, 2.95, -1.2], [3.2, 2.95, -1.2], [0, 2.95, 2.4]].map(pos => {
-    const light = new THREE.PointLight(0xffe1b8, 0, 10, 2);
-    light.position.set(pos[0], pos[1], pos[2]);
-    scene.add(light);
-    return light;
-  });
+  const shells = [];
+  for (let slot = 0; slot < 4; slot += 1) {
+    const shell = new THREE.Group();
+    shell.name = `room-shell-${slot}`;
+    shell.position.x = slot * 24;
+    buildRoom(shell, slot === 0 || quality === "high");
+    scene.add(shell);
+    shells.push(shell);
+  }
+  buildHallway(scene, 4);
 
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(-0.4, 1.05, -0.6);
@@ -61,14 +69,19 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   controls.maxDistance = 16;
   controls.update();
 
-  buildRoom(scene);
-  const clockLabel = makeWallClock(scene);
+  const clockLabel = makeWallClock(shells[0]);
   const people = new Map();
   const pickables = [];
-  for (const [name, pos] of Object.entries(STATIONS)) {
-    const marker = scene.getObjectByName(`station-${name}`);
-    if (marker) pickables.push(marker);
-    else void pos;
+  scene.traverse(obj => {
+    if (obj.userData?.station) pickables.push(obj);
+  });
+  let roomX = 0;
+  let composer = null;
+  if (quality === "high") {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(800, 600), 0.18, 0.35, 0.86));
+    composer.addPass(new OutputPass());
   }
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.42, 0.55, 40),
@@ -99,6 +112,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    composer?.setSize(w, h);
   }
   resize();
 
@@ -108,7 +122,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     if (walk) stepWalk();
     else controls.update();
     for (const person of people.values()) stepPerson(person, now);
-    renderer.render(scene, camera);
+    if (composer) composer.render();
+    else renderer.render(scene, camera);
   }
   renderer.setAnimationLoop(frame);
 
@@ -129,20 +144,21 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       sun.color.setHex(light.sun);
       sun.intensity = calm ? 1.2 : light.sunIntensity;
       const elev = Math.max(0.15, light.elevation);
-      sun.position.set(Math.cos(light.azimuth) * 14, 2 + elev * 12, Math.sin(light.azimuth) * 8);
-      sun.target.position.set(0, 0.8, 0);
+      sun.position.set(roomX + Math.cos(light.azimuth) * 14, 2 + elev * 12, Math.sin(light.azimuth) * 8);
+      sun.target.position.set(roomX, 0.8, 0);
       const interior = calm ? Math.min(light.interior, 0.35) : light.interior;
-      bulbs.forEach(bulb => { bulb.intensity = 8 + interior * 46; });
+      scene.traverse(obj => {
+        if (obj.isPointLight) obj.intensity = 8 + interior * 46;
+        if (obj.name === "window-glass" && obj.material?.emissive) {
+          obj.material.color.setHex(light.window);
+          obj.material.emissive.setHex(light.window);
+          obj.material.emissiveIntensity = 0.15 + interior * 0.25;
+        }
+      });
       renderer.toneMappingExposure = calm ? 1 : light.exposure;
-      const glass = scene.getObjectByName("window-glass");
-      if (glass?.material?.emissive) {
-        glass.material.color.setHex(light.window);
-        glass.material.emissive.setHex(light.window);
-        glass.material.emissiveIntensity = 0.15 + interior * 0.25;
-      }
     },
     setClock(text) { paintClock(clockLabel, text); },
-    setAgents(list) {
+    setAgents(list, activeRoom) {
       for (const agent of list) {
         let person = people.get(agent.id);
         if (!person) {
@@ -151,24 +167,36 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
           people.set(agent.id, person);
           pickables.push(person);
         }
-        const show = agent.lifecycle !== "stopped" && (agent.onDuty || agent.status === "Interrupted");
+        const slot = roomSlot(agent.roomId);
+        const show = agent.roomId === (activeRoom || "room-001") && agent.lifecycle !== "stopped" && (agent.onDuty || agent.status === "Interrupted");
         const wasVisible = person.visible;
         person.visible = show;
-        const spot = stationPosition(agent.station, agent.index);
-        person.userData.target.set(spot.x, 0, spot.z);
+        const spot = stationPosition(agent.station, agent.index % 10);
+        person.userData.target.set(spot.x + slot * 24, 0, spot.z);
+        person.userData.station = agent.station;
         if (!person.userData.placed || (show && !wasVisible) || reducedMotion) {
-          person.position.set(spot.x, 0, spot.z);
+          person.position.copy(person.userData.target);
           person.userData.placed = true;
         }
         person.userData.walking = person.position.distanceTo(person.userData.target) > 0.2;
         if (person.userData.task !== agent.task || person.userData.status !== agent.status) {
           person.userData.task = agent.task;
           person.userData.status = agent.status;
-          paintLabel(person.userData.label, agent.name.replace(/^Invoice Desk /, ""), agent.status);
-          const screen = scene.getObjectByName(`screen-${agent.index}`);
-          if (screen) paintScreen(screen.material.map, agent.name, agent.task);
+          paintLabel(person.userData.label, agent.name.split(" ").slice(-1)[0], agent.status);
+          const shell = scene.getObjectByName(`room-shell-${slot}`);
+          const screen = shell?.getObjectByName(`screen-${agent.index % 10}`);
+          if (screen) paintScreen(screen.material.map, agent.name.split(" ").slice(-1)[0], agent.task);
         }
       }
+    },
+    focusRoom(slot) {
+      roomX = slot * 24;
+      controls.target.set(roomX - 0.4, 1.05, -0.6);
+      if (!walk) camera.position.set(roomX + 4.8, 3.15, 4.55);
+      sun.shadow.camera.left = -14;
+      sun.shadow.camera.right = 14;
+      sun.shadow.camera.updateProjectionMatrix();
+      controls.update();
     },
     highlight(station) {
       const pos = STATIONS[station];
@@ -185,6 +213,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       for (const hit of hits) {
         let obj = hit.object;
         while (obj) {
+          if (obj.userData.station === "door") return { door: obj.userData.roomSlot };
           if (obj.userData.station) return obj.userData.station;
           if (obj.userData.agentId) return { agentId: obj.userData.agentId };
           obj = obj.parent;
@@ -237,8 +266,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     const strafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
     camera.position.x += Math.sin(yaw) * forward * speed + Math.cos(yaw) * strafe * speed;
     camera.position.z += Math.cos(yaw) * forward * speed - Math.sin(yaw) * strafe * speed;
-    camera.position.x = THREE.MathUtils.clamp(camera.position.x, ROOM.minX + 0.4, ROOM.maxX - 0.4);
-    camera.position.z = THREE.MathUtils.clamp(camera.position.z, ROOM.minZ + 0.4, ROOM.maxZ - 0.4);
+    camera.position.x = THREE.MathUtils.clamp(camera.position.x, ROOM.minX + 0.4, 24 * 3 + ROOM.maxX - 0.4);
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z, ROOM.minZ + 0.4, 9.2);
     camera.position.y = 1.65;
     camera.lookAt(
       camera.position.x + Math.sin(yaw) * Math.cos(pitch),
@@ -268,7 +297,35 @@ function stepPerson(person, now) {
   person.position.y = person.userData.walking ? Math.abs(Math.sin(now * 0.016)) * 0.03 : 0;
 }
 
+function roomSlot(roomId) {
+  const n = Number(String(roomId || "room-001").replace(/\D/g, ""));
+  return Number.isFinite(n) ? Math.max(0, n - 1) : 0;
+}
+
+function buildHallway(scene, count) {
+  const floorMat = mat(0x6a5e52, { roughness: 0.84 });
+  const span = (count - 1) * 24 + 18;
+  const floor = box(span, 0.06, 3.4, floorMat);
+  floor.position.set((count - 1) * 12, 0.03, 7.7);
+  floor.receiveShadow = true;
+  scene.add(floor);
+  for (let i = 0; i < count; i += 1) {
+    const door = box(1.35, 2.15, 0.1, mat(0x4e3428, { roughness: 0.55 }));
+    door.position.set(i * 24, 1.08, 6.2);
+    door.userData.station = "door";
+    door.userData.roomSlot = i;
+    door.name = `door-${i}`;
+    door.castShadow = true;
+    scene.add(door);
+  }
+}
+
 function buildRoom(scene) {
+  for (const pos of [[-3.2, 2.95, -1.2], [3.2, 2.95, -1.2], [0, 2.95, 2.4]]) {
+    const light = new THREE.PointLight(0xffe1b8, 12, 11, 2);
+    light.position.set(pos[0], pos[1], pos[2]);
+    scene.add(light);
+  }
   const plaster = mat(0xd7d0c4, { roughness: 0.92 });
   const trim = mat(0xefeae2, { roughness: 0.8 });
   const wood = mat(0x8a6844, { map: woodTexture(), roughness: 0.72 });
@@ -385,7 +442,12 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot) {
   const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.08, 16), mat(0xf4f1ea, { roughness: 0.4 }));
   mug.position.set(0.52, 0.81, 0.12);
   mug.castShadow = true;
-  group.add(mug);
+  const lamp = new THREE.Mesh(
+    new THREE.SphereGeometry(0.04, 10, 8),
+    new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffb45a, emissiveIntensity: 0.9, roughness: 0.35 }),
+  );
+  lamp.position.set(-0.48, 0.92, -0.05);
+  group.add(mug, lamp);
   if (index % 2 === 0) {
     const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), plant);
     foliage.position.set(-0.52, 0.9, 0.1);
@@ -551,6 +613,11 @@ function makePerson(agent) {
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), skinMat);
   head.position.y = 1.55;
   head.castShadow = true;
+  const eyeMat = mat(0x1c1915, { roughness: 0.25 });
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), eyeMat);
+  eyeL.position.set(-0.045, 1.57, 0.11);
+  const eyeR = eyeL.clone();
+  eyeR.position.x = 0.045;
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.135, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(hair, { roughness: 0.7 }));
   cap.position.y = 1.57;
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.32, 6, 12), cloth);
@@ -566,7 +633,7 @@ function makePerson(agent) {
   legR.position.x = 0.08;
   const label = makeSprite(agent.name.replace(/^Invoice Desk /, ""), "Working");
   label.position.y = 1.92;
-  group.add(head, cap, torso, armL, armR, legL, legR, label);
+  group.add(head, eyeL, eyeR, cap, torso, armL, armR, legL, legR, label);
   group.userData.limbs = { armL, armR, legL, legR };
   group.userData.label = label;
   const blob = new THREE.Mesh(

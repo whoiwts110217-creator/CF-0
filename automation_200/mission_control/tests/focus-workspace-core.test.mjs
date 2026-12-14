@@ -205,10 +205,12 @@ test("a command files a real invoice and the day resumes", () => {
   const result = office.command("Hey CF, new invoice from the template shape", at(10, 0));
   assert.equal(result.ok, true);
   assert.match(result.message, /not issued/i);
-  const invoice = office.document().items.find(item => item.kind === "invoice" && item.origin === "voice");
+  const invoice = office.document().items.find(item => item.kind === "invoice" && item.status === "active" && !item.issued);
   assert.ok(invoice);
   assert.equal(invoice.issued, false);
   assert.equal(invoice.sample, false);
+  assert.ok(invoice.fields.lines.some(line => /Owner request/i.test(line.description)));
+  assert.equal(invoice.total, 0);
   const after = office.plan().plans[result.agent.id].blocks;
   assert.ok(after.some(block => block.interrupt));
   assert.ok(after.some(block => block.resume));
@@ -257,7 +259,8 @@ test("crossing midnight files one daily summary", () => {
   office.tick(at(23, 50) + 20 * 60 * 1000);
   const summary = office.document().items.find(item => item.kind === "summary" && item.dayKey === "2026-06-15");
   assert.ok(summary);
-  assert.match(summary.body, /Work products/);
+  assert.match(summary.body, /Invoices:/);
+  assert.match(summary.body, /Nothing was emailed/);
   const summaries = office.document().items.filter(item => item.id === summary.id);
   assert.equal(summaries.length, 1);
 });

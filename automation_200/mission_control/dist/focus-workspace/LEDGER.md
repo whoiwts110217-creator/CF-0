@@ -13,9 +13,16 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 
 ## Current verified checkpoint
 
-Commit: `348108437dbefe9c131fe36d35a401421f4b13e5`
+Commit: filled after this round's commit. The previous verified office loop is `348108437dbefe9c131fe36d35a401421f4b13e5`.
 
-Unit tests (14) and the Chromium smoke passed on that commit. The browser session below was the same tree: night and 10:00 screenshots, then the invoice, copy, trash, undo, and reload checks. A later commit may only update this ledger.
+This round, checked in Chromium on `http://127.0.0.1:8000/focus-workspace/` (SwiftShader):
+
+- One draft invoice per room. Editing qty 2 and amount 40 saved total 80, with the other lines still unpriced. Body said not emailed.
+- Work board showed BACKLOG / NEXT / NOW / DONE, including “Action:” cards from meeting steps.
+- Room list read “4 loaded / 100”. Quote Calculator switched the crew and the camera. Vendor Payables (not shipped) stayed unloaded and said so. The other rooms kept running.
+- Asking “who is on duty” three times queued a local shortcut proposal. Approving it does not change the program.
+- Unit tests: focus-workspace-core (14) and focus-workspace-records (5). Browser smoke passed after the inbox selector followed the pinned invoice.
+- No uncaught page exceptions in that session.
 
 ## Completed, with evidence
 
@@ -31,7 +38,7 @@ Unit tests (14) and the Chromium smoke passed on that commit. The browser sessio
 
 ## Decisions
 
-- v1 loads room 001 only. Rooms 2–100 stay out of the page.
+- Rooms 001–004 ship a crew and run at once. Rooms 005–100 are named doors. Opening one fetches `data/<id>.json` and, if the file is missing, says so without stopping the loaded crews.
 - The host starts those ten agents when the office opens, unless that person was Stopped (a hold flag). Reset stops one agent and clears only that memory namespace. The catalog still says the source default is stopped.
 - Shifts are a host assignment, not in the source catalog: agents 01–06 day (08:00–17:00), 07–08 swing (14:00–23:00), 09–10 night (00:00–08:00 and 22:00–24:00). That split keeps someone on the clock every hour and lets one night shift cross midnight as two windows of the same calendar day.
 - A seed locks to the calendar day. Replay today deletes that day’s schedule cards and rebuilds them. Voice and hand-entered cards stay.
@@ -39,7 +46,7 @@ Unit tests (14) and the Chromium smoke passed on that commit. The browser sessio
 - Focus sessions use real timestamps. Pause time is not counted. Under 60 seconds and cancels are not honest completions. The full break / streak UI is not built.
 - Schedule outputs are local cards with blank amounts. Sample rows are not loaded. Payables totals are zero until a bill is typed.
 - The optional LLM is a session endpoint only. The day and the command loop do not call it.
-- Bloom is emissive materials plus ACES tone mapping. Soft shadows are PCF. Grounding is a contact disc, not SSAO. A postprocessing pass was not vendored.
+- High quality adds a mild UnrealBloom pass (strength 0.18) on top of ACES, PCF soft shadows, and emissive lamps. Low quality and Calm mode skip the bloom. Characters are still original low-poly figures, now with eyes and a walk cycle. Not a clothed cast.
 - Agent isolation is separate IndexedDB keys plus a per-agent try/catch. It is not an OS process. The page says so in the catalog note.
 
 ## Known defects
@@ -55,11 +62,11 @@ Unit tests (14) and the Chromium smoke passed on that commit. The browser sessio
 - Full pomodoro surface: circular timer, short and long breaks, auto-continue, streaks, charts, ambient audio.
 - Progression, XP, anti-farm beyond the honest-session flag, unlocks, prestige.
 - Tool-gun spawn, grab, group, link, and saved layout on every record.
-- Invoice desk, quote calculator, payables ledger, meeting room, work board, and filing cabinet as complete stations. v1 has draft cards, quote math, a bill form, and filing notes.
-- Unknown-type copy opens a thread. A saved reusable copy recipe and a growth patch are not built.
-- Voice boxes store one note and a highlight. Long iterative threads are only extra revisions if you save again; there is no back-and-forth model.
-- Growth lab, self-modification, and approval diffs. None of this page rewrites itself.
-- 100 rooms and 1,000 running agents. Cross-agent mail. Web workers per agent.
+- Invoice lines, quote math, the payables table, the four-column board, and meeting action cards are in. Filing is still a note, not a cabinet. Issued invoices are not emailed.
+- Unknown-type copy opens a thread. A saved reusable copy recipe is not built.
+- Feedback has a local argue loop: the office restates the note, the owner can push back, and Accept stores the revision. It is not a model conversation, and it does not edit source.
+- Growth proposals appear after the same action three times. Approve stores a local shortcut. Dismiss drops it. Nothing rewrites the program.
+- Four rooms run. Ninety-six are indexed and not crewed. Cross-agent mail and per-agent workers are not built.
 - Google Drive OAuth. Semantic search, day planner, prose debriefs.
 - Service worker. Multi-tab locking beyond a settings warning.
 - Spaceship upload, the `.si` redirect, and a verified custom-domain certificate.
@@ -67,4 +74,4 @@ Unit tests (14) and the Chromium smoke passed on that commit. The browser sessio
 
 ## Next executable step
 
-Open the page, press 60× for a few seconds, and confirm a night-shift handoff card appears in the log as the clock crosses a shift boundary. Then start the business-editor slice: editable invoice lines on the draft card, still with issued = false and no send.
+Generate `data/room-005.json` the same way as rooms 001–004 and confirm Vendor Payables loads from its door without resetting Invoice Desk memory. Then add break modes to the focus timer.

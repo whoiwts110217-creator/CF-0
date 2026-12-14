@@ -95,6 +95,14 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 #inbox-list button.card[aria-pressed="true"] { background: #efe6d4; }
 .meta { display: block; color: var(--muted); font-size: 12px; }
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.column { background: rgba(255,255,255,0.45); border-radius: 10px; padding: 6px; min-height: 72px; }
+.column h3 { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.column button { width: 100%; text-align: left; margin-top: 4px; background: #fff; font-size: 12px; }
+#room-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 140px; overflow: auto; }
+#room-list button { font-size: 12px; }
+#payables-ledger table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#payables-ledger td, #payables-ledger th { border-bottom: 1px solid var(--line); text-align: left; padding: 4px; }
 .drops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .drop {
   display: grid; place-items: center; border: 1.5px dashed var(--muted); border-radius: 12px; background: #fff;

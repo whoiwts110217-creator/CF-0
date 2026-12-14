@@ -1,0 +1,909 @@
+{
+  "schema": "cf0.focus_workspace.building.v1",
+  "room_pitch": 24,
+  "loaded_count": 4,
+  "room_count": 100,
+  "note": "Rooms marked loaded ship a crew file. The rest are doors in the index. Opening one fetches data/<id>.json and adds that crew without restarting the others.",
+  "rooms": [
+    {
+      "id": "room-001",
+      "slug": "invoice-desk",
+      "name": "Invoice Desk",
+      "category": "business",
+      "description": "Create and issue invoices from the CF0 invoice template shape.",
+      "loaded": true,
+      "agent_count": 10
+    },
+    {
+      "id": "room-002",
+      "slug": "quote-calculator",
+      "name": "Quote Calculator",
+      "category": "business",
+      "description": "Material, labor, and markup quotes with visible bar-threshold math.",
+      "loaded": true,
+      "agent_count": 10
+    },
+    {
+      "id": "room-003",
+      "slug": "rate-sheet",
+      "name": "Rate Sheet Workshop",
+      "category": "business",
+      "description": "Maintain shop rates and material prices as real local records.",
+      "loaded": true,
+      "agent_count": 10
+    },
+    {
+      "id": "room-004",
+      "slug": "past-jobs",
+      "name": "Past Jobs Archive",
+      "category": "business",
+      "description": "Compare new quotes against imported or entered job history.",
+      "loaded": true,
+      "agent_count": 10
+    },
+    {
+      "id": "room-005",
+      "slug": "vendor-payables",
+      "name": "Vendor Payables",
+      "category": "business",
+      "description": "Track vendor bills, due dates, and payment reality fields.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-006",
+      "slug": "receivables",
+      "name": "Receivables Window",
+      "category": "business",
+      "description": "Customer invoices and expected check dates, empty until real data.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-007",
+      "slug": "float-gap",
+      "name": "Float Gap Watch",
+      "category": "business",
+      "description": "Flag when a customer check lands after a vendor bill is due.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-008",
+      "slug": "vendor-list",
+      "name": "Vendor List",
+      "category": "business",
+      "description": "Vendors, terms, and categories \u2014 no sample names in live mode.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-009",
+      "slug": "meeting-room",
+      "name": "Client Meeting Room",
+      "category": "business",
+      "description": "Prep agendas, risks, decisions, and follow-up tasks.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-010",
+      "slug": "meeting-recap",
+      "name": "Meeting Recap Desk",
+      "category": "business",
+      "description": "Write recaps and attach decisions to the work board.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-011",
+      "slug": "follow-up-drafts",
+      "name": "Follow-up Drafts",
+      "category": "business",
+      "description": "Draft outbound messages that never send without owner yes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-012",
+      "slug": "work-board",
+      "name": "Work Board Wall",
+      "category": "business",
+      "description": "NOW, NEXT, BACKLOG, and Done Log for who is doing what.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-013",
+      "slug": "standup",
+      "name": "Daily Standup",
+      "category": "business",
+      "description": "Review the top board item that does not need the owner.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-014",
+      "slug": "done-log",
+      "name": "Done Log",
+      "category": "business",
+      "description": "Append-only local log of finished board items.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-015",
+      "slug": "filing-inbox",
+      "name": "Filing Inbox",
+      "category": "filing",
+      "description": "Incoming items waiting to be classified.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-016",
+      "slug": "master-records",
+      "name": "Master Records Vault",
+      "category": "filing",
+      "description": "Stable identifiers and source-linked records.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-017",
+      "slug": "working-docs",
+      "name": "Working Documents",
+      "category": "filing",
+      "description": "Drafts and packets in progress.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-018",
+      "slug": "account-command",
+      "name": "Account Command",
+      "category": "filing",
+      "description": "Local pointers to account materials; no credentials in the app.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-019",
+      "slug": "release-archive",
+      "name": "Release Archive",
+      "category": "filing",
+      "description": "Versioned local release packs and notes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-020",
+      "slug": "standing-rules",
+      "name": "Standing Rules Bench",
+      "category": "business",
+      "description": "Owner-approval and sample-data rules as first-class settings.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-021",
+      "slug": "focus-station",
+      "name": "Focus Station",
+      "category": "focus",
+      "description": "The live focus and break timer.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-022",
+      "slug": "break-lounge",
+      "name": "Break Lounge",
+      "category": "focus",
+      "description": "Short and long breaks with honest transitions.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-023",
+      "slug": "task-workbench",
+      "name": "Task Workbench",
+      "category": "focus",
+      "description": "Create, edit, complete, and filter tasks.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-024",
+      "slug": "today-dock",
+      "name": "Today Dock",
+      "category": "focus",
+      "description": "Today's dated work and daily goal.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-025",
+      "slug": "unscheduled-inbox",
+      "name": "Unscheduled Inbox",
+      "category": "focus",
+      "description": "Tasks with no local date yet.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-026",
+      "slug": "project-board",
+      "name": "Project Board",
+      "category": "focus",
+      "description": "Projects, counts, and progress.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-027",
+      "slug": "notes-terminal",
+      "name": "Notes Terminal",
+      "category": "focus",
+      "description": "Autosaved notes linked to tasks or sessions.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-028",
+      "slug": "memory-palace",
+      "name": "Memory Palace",
+      "category": "focus",
+      "description": "Placeable note objects for the same records.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-029",
+      "slug": "scoreboard",
+      "name": "Statistics Scoreboard",
+      "category": "focus",
+      "description": "Local self-recorded minutes, sessions, and charts.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-030",
+      "slug": "streak-hall",
+      "name": "Streak Hall",
+      "category": "focus",
+      "description": "Verified local streaks only.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-031",
+      "slug": "calendar-court",
+      "name": "Calendar Court",
+      "category": "focus",
+      "description": "Day and week views of real tasks and sessions.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-032",
+      "slug": "daily-planner",
+      "name": "Daily Planner",
+      "category": "focus",
+      "description": "Acceptable plans that write real order and dates.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-033",
+      "slug": "settings-bridge",
+      "name": "Settings Bridge",
+      "category": "focus",
+      "description": "Durations, theme, quality, and Calm Mode.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-034",
+      "slug": "theme-atelier",
+      "name": "Theme Atelier",
+      "category": "focus",
+      "description": "Unlocked themes that keep contrast.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-035",
+      "slug": "ambient-audio",
+      "name": "Ambient Audio Booth",
+      "category": "focus",
+      "description": "Local bundled sounds only.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-036",
+      "slug": "notification-center",
+      "name": "Notification Center",
+      "category": "focus",
+      "description": "In-app notices with honest permission states.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-037",
+      "slug": "energy-lab",
+      "name": "Energy Modeling",
+      "category": "focus",
+      "description": "Best focus hours from real timestamps.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-038",
+      "slug": "burnout-watch",
+      "name": "Burnout Watch",
+      "category": "focus",
+      "description": "Warnings from skip, pause, and overload patterns.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-039",
+      "slug": "focus-contracts",
+      "name": "Focus Contracts",
+      "category": "focus",
+      "description": "Signed local commitments.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-040",
+      "slug": "commitment-chamber",
+      "name": "Commitment Chamber",
+      "category": "focus",
+      "description": "Track contract success and honest breach.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-041",
+      "slug": "trash-recovery",
+      "name": "Trash and Recovery",
+      "category": "sandbox",
+      "description": "Real delete with undo and confirmation.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-042",
+      "slug": "photocopy-shop",
+      "name": "Photocopy Shop",
+      "category": "sandbox",
+      "description": "Real duplicates and copy recipes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-043",
+      "slug": "recipe-archive",
+      "name": "Recipe Archive",
+      "category": "sandbox",
+      "description": "Saved copy rules for unknown types.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-044",
+      "slug": "voice-hall",
+      "name": "Voice Feedback Hall",
+      "category": "sandbox",
+      "description": "Screenshot, highlight, and iterative threads.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-045",
+      "slug": "annotation-studio",
+      "name": "Annotation Studio",
+      "category": "sandbox",
+      "description": "Region highlights on captured views.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-046",
+      "slug": "prop-workshop",
+      "name": "Prop Workshop",
+      "category": "sandbox",
+      "description": "Spawn and place scenic or record-backed props.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-047",
+      "slug": "tool-armory",
+      "name": "Tool Gun Armory",
+      "category": "sandbox",
+      "description": "CRUD mappings for the interact ray.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-048",
+      "slug": "sandbox-yard",
+      "name": "Sandbox Yard",
+      "category": "sandbox",
+      "description": "Open placement floor for grouping records.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-049",
+      "slug": "spatial-layout",
+      "name": "Spatial Layout",
+      "category": "sandbox",
+      "description": "Persist positions, rooms, and groups.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-050",
+      "slug": "camera-nav",
+      "name": "Camera and Navigation",
+      "category": "sandbox",
+      "description": "Walk, orbit, and snap-to-station.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-051",
+      "slug": "hud-foundry",
+      "name": "HUD Foundry",
+      "category": "sandbox",
+      "description": "Accessible game-feel overlays.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-052",
+      "slug": "calm-garden",
+      "name": "Calm Mode Garden",
+      "category": "sandbox",
+      "description": "Reduced motion and 2-D fallback.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-053",
+      "slug": "low-power",
+      "name": "Low-Power Fallback",
+      "category": "sandbox",
+      "description": "No-WebGL and battery-friendly mode.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-054",
+      "slug": "world-evolution",
+      "name": "World Evolution",
+      "category": "sandbox",
+      "description": "Zones that grow from honest accomplishments.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-055",
+      "slug": "time-travel",
+      "name": "Time-Travel Replay",
+      "category": "sandbox",
+      "description": "Replay a real day or week.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-056",
+      "slug": "growth-lab",
+      "name": "Growth Lab",
+      "category": "growth",
+      "description": "Suggestions that never apply code without approval.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-057",
+      "slug": "changelog-obs",
+      "name": "Changelog Observatory",
+      "category": "growth",
+      "description": "Structured log of accepted changes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-058",
+      "slug": "prompt-smithy",
+      "name": "Prompt Smithy",
+      "category": "growth",
+      "description": "Versioned agent prompts.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-059",
+      "slug": "llm-gateway",
+      "name": "LLM Gateway",
+      "category": "growth",
+      "description": "Honest model setup and no mocked replies.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-060",
+      "slug": "command-bar",
+      "name": "Command Bar",
+      "category": "growth",
+      "description": "Natural-language commands with preview.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-061",
+      "slug": "skill-dojo",
+      "name": "Skill Dojo",
+      "category": "growth",
+      "description": "Unlockable skills bound to real actions.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-062",
+      "slug": "achievement-gallery",
+      "name": "Achievement Gallery",
+      "category": "growth",
+      "description": "Awards from honest ledger events only.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-063",
+      "slug": "prestige-spire",
+      "name": "Prestige Spire",
+      "category": "growth",
+      "description": "Cosmetic prestige that keeps history.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-064",
+      "slug": "agent-lifecycle",
+      "name": "Agent Lifecycle Bay",
+      "category": "growth",
+      "description": "Start, stop, pause, and reset individuals.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-065",
+      "slug": "message-switchboard",
+      "name": "Message Switchboard",
+      "category": "growth",
+      "description": "Permissioned cross-agent mail only.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-066",
+      "slug": "budget-treasury",
+      "name": "Budget Treasury",
+      "category": "growth",
+      "description": "Per-agent rate and cost caps.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-067",
+      "slug": "independence-court",
+      "name": "Independence Court",
+      "category": "growth",
+      "description": "Isolation, audits, and no shared memory.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-068",
+      "slug": "npc-coaches",
+      "name": "NPC Coach Hall",
+      "category": "growth",
+      "description": "Companions that only cite real progress.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-069",
+      "slug": "semantic-search",
+      "name": "Semantic Search Library",
+      "category": "growth",
+      "description": "Search tasks, notes, threads, and the board.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-070",
+      "slug": "task-decomp",
+      "name": "Task Decomposition Lab",
+      "category": "growth",
+      "description": "Confirmed subtasks with session estimates.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-071",
+      "slug": "code-lab",
+      "name": "Code Lab",
+      "category": "cf0",
+      "description": "Local notes and diffs for CF-0 source work.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-072",
+      "slug": "test-forge",
+      "name": "Test Forge",
+      "category": "cf0",
+      "description": "Reminders to run the repo's real test commands.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-073",
+      "slug": "docs-scriptorium",
+      "name": "Docs Scriptorium",
+      "category": "cf0",
+      "description": "Public-safe documentation drafting.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-074",
+      "slug": "github-gate",
+      "name": "GitHub Gate",
+      "category": "cf0",
+      "description": "Public CF-0 reads with cache and rate-limit honesty.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-075",
+      "slug": "ci-watchtower",
+      "name": "CI Watchtower",
+      "category": "cf0",
+      "description": "Actions status as public evidence, not HP proof.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-076",
+      "slug": "hp-relay",
+      "name": "HP Relay Control",
+      "category": "cf0",
+      "description": "Only allowlisted commands, only with approval.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-077",
+      "slug": "command-queue",
+      "name": "Command Queue Dock",
+      "category": "cf0",
+      "description": "Public-safe job and receipt awareness.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-078",
+      "slug": "receipt-vault",
+      "name": "Receipt Vault",
+      "category": "cf0",
+      "description": "Read public-safe receipts; never store tokens.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-079",
+      "slug": "mission-control-room",
+      "name": "Mission Control Room",
+      "category": "cf0",
+      "description": "Link to the existing Mission Control dashboard.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-080",
+      "slug": "continuity-office",
+      "name": "Continuity Office",
+      "category": "cf0",
+      "description": "Public continuity pointers, not private archives.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-081",
+      "slug": "privacy-chamber",
+      "name": "Privacy Chamber",
+      "category": "cf0",
+      "description": "Export, delete, and media-retention controls.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-082",
+      "slug": "security-vault",
+      "name": "Security Vault",
+      "category": "cf0",
+      "description": "No secrets in git, Pages, or the public domain.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-083",
+      "slug": "a11y-workshop",
+      "name": "Accessibility Workshop",
+      "category": "cf0",
+      "description": "Keyboard, labels, contrast, reduced motion.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-084",
+      "slug": "i18n-gallery",
+      "name": "i18n Gallery",
+      "category": "cf0",
+      "description": "Do not churn homepage translations without need.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-085",
+      "slug": "mobile-fit",
+      "name": "Mobile Fit Room",
+      "category": "cf0",
+      "description": "390px layouts and touch targets.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-086",
+      "slug": "offline-depot",
+      "name": "Offline Sync Depot",
+      "category": "cf0",
+      "description": "Device-local source of truth; sync off by default.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-087",
+      "slug": "keyboard-access",
+      "name": "Keyboard Access",
+      "category": "cf0",
+      "description": "Every tool-gun action has a key path.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-088",
+      "slug": "screen-reader-lab",
+      "name": "Screen Reader Lab",
+      "category": "cf0",
+      "description": "2-D overlay completeness.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-089",
+      "slug": "permission-concierge",
+      "name": "Permission Concierge",
+      "category": "cf0",
+      "description": "Mic, notifications, and capture permission flows.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-090",
+      "slug": "public-site",
+      "name": "Public Site Workshop",
+      "category": "cf0",
+      "description": "cavemanfocus.com static deploy notes; no private data.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-091",
+      "slug": "thumbnail-studio",
+      "name": "Thumbnail Studio",
+      "category": "creative",
+      "description": "Local thumbnail checklists and exports, not auto-posting.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-092",
+      "slug": "video-planning",
+      "name": "Video Planning Office",
+      "category": "creative",
+      "description": "Ideas turned into real tasks after confirm.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-093",
+      "slug": "script-desk",
+      "name": "Script Desk",
+      "category": "creative",
+      "description": "Draft scripts saved as notes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-094",
+      "slug": "research-archives",
+      "name": "Research Archives",
+      "category": "creative",
+      "description": "Local research notes linked to public docs.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-095",
+      "slug": "experiment-bench",
+      "name": "Experiment Bench",
+      "category": "creative",
+      "description": "Label hypotheses versus evidence.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-096",
+      "slug": "learning-lab",
+      "name": "Learning Lab",
+      "category": "creative",
+      "description": "Optional local practice; not a claimed efficacy study.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-097",
+      "slug": "change-control",
+      "name": "Owner Change Control",
+      "category": "creative",
+      "description": "Approval queue for code and permission changes.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-098",
+      "slug": "quest-board",
+      "name": "Business Quest Board",
+      "category": "creative",
+      "description": "REALITY_GAME-style quests over real work.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-099",
+      "slug": "endgame-spire",
+      "name": "Endgame Spire",
+      "category": "creative",
+      "description": "Mastery tiers from honest hours.",
+      "loaded": false,
+      "agent_count": 10
+    },
+    {
+      "id": "room-100",
+      "slug": "owners-bridge",
+      "name": "Owner's Bridge",
+      "category": "creative",
+      "description": "Final-say confirmations and outbound gates.",
+      "loaded": false,
+      "agent_count": 10
+    }
+  ]
+}

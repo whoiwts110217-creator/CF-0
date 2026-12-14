@@ -55,6 +55,29 @@
       <ul id="agent-list"></ul>
     </section>
     <section>
+      <h2>Work board</h2>
+      <div id="work-board" class="board"></div>
+    </section>
+    <section id="record-editor">
+      <h2 id="editor-title">Record</h2>
+      <div id="editor-body"><p class="fine">Select an invoice, quote, or meeting.</p></div>
+    </section>
+    <section>
+      <h2>Payables</h2>
+      <div id="payables-ledger"></div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Rooms</h2>
+        <span id="room-count" class="fine"></span>
+      </div>
+      <div id="room-list"></div>
+    </section>
+    <section>
+      <h2>Proposals</h2>
+      <ul id="proposal-list"></ul>
+    </section>
+    <section>
       <div class="row">
         <h2>Inbox</h2>
         <label><input id="show-routine" type="checkbox"> Routine</label>
@@ -153,9 +176,12 @@
       </div>
       <label for="feedback-text">What should change</label>
       <textarea id="feedback-text" rows="3"></textarea>
+      <p id="feedback-proposal" class="fine"></p>
       <div class="row">
         <button type="button" id="feedback-talk">Hold to talk</button>
         <button type="submit" value="save">Save note</button>
+        <button type="button" id="feedback-reply">Push back</button>
+        <button type="button" id="feedback-accept">Accept</button>
         <button type="button" id="feedback-close">Close</button>
       </div>
     </form>

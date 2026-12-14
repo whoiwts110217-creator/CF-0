@@ -26,9 +26,7 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def write_room(agents_doc: dict, skills_doc: dict) -> None:
-    by_id = {s["id"]: s for s in skills_doc["skills"]}
-    room = agents_doc["rooms"][0]
+def pack_room(room: dict, by_id: dict, source_schema: str) -> dict:
     agents = []
     for index, agent in enumerate(room["agents"]):
         resolved = []
@@ -50,7 +48,9 @@ def write_room(agents_doc: dict, skills_doc: dict) -> None:
             "skills": resolved,
             "skillActions": [s["action"] for s in resolved],
             "shift": SHIFTS[index],
-            "shift_note": "Assigned by the v1 office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
+            "roomId": room["id"],
+            "roomName": room["name"],
+            "shift_note": "Assigned by the office host so ten people cover day, swing, and night. The source catalog does not include shifts.",
             "independence": {
                 "memory_namespace": ind["memory_namespace"],
                 "config_namespace": ind["config_namespace"],
@@ -68,17 +68,45 @@ def write_room(agents_doc: dict, skills_doc: dict) -> None:
         })
     out = {
         "schema": "cf0.focus_workspace.room.v1",
-        "source_schema": agents_doc.get("schema"),
+        "source_schema": source_schema,
         "room_id": room["id"],
         "slug": room["slug"],
         "name": room["name"],
         "category": room["category"],
         "description": room["description"],
         "agent_count": len(agents),
-        "omitted_rooms": "Rooms 2-100 stay in the owner catalog and are not shipped in v1.",
+        "loaded": True,
         "agents": agents,
     }
-    (HERE / "room-001.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def write_rooms(agents_doc: dict, skills_doc: dict, keep: int = 4) -> None:
+    by_id = {s["id"]: s for s in skills_doc["skills"]}
+    index = []
+    for n, room in enumerate(agents_doc["rooms"]):
+        loaded = n < keep
+        index.append({
+            "id": room["id"],
+            "slug": room["slug"],
+            "name": room["name"],
+            "category": room["category"],
+            "description": room["description"],
+            "loaded": loaded,
+            "agent_count": len(room["agents"]),
+        })
+        if loaded:
+            packed = pack_room(room, by_id, agents_doc.get("schema"))
+            (HERE / f"{room['id']}.json").write_text(json.dumps(packed, indent=2) + "\n", encoding="utf-8")
+    building = {
+        "schema": "cf0.focus_workspace.building.v1",
+        "room_pitch": 24,
+        "loaded_count": keep,
+        "room_count": len(index),
+        "note": "Rooms marked loaded ship a crew file. The rest are doors in the index. Opening one fetches data/<id>.json and adds that crew without restarting the others.",
+        "rooms": index,
+    }
+    (HERE / "building.json").write_text(json.dumps(building, indent=2) + "\n", encoding="utf-8")
 
 
 def write_skills(skills_doc: dict) -> None:
@@ -579,7 +607,7 @@ def main() -> None:
     parser.add_argument("--skills", type=Path, required=True)
     parser.add_argument("--utterances", type=Path, required=True)
     args = parser.parse_args()
-    write_room(load(args.agents), load(args.skills))
+    write_rooms(load(args.agents), load(args.skills), keep=4)
     write_skills(load(args.skills))
     write_utterances(load(args.utterances))
     write_library()

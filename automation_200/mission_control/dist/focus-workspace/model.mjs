@@ -24,6 +24,11 @@ export function emptyDocument() {
     lockedSeed: {},
     clockMs: null,
     clockDetached: false,
+    applied: {},
+    proposals: [],
+    observations: {},
+    localSkills: [],
+    activeRoom: "room-001",
     seq: 1,
   };
 }

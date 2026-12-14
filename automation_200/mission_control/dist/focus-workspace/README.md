@@ -49,14 +49,12 @@ The browser smoke needs Chrome (`google-chrome`, or `CF0_CHROME`). It checks a 3
 
 The purchased production target in the long spec is `https://cavemanfocus.com` on Spaceship, with `cavemanfocus.si` redirecting. DNS, TLS, and the hosting account were not changed or verified from this checkout. GitHub Pages remains the public repo site. Upload this folder as static files when that host is ready. Do not put tokens in the page.
 
-## What v2 should add next
+## What is still open
 
-The long spec is larger than this page. The ledger lists every deferred area. The next slices, in order:
+`LEDGER.md` is the account. The next slices:
 
-1. Finish the business editors on the real cards: invoice lines and totals, the quote form (the math is already here), payables rows (a bill form is already here), meeting notes, and a NOW / NEXT / BACKLOG / Done board.
-2. Load rooms 2–100 on demand. Do not start a thousand model sessions.
-3. The full focus timer: breaks, an honest streak, and the anti-farm rules already sketched in `timer.mjs`.
-4. Growth proposals the owner can dismiss. No self-edits, no relay allowlist changes.
-5. Grab, move, and place, saved on the card. A separate bloom pass only if the emissive highlights are not enough.
-
-`LEDGER.md` is the running account of what was tested and what is still open.
+1. The other 96 rooms need their crew files. The building index and `adoptRoom` already load a room when `data/room-NNN.json` exists.
+2. The full focus timer: breaks, streaks, and charts. Anti-farm for short sessions is already in `timer.mjs`.
+3. Grab, move, and place, saved on the card.
+4. Richer characters and a stronger bloom if the current pass is still too flat.
+5. No self-edits and no relay allowlist changes. Approving a proposal only stores a local shortcut.
