@@ -303,6 +303,20 @@ test("auto-continue starts a break, then the next focus", () => {
   assert.equal(office.document().session.plannedMs, 25 * 60 * 1000);
 });
 
+test("night shift is on duty at dawn and day shift is not", () => {
+  const minute = 6 * 60 + 35;
+  assert.equal(isOnDuty("night", minute), true);
+  assert.equal(isOnDuty("day", minute), false);
+  const plan = buildDayPlan({ agents, library, dayKey: "2026-12-15", seed: 1 });
+  const night = agents.filter(agent => agent.shift === "night");
+  assert.ok(night.length >= 2);
+  for (const agent of night) {
+    const block = blockAt(plan.plans[agent.id].blocks, minute);
+    assert.ok(block, agent.name);
+    assert.ok(block.end > minute);
+  }
+});
+
 test("a saved desk, copier, or cabinet pose moves the standing spot", () => {
   const desk = stationPosition("desk", 0);
   const movedDesk = placedStation("desk", 0, { "desk-0": { x: 1, z: 1, rot: 0 } });

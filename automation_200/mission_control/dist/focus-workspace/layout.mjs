@@ -31,9 +31,8 @@ export function stationPosition(station, index = 0) {
   if (station === "whiteboard") {
     return { x: -6.85, z: -2.15 + (index % 6) * 0.72 };
   }
-  if (station === "entrance") {
-    return { x: -1.8 + (index % 5) * 0.9, z: base.z };
-  }
+  if (station === "inbox") return { x: -1.6, z: 2.15 };
+  if (station === "entrance") return { x: -1.4 + (index % 5) * 0.7, z: 2.7 };
   const col = index % 3;
   return { x: base.x + (col - 1) * 0.38, z: base.z + Math.floor(index / 3) * 0.32 };
 }

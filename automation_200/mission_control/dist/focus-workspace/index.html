@@ -39,6 +39,7 @@
       <button type="button" id="sync-now">Now</button>
       <button type="button" id="walk-toggle" aria-pressed="false">Walk</button>
       <button type="button" id="move-toggle" aria-pressed="false">Move</button>
+      <button type="button" id="tool-toggle" aria-pressed="false">Tool</button>
       <button type="button" id="fps-toggle" aria-pressed="false">FPS</button>
     </div>
   </header>
@@ -47,6 +48,22 @@
   <p id="office-status" class="status" role="status">Loading the office.</p>
   <p id="interact-prompt" class="prompt" hidden></p>
   <div id="perf-readout" hidden>FPS</div>
+  <div id="minimap" aria-label="Floor"></div>
+  <div id="tool-panel" hidden>
+    <p>Tool gun</p>
+    <div class="row">
+      <button type="button" data-spawn="mug">Mug</button>
+      <button type="button" data-spawn="plant">Plant</button>
+      <button type="button" data-spawn="lamp">Lamp</button>
+      <button type="button" data-spawn="papers">Papers</button>
+    </div>
+    <div class="row">
+      <button type="button" id="prop-duplicate">Duplicate</button>
+      <button type="button" id="prop-link">Link</button>
+      <button type="button" id="prop-delete">Delete</button>
+      <button type="button" id="prop-undo">Undo</button>
+    </div>
+  </div>
   <div id="focus-ring" hidden>
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <circle class="track" cx="60" cy="60" r="52"></circle>
@@ -59,6 +76,7 @@
     <section>
       <div class="row">
         <h2>Crew</h2>
+        <span id="crew-duty" class="fine"></span>
         <label>Seed <input id="seed-input" type="number" min="1" max="999999" value="1"></label>
         <button type="button" id="replay-day">Replay today</button>
       </div>
@@ -104,6 +122,8 @@
         <div id="trash-zone" class="drop" tabindex="0">Trash</div>
         <div id="copier-zone" class="drop" tabindex="0">Copy</div>
         <div id="file-zone" class="drop" tabindex="0">File</div>
+        <button type="button" id="save-recipe">Save copy</button>
+        <button type="button" id="run-recipe">Run copy</button>
       </div>
       <div id="cabinet"></div>
       <ul id="inbox-list"></ul>
@@ -115,6 +135,7 @@
     <section>
       <h2>Today</h2>
       <p id="daily-summary">No daily summary yet.</p>
+      <p id="planner" class="fine"></p>
       <p id="focus-readout"></p>
     </section>
     <details>

@@ -11,6 +11,31 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 - Unit tests and a Chromium smoke cover that loop.
 - This ledger names the verified commit, the evidence, and the next step.
 
+## Round 5 checklist
+
+Each line is one ask from the round-5 message. Status is split into implemented, tested, and still open.
+
+1. **A day you can watch, and the dawn crew.**
+   - Implemented. At 06:35 the night shift is on duty and the day shift is not. The crew list puts whoever is working first and says how many are on duty. Inbox and door work stands inside the room, where the camera can see it, instead of under the lens. The whiteboard text changes with the hour. Monitors still show the person’s task.
+   - Tested. A unit test checks 06:35. In Chromium the panel read “2 on duty” and named Invoice Desk Witness and Steward first. The dawn shot shows those two in the room. At 10:00 the panel read “6 on duty” and the day crew is at the desks. At 22:00 the panel read “4 on duty.”
+   - Still open. The routes still come from the task library, so a lot of hours are “at a desk.” The two night people at dawn are at the edge of the default view. Not every hour was screenshotted.
+2. **A connected floor.**
+   - Implemented. Quotes, Payables, Work Board, Meetings, Records, the break room, and Owner’s Bridge are simple rooms along the hall, with signs. The minimap jumps to the first eight catalog rooms. Walk mode that crosses into one of those rooms loads that crew. The invoice room stays the detailed one.
+   - Tested. Clicking Quote Calculator said “Now in Quote Calculator. 10 people… 2 rooms in memory” and showed that room’s desks. Walk mode moved the camera to about x=12.6, inside that second room.
+   - Still open. The other rooms are original boxes, not a second copy of the CC0 furniture. Only eight rooms are built out. The other 92 are still doors. Characters appear in the active room.
+3. **Light and materials.**
+   - Implemented. Wing floors are a bit reflective. Windows on the wings keep a glass color. Ceiling lights are in each wing. The invoice room still uses the HDRI, bloom, and the cinematic SSAO probe from round 4.
+   - Tested by the day, dawn, and night screenshots. Night windows go dark. Day shows the wood floor and the crew.
+   - Still open. No new character models. Faces are still the low-poly CC0 heads. SSAO was not re-probed this round.
+4. **Tool gun.**
+   - Implemented. Tool mode shows a small gun on the camera and a palette for a mug, plant, lamp, or papers. Those props can be dragged, rotated with R, duplicated, linked so they move together, deleted, and undone. The list is stored on the office document in IndexedDB.
+   - Tested. The button said “Spawned a mug.” The palette is in the tool screenshot.
+   - Still open. There is no group gizmo beyond the link. Spawned props are original boxes, not CC0 models.
+5. **Smaller spec items and the two defects.**
+   - Implemented. Honest focus blocks become a level and XP on the stats wall. Midnight’s summary adds a debrief sentence. The Today panel lists who is on duty and what they are doing. A card can be saved as a copy recipe and run again. Name plates spread out at the whiteboard. The log does not repeat a name that is already at the start of the line.
+   - Tested by the unit suite (26 tests) and the browser smoke. The debrief line still contains “Nothing was emailed,” which the old summary test checks.
+   - Still open. XP does not unlock rooms or tools. The planner is the current task, not a timed agenda. Copy recipes remember a kind, not a full sequence of steps.
+
 ## Round 4 checklist
 
 Each line is one ask from the round-4 message. Status is split into implemented, tested, and still open.
@@ -70,6 +95,8 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
+Round 5 is the connected floor, the dawn crew, and the tool gun. The commit hash is filled in after this commit lands.
+
 Round 4 evidence below was taken on the tree that became `6a5695a`.
 
 Commit: `6a5695a` (CC0 crew, cinematic SSAO, focus ring, furniture grab). Round 3 cabinet and streak: `d3ef19a`. 100 room files: `88278b3`.
@@ -127,9 +154,9 @@ Earlier round-2 session, checked in Chromium on `http://127.0.0.1:8000/focus-wor
 
 ## Known defects
 
-- Name plates can still crowd when several people share the whiteboard.
+- Name plates spread when several people share the whiteboard. They can still overlap if the camera is very close.
 - Characters are clothed CC0 models with simple faces, not a scanned cast.
-- The command log repeats the person’s name (the line and the prefix).
+- The command log no longer prefixes a name that the line already starts with.
 - iOS Safari, VoiceOver, and a physical phone were not tested. Chromium at 390px and 1440px was.
 - Spaceship DNS and TLS for cavemanfocus.com were not touched and are not claimed live.
 

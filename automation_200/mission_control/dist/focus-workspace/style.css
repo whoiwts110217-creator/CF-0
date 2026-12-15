@@ -91,6 +91,16 @@ h2, h3 { margin: 0 0 8px; font-size: 15px; }
 #focus-ring .track { fill: none; stroke: rgba(36, 28, 22, 0.16); stroke-width: 8; }
 #focus-ring .arc { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
 #focus-ring p { position: absolute; margin: 0; text-align: center; font-size: 12px; color: var(--ink); }
+#minimap {
+  position: fixed; z-index: 3; left: 250px; bottom: 132px; display: flex; flex-wrap: wrap; gap: 4px;
+  width: 280px; background: var(--paper); border-radius: 12px; padding: 8px;
+}
+#minimap button { font-size: 11px; min-height: 32px; padding: 0 8px; }
+#tool-panel {
+  position: fixed; z-index: 3; left: 16px; top: 200px; width: 240px; background: var(--paper);
+  border-radius: 12px; padding: 10px; box-shadow: var(--shadow);
+}
+#tool-panel p { margin: 0 0 8px; font-size: 13px; }
 
 .panel {
   top: 92px; right: 12px; bottom: 118px; width: 372px;

@@ -225,6 +225,7 @@ export function dailySummary(doc, dayKey) {
     `Board BACKLOG ${columns.BACKLOG}, NEXT ${columns.NEXT}, NOW ${columns.NOW}, DONE ${columns.DONE}.`,
     meetings.length ? `Meetings: ${meetings.map(item => `${(item.followUps || []).length} actions`).join("; ")}.` : "No meeting notes.",
     "Local history only. Nothing was emailed or marked paid by the summary.",
+    `Debrief: the office filed ${live.length} cards today. Honest focus blocks on this device: ${doc.honestCompletions || 0}.`,
   ].join("\n");
   return { title: `Daily summary ${dayKey}`, body };
 }

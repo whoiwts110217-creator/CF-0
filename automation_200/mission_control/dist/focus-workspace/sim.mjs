@@ -53,6 +53,8 @@ export function createOffice({
   if (!state.doc.observations) state.doc.observations = {};
   if (!state.doc.localSkills) state.doc.localSkills = [];
   if (!state.doc.activeRoom) state.doc.activeRoom = state.agents[0]?.roomId || "room-001";
+  if (!Array.isArray(state.doc.props)) state.doc.props = [];
+  if (!Array.isArray(state.doc.copyRecipes)) state.doc.copyRecipes = [];
   for (const agent of state.agents) {
     if (state.doc.holds[agent.id]) state.doc.lifecycle[agent.id] = "stopped";
     else if (!state.doc.lifecycle[agent.id]) state.doc.lifecycle[agent.id] = "running";

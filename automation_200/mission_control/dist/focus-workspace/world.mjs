@@ -10,6 +10,7 @@ import { OutputPass } from "./vendor/post/OutputPass.js";
 import { SSAOPass } from "./vendor/post/SSAOPass.js";
 import { clone as cloneSkeleton } from "./vendor/utils/SkeletonUtils.js";
 import { findBones, loadOfficeAssets } from "./cast.mjs";
+import { buildWings } from "./wings.mjs";
 import { ROOM_PITCH } from "./layout.mjs";
 import { DESKS, ROOM, STATIONS, placedStation } from "./layout.mjs";
 
@@ -33,7 +34,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb7d4f2);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.08, 180);
-  camera.position.set(4.8, 3.15, 4.55);
+  camera.position.set(0.8, 2.35, 4.7);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const kit = await loadOfficeAssets().catch(() => null);
@@ -71,9 +72,11 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   buildRoom(shell, true, filingPapers, kit);
   scene.add(shell);
   buildHallway(scene, 100);
+  buildWings(scene, name => textTexture(name, "", 512, 128, "#241c16", "#f6f1e7"));
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(-0.4, 1.05, -0.6);
+  controls.target.set(-0.2, 1.0, -0.5);
+  controls.maxDistance = 22;
   controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.49;
@@ -156,6 +159,13 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   let drawerOpen = 0;
   let drawerTarget = 0;
+  let onEnter = null;
+  let announced = 0;
+  const toolProps = new Map();
+  let toolOn = false;
+  const gun = makeGun();
+  camera.add(gun);
+  gun.visible = false;
 
   function floorAt(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -187,6 +197,23 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     return { id: obj.userData.layoutId, x: obj.position.x, z: obj.position.z, rot: obj.rotation.y };
   }
 
+  function placeProp(prop) {
+    const existing = toolProps.get(prop.id);
+    if (existing) scene.remove(existing);
+    const mesh = propMesh(prop.kind);
+    mesh.position.set(prop.x || 0, 0, prop.z || 0);
+    mesh.rotation.y = prop.rot || 0;
+    mesh.userData.movable = true;
+    mesh.userData.layoutId = prop.id;
+    mesh.userData.propId = prop.id;
+    mesh.userData.link = prop.link || "";
+    mesh.name = `prop-${prop.id}`;
+    scene.add(mesh);
+    toolProps.set(prop.id, mesh);
+    if (!movables.includes(mesh)) movables.push(mesh);
+    return prop.id;
+  }
+
   function markGrab(obj) {
     const world = new THREE.Vector3();
     obj.getWorldPosition(world);
@@ -196,8 +223,16 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   function frame(now) {
     if (!running) return;
     resize();
-    if (walk) stepWalk();
-    else controls.update();
+    if (walk) {
+      stepWalk();
+      if (camera.position.z < 6.2) {
+        const slot = Math.max(0, Math.min(7, Math.round(camera.position.x / ROOM_PITCH)));
+        if (slot !== announced) {
+          announced = slot;
+          onEnter?.(slot);
+        }
+      }
+    } else controls.update();
     drawerOpen += (drawerTarget - drawerOpen) * 0.08;
     const cabinet = scene.getObjectByName("station-filing");
     for (const drawer of cabinet?.userData.drawers || []) {
@@ -269,6 +304,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
         person.userData.target.set(spot.x + origin, 0, spot.z);
         person.userData.pose = agent.pose || "idle";
         person.userData.station = agent.station;
+        person.userData.index = agent.index || 0;
         if (!person.userData.placed || (show && !wasVisible) || reducedMotion) {
           person.position.copy(person.userData.target);
           person.userData.placed = true;
@@ -286,9 +322,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     },
     focusRoom(slot) {
       roomX = slot * ROOM_PITCH;
-      shell.position.x = roomX;
-      controls.target.set(roomX - 0.4, 1.05, -0.6);
-      if (!walk) camera.position.set(roomX + 4.8, 3.15, 4.55);
+      controls.target.set(roomX - 0.2, 1.0, -0.5);
+      if (!walk) camera.position.set(roomX + 0.8, 2.35, 4.7);
       sun.shadow.camera.left = -14;
       sun.shadow.camera.right = 14;
       sun.shadow.camera.updateProjectionMatrix();
@@ -373,8 +408,20 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
         const floor = floorAt(event.clientX, event.clientY);
         if (!floor) return true;
         const local = shell.worldToLocal(floor.clone());
-        grabbed.position.x = THREE.MathUtils.clamp(local.x + dragOffset.x, ROOM.minX + 0.4, ROOM.maxX - 0.4);
-        grabbed.position.z = THREE.MathUtils.clamp(local.z + dragOffset.z, ROOM.minZ + 0.4, ROOM.maxZ - 0.4);
+        const nextX = THREE.MathUtils.clamp(local.x + dragOffset.x, ROOM.minX + 0.4, ROOM.maxX - 0.4);
+        const nextZ = THREE.MathUtils.clamp(local.z + dragOffset.z, ROOM.minZ + 0.4, ROOM.maxZ - 0.4);
+        const dx = nextX - grabbed.position.x;
+        const dz = nextZ - grabbed.position.z;
+        grabbed.position.x = nextX;
+        grabbed.position.z = nextZ;
+        if (grabbed.userData.link) {
+          for (const other of toolProps.values()) {
+            if (other !== grabbed && other.userData.link === grabbed.userData.link) {
+              other.position.x += dx;
+              other.position.z += dz;
+            }
+          }
+        }
         markGrab(grabbed);
         return true;
       }
@@ -390,6 +437,19 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       return layoutOf(grabbed);
     },
     openDrawers() { drawerTarget = drawerTarget > 0.5 ? 0 : 1; },
+    setEnter(fn) { onEnter = fn; },
+    setAgenda(text) { paintBoard(text); },
+    setTool(on) { toolOn = Boolean(on); gun.visible = toolOn; },
+    spawnProp(prop) { return placeProp(prop); },
+    clearProps() {
+      for (const mesh of toolProps.values()) scene.remove(mesh);
+      toolProps.clear();
+    },
+    loadProps(list) {
+      for (const mesh of toolProps.values()) scene.remove(mesh);
+      toolProps.clear();
+      for (const prop of list || []) placeProp(prop);
+    },
     dispose() {
       running = false;
       document.removeEventListener("visibilitychange", onHide);
@@ -432,6 +492,7 @@ function stepPerson(person, now) {
     }
     const pose = person.userData.walking ? "walk" : (person.userData.pose || "idle");
     playClip(person, pose);
+    placeLabel(person);
     const last = person.userData.last || now;
     person.userData.last = now;
     person.userData.mixer.update(Math.min(0.05, Math.max(0, now - last) / 1000));
@@ -442,6 +503,7 @@ function stepPerson(person, now) {
   const dz = target.z - person.position.z;
   const dist = Math.hypot(dx, dz);
   person.userData.walking = dist > 0.08;
+  placeLabel(person);
   if (dist > 0.02) {
     person.position.x += dx * 0.06;
     person.position.z += dz * 0.06;
@@ -805,7 +867,9 @@ function labelPlane(text, w = 256, h = 64) {
 }
 
 function addWhiteboard(scene, trim, dark) {
-  const board = box(2.4, 1.15, 0.04, trim);
+  const board = box(2.4, 1.15, 0.04, new THREE.MeshBasicMaterial({ map: textTexture("Today", "", 512, 256, "#241c16", "#f7f4ee") }));
+  board.name = "whiteboard-face";
+  agendaBoard = board;
   board.position.set(-7.9, 1.6, -0.2);
   const frame = box(2.52, 1.26, 0.03, dark);
   frame.position.set(-7.92, 1.6, -0.2);
@@ -1020,6 +1084,73 @@ function applyFurniture(movables, layout) {
     obj.position.z = THREE.MathUtils.clamp(z, ROOM.minZ + 0.3, ROOM.maxZ - 0.3);
     if (Number.isFinite(rot)) obj.rotation.y = rot;
   }
+}
+
+function placeLabel(person) {
+  const label = person.userData.label;
+  if (!label) return;
+  const spread = person.userData.station === "whiteboard" ? 0.62 : 0.08;
+  label.position.x = ((person.userData.index || 0) % 5 - 2) * spread;
+  label.position.y = 1.86;
+}
+
+let agendaBoard = null;
+
+function paintBoard(text) {
+  const board = agendaBoard;
+  if (!board?.material?.map) return;
+  const canvas = board.material.map.image;
+  const g = canvas.getContext("2d");
+  g.fillStyle = "#f7f4ee";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.fillStyle = "#241c16";
+  g.font = "600 42px sans-serif";
+  g.textAlign = "center";
+  String(text || "").split("\n").forEach((line, i) => g.fillText(line, canvas.width / 2, 80 + i * 56));
+  board.material.map.needsUpdate = true;
+}
+
+function makeGun() {
+  const group = new THREE.Group();
+  group.position.set(0.35, -0.28, -0.7);
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 0.08, 0.28),
+    new THREE.MeshStandardMaterial({ color: 0x2a3138, metalness: 0.4, roughness: 0.45 }),
+  );
+  const grip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, 0.12, 0.06),
+    new THREE.MeshStandardMaterial({ color: 0x1f6b4a, roughness: 0.6 }),
+  );
+  grip.position.set(0, -0.08, 0.06);
+  group.add(body, grip);
+  return group;
+}
+
+function propMesh(kind) {
+  const group = new THREE.Group();
+  if (kind === "plant") {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.1, 10), new THREE.MeshStandardMaterial({ color: 0xb5523a, roughness: 0.7 }));
+    pot.position.y = 0.05;
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), new THREE.MeshStandardMaterial({ color: 0x2f6b3c, roughness: 0.8 }));
+    leaf.position.y = 0.22;
+    group.add(pot, leaf);
+  } else if (kind === "lamp") {
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.32, 8), new THREE.MeshStandardMaterial({ color: 0x222, metalness: 0.6, roughness: 0.4 }));
+    stem.position.y = 0.16;
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.1, 10), new THREE.MeshStandardMaterial({ color: 0xfff1d2, emissive: 0xffe1b0, emissiveIntensity: 0.8 }));
+    shade.position.y = 0.36;
+    group.add(stem, shade);
+  } else if (kind === "papers") {
+    const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.01, 0.2), new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.8 }));
+    sheet.position.y = 0.01;
+    group.add(sheet);
+  } else {
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.08, 12), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 }));
+    mug.position.y = 0.04;
+    group.add(mug);
+  }
+  group.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = true; mesh.receiveShadow = true; } });
+  return group;
 }
 
 function makeSprite(name, status) {

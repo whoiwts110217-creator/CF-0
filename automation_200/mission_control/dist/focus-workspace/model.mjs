@@ -29,6 +29,8 @@ export function emptyDocument() {
     observations: {},
     localSkills: [],
     activeRoom: "room-001",
+    props: [],
+    copyRecipes: [],
     seq: 1,
   };
 }

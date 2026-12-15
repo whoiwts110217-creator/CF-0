@@ -15,6 +15,10 @@ const llm = createLlm();
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let office = null;
+let lastAgenda = "";
+let heldProp = null;
+const propUndo = [];
+const FLOOR = ["Invoice", "Quotes", "Payables", "Board", "Meetings", "Records", "Break", "Bridge"];
 let world = null;
 let settings = null;
 let settingsPreserve = false;
@@ -277,6 +281,28 @@ function bind() {
     paint(true);
     persist();
   };
+  $("tool-toggle").onclick = () => {
+    const on = document.body.dataset.tool !== "true";
+    document.body.dataset.tool = on ? "true" : "false";
+    document.body.dataset.move = on ? "true" : "false";
+    $("tool-toggle").setAttribute("aria-pressed", String(on));
+    $("move-toggle").setAttribute("aria-pressed", String(on));
+    $("tool-panel").hidden = !on;
+    world?.setTool(on);
+    world?.setMove(on);
+    world?.setWalk(false);
+    document.body.dataset.walk = "false";
+    setStatus(on ? "Tool gun. Spawn a prop, then drag it. R rotates. Link moves two props together." : "Orbit mode.");
+  };
+  for (const button of document.querySelectorAll("[data-spawn]")) {
+    button.onclick = () => spawnProp(button.dataset.spawn);
+  }
+  $("prop-duplicate").onclick = () => duplicateProp();
+  $("prop-link").onclick = () => linkProp();
+  $("prop-delete").onclick = () => deleteProp();
+  $("prop-undo").onclick = () => undoProp();
+  $("save-recipe").onclick = () => saveRecipe();
+  $("run-recipe").onclick = () => runRecipe();
   $("move-toggle").onclick = () => {
     const on = document.body.dataset.move !== "true";
     document.body.dataset.move = on ? "true" : "false";
@@ -377,8 +403,19 @@ function bind() {
     if (document.body.dataset.move !== "true") return;
     const pose = world?.grabPointer(event, "up");
     if (pose?.id) {
-      settings.preferences.furniture[pose.id] = { x: pose.x, z: pose.z, rot: pose.rot };
-      saveSettings();
+      if (String(pose.id).startsWith("prop-")) {
+        const prop = office.document().props.find(item => item.id === pose.id);
+        if (prop) {
+          prop.x = pose.x;
+          prop.z = pose.z;
+          prop.rot = pose.rot;
+          heldProp = prop.id;
+          persist();
+        }
+      } else {
+        settings.preferences.furniture[pose.id] = { x: pose.x, z: pose.z, rot: pose.rot };
+        saveSettings();
+      }
       setStatus(`Placed ${pose.id}.`);
     }
   });
@@ -478,6 +515,11 @@ async function mountWorld() {
     canvas.hidden = false;
     floor.hidden = true;
     banner.hidden = true;
+    world.setEnter(slot => {
+      const next = building.rooms[slot];
+      if (next && next.id !== office.view().activeRoom) chooseRoom(next, true);
+    });
+    world.loadProps(office.document().props);
     paint(true);
   } catch (error) {
     canvas.hidden = true;
@@ -535,6 +577,19 @@ function paint(force) {
   world?.setLighting(snap.lighting, settings.preferences.calmMode);
   const crew = snap.agents.filter(agent => agent.roomId === snap.activeRoom);
   world?.setAgents(crew, snap.activeRoom);
+  const agenda = agendaFor(Math.floor(snap.minute / 60));
+  if (agenda !== lastAgenda) {
+    lastAgenda = agenda;
+    world?.setAgenda(agenda);
+  }
+  paintMinimap(snap.activeRoom);
+  const duty = crew.filter(agent => agent.onDuty);
+  const planner = $("planner");
+  if (planner) {
+    planner.textContent = duty.length
+      ? duty.slice(0, 4).map(agent => `${agent.name.split(" ").slice(-1)} · ${agent.task}`).join("\n")
+      : "Nobody from this room is on shift this hour.";
+  }
   const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}:${agent.station}`).join("|")
     + JSON.stringify(settings.preferences.furniture || {});
   if (agentSig !== lastAgents || force) {
@@ -601,8 +656,12 @@ function visibleItems() {
 
 function paintAgents(agents) {
   const list = $("agent-list");
+  const ordered = [...agents].sort((a, b) => Number(b.onDuty) - Number(a.onDuty) || a.index - b.index);
+  const duty = ordered.filter(agent => agent.onDuty).length;
+  const head = document.getElementById("crew-duty");
+  if (head) head.textContent = `${duty} on duty`;
   list.replaceChildren();
-  for (const agent of agents) {
+  for (const agent of ordered) {
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -670,7 +729,8 @@ function paintLog(log) {
   list.replaceChildren();
   for (const line of log.slice(-12).reverse()) {
     const li = document.createElement("li");
-    li.textContent = `${line.agentName}: ${line.text}`;
+    const named = line.agentName && String(line.text || "").startsWith(line.agentName);
+    li.textContent = named || !line.agentName ? line.text : `${line.agentName}: ${line.text}`;
     list.append(li);
   }
 }
@@ -790,7 +850,9 @@ function paintStats(dayKey) {
   const head = document.createElement("p");
   head.className = "fine";
   head.id = "streak-readout";
-  head.textContent = `Current streak: ${streak.current} day(s). Best streak: ${streak.best}. Honest focus blocks: ${doc.honestCompletions || 0}. A break does not add to either.`;
+  const honest = doc.honestCompletions || 0;
+  const level = 1 + Math.floor(honest / 3);
+  head.textContent = `Level ${level}. ${honest * 10} XP. Current streak: ${streak.current} day(s). Best streak: ${streak.best}. Honest focus blocks: ${honest}. A break does not add to either.`;
   host.append(head);
   for (const [day, count] of days) {
     const row = document.createElement("div");
@@ -846,7 +908,7 @@ function paintRooms(activeRoom) {
   }
 }
 
-async function chooseRoom(room) {
+async function chooseRoom(room, keepCamera = false) {
   if (!adopted.has(room.id)) {
     setStatus(`Opening ${room.name}…`);
     try {
@@ -860,7 +922,7 @@ async function chooseRoom(room) {
   }
   office.setActiveRoom(room.id);
   const index = building.rooms.findIndex(item => item.id === room.id);
-  world?.focusRoom(Math.max(0, index));
+  if (!keepCamera) world?.focusRoom(Math.max(0, index));
   const crew = office.view().agents.filter(agent => agent.roomId === room.id).length;
   setStatus(`Now in ${room.name}. ${crew} people, their own memory and schedule. ${adopted.size} rooms in memory.`);
   lastAgents = "";
@@ -907,6 +969,112 @@ function escapeAttr(value) {
 
 function escapeText(value) {
   return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+}
+
+function agendaFor(hour) {
+  if (hour < 8) return "Night watch\nBackup and handoff";
+  if (hour < 10) return "Standup 09:00\nInbox first";
+  if (hour < 12) return "Deep work\nInvoices and quotes";
+  if (hour < 14) return "Lunch 12:00\nBack by 13:00";
+  if (hour < 17) return "Payables\nPrint and file";
+  if (hour < 22) return "Swing shift\nHandoff notes";
+  return "Overnight\nLights low";
+}
+
+function paintMinimap(activeId) {
+  const host = $("minimap");
+  if (!host) return;
+  const index = Math.max(0, building.rooms.findIndex(room => room.id === activeId));
+  if (host.dataset.sig === String(index)) return;
+  host.dataset.sig = String(index);
+  host.replaceChildren();
+  FLOOR.forEach((name, slot) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const room = building.rooms[slot];
+    button.textContent = room ? room.name : name;
+    button.setAttribute("aria-pressed", String(slot === index));
+    button.onclick = () => {
+      const room = building.rooms[slot];
+      if (room) chooseRoom(room);
+    };
+    host.append(button);
+  });
+}
+
+function rememberProps() {
+  propUndo.push(structuredClone(office.document().props || []));
+  if (propUndo.length > 12) propUndo.shift();
+}
+
+function spawnProp(kind) {
+  rememberProps();
+  const prop = { id: `prop-${Date.now().toString(36)}`, kind, x: 0.4, z: 1.4, rot: 0, link: "" };
+  office.document().props.push(prop);
+  world?.spawnProp(prop);
+  heldProp = prop.id;
+  persist();
+  setStatus(`Spawned a ${kind}. Drag it. R rotates.`);
+}
+
+function duplicateProp() {
+  const source = office.document().props.find(item => item.id === heldProp) || office.document().props.at(-1);
+  if (!source) { setStatus("Spawn something before duplicating it."); return; }
+  rememberProps();
+  const prop = { ...source, id: `prop-${Date.now().toString(36)}`, x: source.x + 0.4, link: "" };
+  office.document().props.push(prop);
+  world?.spawnProp(prop);
+  heldProp = prop.id;
+  persist();
+}
+
+function linkProp() {
+  const props = office.document().props;
+  const last = props.filter(item => item.id !== heldProp).at(-1);
+  const current = props.find(item => item.id === heldProp);
+  if (!last || !current) { setStatus("Spawn two props, then link them."); return; }
+  rememberProps();
+  const link = current.link || last.link || `link-${Date.now().toString(36)}`;
+  current.link = link;
+  last.link = link;
+  world?.loadProps(props);
+  persist();
+  setStatus("Linked. Dragging one moves the other.");
+}
+
+function deleteProp() {
+  if (!heldProp) { setStatus("Select a spawned prop first."); return; }
+  rememberProps();
+  office.document().props = office.document().props.filter(item => item.id !== heldProp);
+  world?.loadProps(office.document().props);
+  heldProp = null;
+  persist();
+  setStatus("Deleted that prop.");
+}
+
+function undoProp() {
+  const prev = propUndo.pop();
+  if (!prev) { setStatus("Nothing to undo."); return; }
+  office.document().props = prev;
+  world?.loadProps(prev);
+  persist();
+  setStatus("Undid the last prop change.");
+}
+
+function saveRecipe() {
+  const item = office.document().items.find(row => row.id === selectedId && row.status === "active");
+  if (!item) { setStatus("Select a card before saving a copy recipe."); return; }
+  office.document().copyRecipes = [{ kind: item.kind, label: item.kind }];
+  persist();
+  setStatus(`Saved a ${item.kind} copy recipe on this device.`);
+}
+
+function runRecipe() {
+  const recipe = office.document().copyRecipes?.[0];
+  if (!recipe) { setStatus("No copy recipe yet."); return; }
+  const item = [...office.document().items].reverse().find(row => row.kind === recipe.kind && row.status === "active");
+  if (!item) { setStatus(`No active ${recipe.kind} to copy.`); return; }
+  voidCopy(item.id);
 }
 
 function stationPoint(agent) {
