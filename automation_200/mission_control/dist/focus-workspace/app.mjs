@@ -1,4 +1,4 @@
-import { floorPercent, STATIONS } from "./layout.mjs";
+import { floorPercent, placedStation, STATIONS } from "./layout.mjs";
 import { createLlm } from "./llm.mjs";
 import { createOffice } from "./sim.mjs";
 import { createIdbDriver, createMemoryDriver, exportPayload, loadDocument, readSettings, saveDocument, writeSettings } from "./storage.mjs";
@@ -535,7 +535,8 @@ function paint(force) {
   world?.setLighting(snap.lighting, settings.preferences.calmMode);
   const crew = snap.agents.filter(agent => agent.roomId === snap.activeRoom);
   world?.setAgents(crew, snap.activeRoom);
-  const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}`).join("|");
+  const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}:${agent.station}`).join("|")
+    + JSON.stringify(settings.preferences.furniture || {});
   if (agentSig !== lastAgents || force) {
     lastAgents = agentSig;
     paintAgents(crew);
@@ -689,6 +690,8 @@ function paintFloor(agents) {
     const dot = document.createElement("div");
     dot.className = "dot";
     dot.dataset.on = String(agent.onDuty || agent.status === "Interrupted");
+    dot.dataset.station = agent.station;
+    dot.dataset.index = String(agent.index % 10);
     const pos = stationPoint(agent);
     const spot = floorPercent(pos.x, pos.z);
     dot.style.left = `${spot.left}%`;
@@ -907,12 +910,7 @@ function escapeText(value) {
 }
 
 function stationPoint(agent) {
-  if (agent.station === "desk") {
-    const col = agent.index % 5;
-    const row = agent.index < 5 ? 0 : 1;
-    return { x: -6 + col * 3, z: (row === 0 ? -2.2 : 1.25) + 0.78 };
-  }
-  return STATIONS[agent.station] || STATIONS.entrance;
+  return placedStation(agent.station, agent.index % 10, settings.preferences.furniture);
 }
 
 function voidTrash(id) {

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { formatClock, lightingForMinute, phaseForMinute } from "../dist/focus-workspace/clock.mjs";
+import { placedStation, stationPosition } from "../dist/focus-workspace/layout.mjs";
 import { duplicateItem, emptyDocument, HARD_DELETE_MS, softDelete, sweepTrash, undoDelete } from "../dist/focus-workspace/model.mjs";
 import { summarizeBills, floatStatus } from "../dist/focus-workspace/payables.mjs";
 import { quoteFromInputs } from "../dist/focus-workspace/quote.mjs";
@@ -300,6 +301,24 @@ test("auto-continue starts a break, then the next focus", () => {
   office.tick(at(10, 0) + 60 * 1000 + 5 * 60 * 1000);
   assert.equal(office.document().session.mode, "focus");
   assert.equal(office.document().session.plannedMs, 25 * 60 * 1000);
+});
+
+test("a saved desk, copier, or cabinet pose moves the standing spot", () => {
+  const desk = stationPosition("desk", 0);
+  const movedDesk = placedStation("desk", 0, { "desk-0": { x: 1, z: 1, rot: 0 } });
+  assert.equal(movedDesk.x, 1);
+  assert.equal(movedDesk.z, 1.78);
+  assert.notEqual(movedDesk.x, desk.x);
+  const copier = stationPosition("copier", 0);
+  const movedCopier = placedStation("copier", 0, { copier: { x: 0, z: 0, rot: 0 } });
+  assert.equal(movedCopier.x, copier.x - 5.55);
+  assert.equal(movedCopier.z, copier.z - 4.35);
+  const filing = stationPosition("filing", 1);
+  const movedFiling = placedStation("filing", 1, { filing: { x: -1, z: 2, rot: 0.2 } });
+  assert.equal(movedFiling.x, -1 + filing.x - 7.15);
+  assert.equal(movedFiling.z, 2 + filing.z - 0.35);
+  assert.deepEqual(placedStation("inbox", 0, { "desk-0": { x: 1, z: 1, rot: 0 } }), stationPosition("inbox", 0));
+  assert.deepEqual(placedStation("desk", 0, {}), desk);
 });
 
 test("cinematic quality and a furniture pose survive settings validation", () => {

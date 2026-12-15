@@ -38,6 +38,20 @@ export function stationPosition(station, index = 0) {
   return { x: base.x + (col - 1) * 0.38, z: base.z + Math.floor(index / 3) * 0.32 };
 }
 
+/** Standing spot after a saved furniture move. The offset from the piece stays. */
+export function placedStation(station, index = 0, layout) {
+  const spot = stationPosition(station, index);
+  const id = station === "desk" ? `desk-${index}` : (station === "copier" || station === "filing" ? station : null);
+  const pose = id && layout ? layout[id] : null;
+  const x = Number(pose?.x);
+  const z = Number(pose?.z);
+  if (!Number.isFinite(x) || !Number.isFinite(z)) return spot;
+  const origin = station === "desk"
+    ? (DESKS[index] || DESKS[0])
+    : STATIONS[station];
+  return { x: x + (spot.x - origin.x), z: z + (spot.z - origin.z) };
+}
+
 export function floorPercent(x, z) {
   const left = ((x - ROOM.minX) / (ROOM.maxX - ROOM.minX)) * 100;
   const top = ((z - ROOM.minZ) / (ROOM.maxZ - ROOM.minZ)) * 100;

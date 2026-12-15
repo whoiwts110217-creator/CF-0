@@ -11,7 +11,7 @@ import { SSAOPass } from "./vendor/post/SSAOPass.js";
 import { clone as cloneSkeleton } from "./vendor/utils/SkeletonUtils.js";
 import { findBones, loadOfficeAssets } from "./cast.mjs";
 import { ROOM_PITCH } from "./layout.mjs";
-import { DESKS, ROOM, STATIONS, stationPosition } from "./layout.mjs";
+import { DESKS, ROOM, STATIONS, placedStation } from "./layout.mjs";
 
 let activeCast = [];
 
@@ -265,7 +265,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
         const show = agent.roomId === (activeRoom || "room-001") && agent.lifecycle !== "stopped" && (agent.onDuty || agent.status === "Interrupted");
         const wasVisible = person.visible;
         person.visible = show;
-        const spot = stationPosition(agent.station, agent.index % 10);
+        const spot = placedStation(agent.station, agent.index % 10, layout);
         person.userData.target.set(spot.x + origin, 0, spot.z);
         person.userData.pose = agent.pose || "idle";
         person.userData.station = agent.station;
