@@ -11,6 +11,27 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 - Unit tests and a Chromium smoke cover that loop.
 - This ledger names the verified commit, the evidence, and the next step.
 
+## Round 4 checklist
+
+Each line is one ask from the round-4 message. Status is split into implemented, tested, and still open.
+
+1. **CC0 characters, furniture, HDRI, and textures, vendored locally.**
+   - Implemented. Three clothed Quaternius characters, a desk, an office chair, and a bookcase are glTF files under `assets/`. Wood floor, brown planks, and plaster are Poly Haven 1k maps. Lighting reflections use the Poly Haven Unfinished Office 1k HDR. `CREDITS.md` names each file and license. Nothing is loaded from a CDN. The glTF files were small enough to skip Draco and KTX2.
+   - Tested in headless Chromium. `document.body.dataset.cast` was `gltf`. The day view shows wood planks, plaster, suited people, and a hard-hat worker instead of the capsule crew. No uncaught exceptions. The existing browser smoke still passed.
+   - Still open. These characters are low-poly game models, not scans. The pack’s clips are Idle, Walk, Walk_Carry, and SitDown. Type holds the sit clip and moves the forearms. Drink and talk start from Idle and move an arm or the head. The Skin color in the converted files was almost black, so this page sets a skin tone on that material. Furniture wood uses the plank map. Chair cloth stays the color in the file. A real GPU was not measured. See `PERF.md`.
+2. **SSAO behind a probe, and a cinematic tier.**
+   - Implemented. Quality is low, high, or cinematic. High is bloom and soft shadows, with SSAO off. Cinematic renders one SSAO frame, reads a pixel, and keeps SSAO only when that pixel stays lit. A black frame rejects SSAO and cinematic continues with bloom.
+   - Tested. High reported `SSAO off`. Cinematic reported `SSAO on`, and the picture stayed the office rather than a black frame. On this software renderer the difference is small.
+   - Still open. Confirm the same probe on a desktop GPU with the steps in `PERF.md`. N8AO and GTAO were not added. The built-in SSAO pass is the one the probe gates.
+3. **Circular timer, auto-continue, office hum, drawers, and grab.**
+   - Implemented. A ring shows the running focus or break. Auto-continue, after a block that was not abandoned, starts a 5 minute break, or a 15 minute break every fourth honest block, then a 25 minute focus. Office hum is an original 8 second CC0 loop behind a checkbox. Filing drawers slide and carry the labels Master Records, Working Documents, and Daily. Move mode drags a desk, chair group, cabinet, copier, or the other marked pieces, and R rotates the held one. The pose is saved in the view settings.
+   - Tested. The ring read Focus 24:54 during a 25 minute block. A unit test runs a 1 minute focus into a 5 minute break and then a 25 minute focus. A pointer drag reported “Placed desk-7” and the settings blob contained that desk. Filing a card listed it under Master Records and called the drawer open. The hum file is on disk. It was not listened to.
+   - Still open. People still walk to the original desk points after a piece is moved. The cabinet sits on the east wall, so the open drawers were not in the default screenshot. There is no tool-gun model, only the Move mode. The hum is synthesized, not a field recording.
+4. **PERF.md and the FPS overlay.**
+   - Implemented. `PERF.md` says how to read `chrome://gpu`, how to compare low, high, and cinematic, and why a SwiftShader number is not a desktop number. The FPS button shows rate, quality, SSAO, cast, agent count, and heap.
+   - Tested. The card read `1 FPS`, `high`, `SSAO off`, `gltf`, `10 agents`, `29 MB`, and after the cinematic switch `SSAO on`.
+   - Still open. That 1 FPS figure is SwiftShader with the new meshes. A real GPU measurement is not in this ledger yet.
+
 ## Round 3 checklist
 
 Each line is one ask from the round-3 message. Status is split into implemented, tested, and still open.
@@ -22,7 +43,7 @@ Each line is one ask from the round-3 message. Status is split into implemented,
 2. **HD picture, before and after.**
    - Implemented, and short of photoreal. High quality is environment lighting, ACES, a half-resolution bloom, and PCF soft shadows. Monitors have bezels. Chairs have legs. Poses are typing, drinking, talking, carrying, and walking. SSAO was wired, turned the frame black on this GPU, and is not in the live path. `vendor/post/SSAOPass.js` remains.
    - Tested by looking at the earlier day shot beside the current 10:00 shot. People sit and type, the monitors have frames, and the light is a bit warmer. It is the same stylized office.
-   - Still open. No clothed cast. SSAO stays off until a one-pixel probe shows the frame is not black.
+   - Still open for that round: no clothed cast. Round 4 replaced the crew and gates SSAO on the cinematic tier.
 3. **Grab and place.**
    - Implemented. A card is draggable. Dropping it on File, on the 3D cabinet, or on a desk stores `folder` and `placed` on the card and leaves the card body alone. E beside the cabinet files the selected card into Master Records.
    - Tested. A drop on File listed “Draft invoice INV-2026-12-14-room-001 · placed on file-zone” under Master Records. Rays on the canvas then filed that same card under Master Records (the cabinet) and under Working Documents (a desk). A unit test checks that the invoice body survives filing.
@@ -49,9 +70,18 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Round 3 evidence below was taken on the tree that became `d3ef19a`.
+Round 4 evidence below was taken on this tree. The commit hash is filled in after the commit.
 
-Commit: `d3ef19a` (cabinet placement, breaks, streak). Earlier: `88278b3` (100 room files, bloom, poses). Gap check: `5f4dd59`. Records and four rooms: `84ce6a970a5d3ebe1d5c465c480298123a9fe7ca`.
+Commit: pending this round-4 report. Round 3 cabinet and streak: `d3ef19a`. 100 room files: `88278b3`.
+
+This round, checked in headless Chromium on SwiftShader:
+
+- The clothed glTF crew replaced the capsule people. Wood floor, plaster, desks, and chairs are the vendored CC0 files. Cast dataset read `gltf`.
+- High quality left SSAO off. Cinematic ran the probe and kept SSAO on without a black frame.
+- The focus ring counted down a 25 minute block. Auto-continue is covered by a unit test. Move mode placed desk-7 and stored it. Filing still lists the drawer.
+- The FPS card read about 1 FPS and 29 MB for one room of 10 people. That rate is the software renderer.
+- Unit tests: 24 passed, including auto-continue, cinematic settings, and the vendored asset files. Browser smoke passed.
+- No uncaught page exceptions in the round-4 session.
 
 This round, checked in headless Chromium on SwiftShader:
 
@@ -92,22 +122,22 @@ Earlier round-2 session, checked in Chromium on `http://127.0.0.1:8000/focus-wor
 - Focus sessions use real timestamps. Pause time is not counted. Under 60 seconds and cancels are not honest completions. A 5 or 15 minute break is a session with mode break, so it cannot count and cannot extend the streak. The streak is consecutive local days with an honest block. There is no circular timer and no ambient audio.
 - Schedule outputs are local cards with blank amounts. Sample rows are not loaded. Payables totals are zero until a bill is typed.
 - The optional LLM is a session endpoint only. The day and the command loop do not call it.
-- High quality adds a mild UnrealBloom pass (strength 0.18) on top of ACES, PCF soft shadows, and emissive lamps. Low quality and Calm mode skip the bloom. Characters are still original low-poly figures, now with eyes and a walk cycle. Not a clothed cast.
+- High quality is bloom, the office HDRI on reflections, and PCF soft shadows. Cinematic adds SSAO only after a one-pixel probe stays lit. Low quality skips the composer. Characters are CC0 Quaternius rigs. See `CREDITS.md`.
 - Agent isolation is separate IndexedDB keys plus a per-agent try/catch. It is not an OS process. The page says so in the catalog note.
 
 ## Known defects
 
 - Name plates can still crowd when several people share the whiteboard.
-- Characters are simple original figures, not clothed models.
+- Characters are clothed CC0 models with simple faces, not a scanned cast.
 - The command log repeats the person’s name (the line and the prefix).
 - iOS Safari, VoiceOver, and a physical phone were not tested. Chromium at 390px and 1440px was.
 - Spaceship DNS and TLS for cavemanfocus.com were not touched and are not claimed live.
 
 ## Outstanding (from the long spec, not built)
 
-- Circular timer, auto-continue, and ambient audio. Short and long breaks, the day streak, and the stats-wall chart are in.
+- A circular timer, auto-continue, and an optional office hum are in. The hum is a synthesized loop, not a field recording.
 - Progression, XP, anti-farm beyond the honest-session flag, unlocks, prestige.
-- Tool-gun spawn, group, and link. Grab-and-place of a card onto File, the cabinet, or a desk is in, and the placement is stored on the card.
+- Tool-gun spawn, group, and link. Move mode drags and rotates furniture and stores the pose. Cards still drop on File, the cabinet, or a desk.
 - Invoice lines, quote math, the payables table, the four-column board, meeting action cards, and the filing cabinet list are in. Issued invoices are not emailed.
 - Unknown-type copy opens a thread. A saved reusable copy recipe is not built.
 - Feedback has a local argue loop: the office restates the note, the owner can push back, and Accept stores the revision. It is not a model conversation, and it does not edit source.
@@ -120,4 +150,4 @@ Earlier round-2 session, checked in Chromium on `http://127.0.0.1:8000/focus-wor
 
 ## Next executable step
 
-Turn SSAO back on only after a one-pixel probe shows the frame is not black, then replace the capsule people with a fuller original mesh if the owner still wants a photoreal cast.
+Measure cinematic versus high on a desktop GPU using `PERF.md`, and replace the low-poly crew with a clothed CC0 or commissioned cast that already has type, drink, and talk clips if the owner still wants a photoreal office.

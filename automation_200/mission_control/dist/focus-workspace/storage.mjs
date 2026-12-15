@@ -19,8 +19,26 @@ export function defaultSettings() {
       speechReplies: true,
       quality: "high",
       showRoutine: false,
+      autoContinue: false,
+      ambient: false,
+      showFps: false,
+      furniture: {},
     },
   };
+}
+
+function sanitizeFurniture(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [id, pose] of Object.entries(value)) {
+    if (!/^[a-z0-9-]{1,40}$/i.test(id) || !pose || typeof pose !== "object") continue;
+    const x = Number(pose.x);
+    const z = Number(pose.z);
+    const rot = Number(pose.rot);
+    if (!Number.isFinite(x) || !Number.isFinite(z) || !Number.isFinite(rot)) continue;
+    out[id] = { x: Math.max(-8, Math.min(8, x)), z: Math.max(-6, Math.min(6, z)), rot };
+  }
+  return out;
 }
 
 export function validateSettings(value) {
@@ -42,8 +60,12 @@ export function validateSettings(value) {
         calmMode: Boolean(prefs.calmMode),
         force2d: Boolean(prefs.force2d),
         speechReplies: prefs.speechReplies !== false,
-        quality: prefs.quality === "low" ? "low" : "high",
+        quality: ["low", "high", "cinematic"].includes(prefs.quality) ? prefs.quality : "high",
         showRoutine: Boolean(prefs.showRoutine),
+        autoContinue: Boolean(prefs.autoContinue),
+        ambient: Boolean(prefs.ambient),
+        showFps: Boolean(prefs.showFps),
+        furniture: sanitizeFurniture(prefs.furniture),
       },
     },
   };

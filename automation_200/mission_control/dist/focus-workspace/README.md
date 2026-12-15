@@ -53,8 +53,8 @@ The purchased production target in the long spec is `https://cavemanfocus.com` o
 
 `LEDGER.md` is the account. The next slices:
 
-1. The picture is still a stylized office. Bloom and soft shadows are on. SSAO turned the frame black on the software renderer and is not in the live path.
-2. Characters are original low-poly figures with a few poses, not a clothed cast.
-3. The focus timer has a 5 minute break, a 15 minute break, a streak of honest days, and a stats-wall chart. It does not auto-continue or play ambient audio.
-4. A card can be dragged onto File, the cabinet, or a desk. The cabinet lists what was filed and keeps the card body. There is no tool-gun, group, or link.
+1. The picture uses CC0 characters, furniture, an HDRI, and photo textures. It is still a low-poly office. `CREDITS.md` and `PERF.md` have the licenses and the GPU measurement steps.
+2. Cinematic quality turns SSAO on only after a one-pixel probe stays lit.
+3. The focus timer has a ring, auto-continue, a 5 and a 15 minute break, a streak, and a stats chart. Office hum is optional.
+4. Move mode drags and rotates furniture. A card can still be dropped on File, the cabinet, or a desk. There is no tool-gun model, group, or link.
 5. No self-edits and no relay allowlist changes. Approving a proposal only stores a local shortcut.

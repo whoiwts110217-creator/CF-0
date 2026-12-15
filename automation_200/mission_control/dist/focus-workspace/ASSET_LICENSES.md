@@ -1,6 +1,6 @@
 # Asset licenses
 
-The office geometry, textures, and characters are original procedural meshes in `world.mjs`. They are not taken from Unpacking or from any commercial game.
+CC0 characters, furniture, the office HDRI, and the floor and wall textures are listed in `CREDITS.md`, with the files under `assets/`. The office hum in that folder is an original loop dedicated CC0. Procedural monitors, the filing drawers, and the name plates are still drawn in `world.mjs`. None of this is taken from Unpacking or from a commercial game.
 
 ## three.js r170 (npm 0.170.0)
 

@@ -37,6 +37,7 @@ export function createOffice({
     seed,
     speed: clampSpeed(speed),
     motionMs,
+    autoContinue: false,
     wall: now,
     sim: now,
     jobs: {},
@@ -84,6 +85,7 @@ export function createOffice({
     addBill(input, wallNow) { return addBill(state, input, wallNow ?? state.wall); },
     file(id, folder, station) { return fileItem(state, id, folder, station); },
     startBreak(minutes, wallNow) { return startBreak(state, minutes, wallNow ?? state.wall); },
+    setAutoContinue(on) { state.autoContinue = Boolean(on); },
     loadedAgents() { return state.agents.length; },
     updateQuote(id, inputs) { return updateQuote(state, id, inputs); },
     addThread(thread) {
@@ -626,9 +628,21 @@ function reconcileSession(state, wallNow) {
   state.doc.session = null;
   state.doc.sessionHistory.push(done.record);
   if (done.record.countedForStreak) state.doc.honestCompletions += 1;
-  const note = late
+  let note = late
     ? "The focus block ended while this page was away. Marked needs review. No extra sessions were created."
     : "Focus block completed.";
+  if (state.autoContinue && !late && !done.record.cancelled) {
+    const wasBreak = session.mode === "break";
+    const minutes = wasBreak ? 25 : (state.doc.honestCompletions % 4 === 0 ? 15 : 5);
+    const started = startFocus(null, { now: due, minutes, taskTitle: wasBreak ? "Focus" : "Break" });
+    if (!started.error) {
+      started.session.mode = wasBreak ? "focus" : "break";
+      state.doc.session = started.session;
+      note = wasBreak
+        ? "Break ended. Auto-continue started a 25 minute focus."
+        : `Focus ended. Auto-continue started a ${minutes} minute break.`;
+    }
+  }
   return log(state, null, `${note} Honest: ${done.record.honest ? "yes" : "no"}.`, "timer");
 }
 

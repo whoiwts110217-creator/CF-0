@@ -9,7 +9,7 @@ import { quoteFromInputs } from "../dist/focus-workspace/quote.mjs";
 import { bestUtterance, indexUtterances, routeCommand, stripWake } from "../dist/focus-workspace/router.mjs";
 import { blockAt, buildDayPlan, insertInterrupt, isOnDuty } from "../dist/focus-workspace/schedule.mjs";
 import { createOffice } from "../dist/focus-workspace/sim.mjs";
-import { createMemoryDriver, loadDocument, readSettings, saveDocument, writeSettings, SETTINGS_KEY } from "../dist/focus-workspace/storage.mjs";
+import { createMemoryDriver, defaultSettings, loadDocument, readSettings, saveDocument, writeSettings, SETTINGS_KEY } from "../dist/focus-workspace/storage.mjs";
 import { elapsedMs, pauseFocus, startFocus, streakFromHistory } from "../dist/focus-workspace/timer.mjs";
 
 const root = new URL("../dist/focus-workspace/data/", import.meta.url);
@@ -288,6 +288,47 @@ test("a break does not count and a streak is consecutive honest days", () => {
   office.tick(at(10, 8) + 60 * 1000);
   assert.equal(office.document().honestCompletions, 1);
   assert.equal(streakFromHistory(office.document().sessionHistory, "2026-06-15").current, 1);
+});
+
+test("auto-continue starts a break, then the next focus", () => {
+  const office = createOffice({ agents, library, utterances, skills, now: at(10, 0), seed: 4, motionMs: 0 });
+  office.setAutoContinue(true);
+  office.command("Hey CF, start a 1 minute focus", at(10, 0));
+  office.tick(at(10, 0) + 60 * 1000);
+  assert.equal(office.document().session.mode, "break");
+  assert.equal(office.document().session.plannedMs, 5 * 60 * 1000);
+  office.tick(at(10, 0) + 60 * 1000 + 5 * 60 * 1000);
+  assert.equal(office.document().session.mode, "focus");
+  assert.equal(office.document().session.plannedMs, 25 * 60 * 1000);
+});
+
+test("cinematic quality and a furniture pose survive settings validation", () => {
+  const bag = new Map();
+  const storage = { getItem: key => bag.get(key) ?? null, setItem: (key, value) => bag.set(key, value) };
+  const settings = defaultSettings();
+  settings.preferences.quality = "cinematic";
+  settings.preferences.autoContinue = true;
+  settings.preferences.furniture = { "desk-0": { x: 1.25, z: -2, rot: 0.4 }, bad: { x: "no" } };
+  writeSettings(storage, settings);
+  const read = readSettings(storage);
+  assert.equal(read.settings.preferences.quality, "cinematic");
+  assert.equal(read.settings.preferences.autoContinue, true);
+  assert.equal(read.settings.preferences.furniture["desk-0"].x, 1.25);
+  assert.equal(read.settings.preferences.furniture.bad, undefined);
+});
+
+test("the round-4 assets are vendored next to the page", () => {
+  const root = new URL("../dist/focus-workspace/assets/", import.meta.url);
+  for (const file of [
+    "characters/Suit_Male.glb",
+    "furniture/Desk.glb",
+    "hdri/unfinished_office_1k.hdr",
+    "textures/wood_floor_diff.jpg",
+    "textures/plaster_diff.jpg",
+    "audio/office-hum.wav",
+  ]) {
+    assert.ok(readFileSync(new URL(file, root)).byteLength > 1000, file);
+  }
 });
 
 test("filing keeps the card body and records where it was placed", () => {

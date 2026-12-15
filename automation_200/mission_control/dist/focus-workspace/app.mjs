@@ -84,6 +84,7 @@ async function init() {
     motionMs: reducedMotion || settings.preferences.calmMode ? 0 : 5700,
   });
   office.setSpeed(settings.preferences.speed);
+  office.setAutoContinue(settings.preferences.autoContinue);
   bind();
   applySettingsToForm();
   paint(true);
@@ -276,10 +277,44 @@ function bind() {
     paint(true);
     persist();
   };
+  $("move-toggle").onclick = () => {
+    const on = document.body.dataset.move !== "true";
+    document.body.dataset.move = on ? "true" : "false";
+    document.body.dataset.walk = "false";
+    $("move-toggle").setAttribute("aria-pressed", String(on));
+    $("walk-toggle").setAttribute("aria-pressed", "false");
+    world?.setWalk(false);
+    world?.setMove(on);
+    setStatus(on ? "Move mode. Drag furniture to slide it. R rotates the piece you are holding." : "Orbit mode.");
+  };
+  $("fps-toggle").onclick = () => {
+    settings.preferences.showFps = !settings.preferences.showFps;
+    $("fps-toggle").setAttribute("aria-pressed", String(settings.preferences.showFps));
+    $("perf-readout").hidden = !settings.preferences.showFps;
+    saveSettings();
+  };
+  $("auto-continue").onchange = () => {
+    settings.preferences.autoContinue = $("auto-continue").checked;
+    office.setAutoContinue(settings.preferences.autoContinue);
+    saveSettings();
+  };
+  const ambience = new Audio("./assets/audio/office-hum.wav");
+  ambience.loop = true;
+  ambience.volume = 0.35;
+  $("ambient").onchange = () => {
+    settings.preferences.ambient = $("ambient").checked;
+    saveSettings();
+    if (settings.preferences.ambient) {
+      ambience.play().catch(() => setStatus("The browser blocked the office hum."));
+    } else ambience.pause();
+  };
   $("walk-toggle").onclick = () => {
     const on = document.body.dataset.walk !== "true";
     document.body.dataset.walk = on ? "true" : "false";
+    document.body.dataset.move = "false";
     $("walk-toggle").setAttribute("aria-pressed", String(on));
+    $("move-toggle").setAttribute("aria-pressed", "false");
+    world?.setMove(false);
     world?.setWalk(on);
     setStatus(on ? "Walk mode. WASD moves, mouse looks, Esc releases the pointer." : "Orbit mode. Drag to look around.");
   };
@@ -321,15 +356,31 @@ function bind() {
     if (!world) return;
     const hit = world.stationAt(event.clientX, event.clientY);
     if (hit === "feedback") openFeedback(feedbackSpot);
-    else if (hit === "filing") setStatus(cabinetStatus());
+    else if (hit === "filing") {
+      world?.openDrawers();
+      setStatus(cabinetStatus());
+    }
     else if (hit?.door != null) {
       const room = building.rooms[hit.door];
       if (room) chooseRoom(room);
     } else if (hit?.agentId) selectAgent(hit.agentId);
   });
-  canvas.addEventListener("pointerdown", () => {
+  canvas.addEventListener("pointerdown", event => {
     if ($("view-2d").checked) return;
+    if (document.body.dataset.move === "true" && world?.grabPointer(event, "down")) return;
     if (document.body.dataset.walk === "true") canvas.requestPointerLock?.();
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (document.body.dataset.move === "true") world?.grabPointer(event, "move");
+  });
+  window.addEventListener("pointerup", event => {
+    if (document.body.dataset.move !== "true") return;
+    const pose = world?.grabPointer(event, "up");
+    if (pose?.id) {
+      settings.preferences.furniture[pose.id] = { x: pose.x, z: pose.z, rot: pose.rot };
+      saveSettings();
+      setStatus(`Placed ${pose.id}.`);
+    }
   });
   document.addEventListener("mousemove", event => {
     if (document.pointerLockElement === canvas) world?.look(event.movementX, event.movementY);
@@ -352,6 +403,13 @@ function bind() {
       else setStatus(`${near.label}.`);
     }
     if (event.key === "Delete" && selectedId && !event.target.matches("input, textarea")) voidTrash(selectedId);
+    if ((event.key === "r" || event.key === "R") && document.body.dataset.move === "true" && !event.target.matches("input, textarea")) {
+      const pose = world?.rotateGrabbed();
+      if (pose?.id) {
+        settings.preferences.furniture[pose.id] = { x: pose.x, z: pose.z, rot: pose.rot };
+        saveSettings();
+      }
+    }
     if ((event.key === "v" || event.key === "V") && event.shiftKey && !event.target.matches("input, textarea")) {
       document.body.dataset.walk = document.body.dataset.walk === "true" ? "false" : "true";
       world?.setWalk(document.body.dataset.walk === "true");
@@ -415,6 +473,7 @@ async function mountWorld() {
     world = await mod.mountOffice(canvas, {
       quality: settings.preferences.quality,
       reducedMotion: reducedMotion || settings.preferences.calmMode,
+      layout: settings.preferences.furniture,
     });
     canvas.hidden = false;
     floor.hidden = true;
@@ -451,6 +510,10 @@ function startLoop() {
       document.body.dataset.agents = String(office.loadedAgents());
       fpsFrames = 0;
       fpsAt = stamp;
+      if (settings.preferences.showFps) {
+        const report = world?.report?.() || {};
+        $("perf-readout").textContent = `${document.body.dataset.fps || "0"} FPS\n${report.quality || settings.preferences.quality} · SSAO ${report.ssao || "off"}\n${report.cast || "capsule"} · ${document.body.dataset.agents || "0"} agents${document.body.dataset.heap ? ` · ${document.body.dataset.heap} MB` : ""}`;
+      }
     }
     paint(false);
     requestAnimationFrame(step);
@@ -503,6 +566,7 @@ function paint(force) {
   $("daily-summary").textContent = summary ? `${summary.title}\n${summary.body}` : "No daily summary yet. One is filed at midnight.";
   const session = office.document().session;
   const streak = streakFromHistory(office.document().sessionHistory, snap.dayKey);
+  paintRing(session);
   if (session) {
     const kind = session.mode === "break" ? "Break" : "Focus";
     const note = session.mode === "break"
@@ -873,6 +937,26 @@ function voidTrash(id) {
   persist();
 }
 
+function paintRing(session) {
+  const ring = $("focus-ring");
+  if (!session) {
+    ring.hidden = true;
+    return;
+  }
+  ring.hidden = false;
+  const elapsed = elapsedMs(session, Date.now());
+  const planned = Math.max(1, session.plannedMs || 1);
+  const fraction = Math.max(0, Math.min(1, elapsed / planned));
+  const length = 2 * Math.PI * 52;
+  const arc = $("focus-arc");
+  arc.style.strokeDasharray = String(length);
+  arc.style.strokeDashoffset = String(length * (1 - fraction));
+  arc.style.stroke = session.mode === "break" ? "#8c3a2f" : "#1f6b4a";
+  $("focus-ring-label").textContent = session.mode === "break" ? "Break" : "Focus";
+  const left = Math.max(0, Math.ceil((planned - elapsed) / 1000));
+  $("focus-ring-time").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+}
+
 function beginBreak(minutes) {
   const result = office.startBreak(minutes, Date.now());
   setStatus(result.message || result.error);
@@ -921,6 +1005,7 @@ function paintCabinet() {
 
 function voidFile(id, folder, station) {
   const result = office.file(id, folder, station);
+  if (result.ok) world?.openDrawers();
   setStatus(result.ok ? `Filed “${result.item.title}” under ${result.item.folder}.` : result.error);
   paint(true);
   persist();
@@ -1065,6 +1150,10 @@ function applySettingsToForm() {
   $("view-2d").checked = settings.preferences.force2d;
   $("speech-replies").checked = settings.preferences.speechReplies;
   $("quality").value = settings.preferences.quality;
+  $("auto-continue").checked = settings.preferences.autoContinue;
+  $("ambient").checked = false;
+  $("fps-toggle").setAttribute("aria-pressed", String(settings.preferences.showFps));
+  $("perf-readout").hidden = !settings.preferences.showFps;
   setSpeed(settings.preferences.speed);
 }
 

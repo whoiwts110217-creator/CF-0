@@ -38,12 +38,22 @@
       </label>
       <button type="button" id="sync-now">Now</button>
       <button type="button" id="walk-toggle" aria-pressed="false">Walk</button>
+      <button type="button" id="move-toggle" aria-pressed="false">Move</button>
+      <button type="button" id="fps-toggle" aria-pressed="false">FPS</button>
     </div>
   </header>
 
   <p id="fallback-banner" class="banner" hidden></p>
   <p id="office-status" class="status" role="status">Loading the office.</p>
   <p id="interact-prompt" class="prompt" hidden></p>
+  <div id="perf-readout" hidden>FPS</div>
+  <div id="focus-ring" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="track" cx="60" cy="60" r="52"></circle>
+      <circle id="focus-arc" class="arc" cx="60" cy="60" r="52"></circle>
+    </svg>
+    <p><span id="focus-ring-label">Focus</span><br><span id="focus-ring-time">25:00</span></p>
+  </div>
 
   <aside class="panel" aria-label="Office records">
     <section>
@@ -143,9 +153,12 @@
       <label>Quality
         <select id="quality">
           <option value="high">High</option>
+          <option value="cinematic">Cinematic</option>
           <option value="low">Low</option>
         </select>
       </label>
+      <label><input id="auto-continue" type="checkbox"> Auto-continue focus and breaks</label>
+      <label><input id="ambient" type="checkbox"> Office hum</label>
       <label>Optional model endpoint
         <input id="llm-endpoint" type="url" placeholder="https://… session only" autocomplete="off">
       </label>

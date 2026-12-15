@@ -1,4 +1,4 @@
-/** Procedural office. Meshes are original. Three.js is vendored under vendor/. */
+/** Office scene. CC0 meshes and maps live under assets/. Three.js is vendored under vendor/. */
 
 import * as THREE from "./vendor/three.module.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
@@ -8,16 +8,21 @@ import { RenderPass } from "./vendor/post/RenderPass.js";
 import { UnrealBloomPass } from "./vendor/post/UnrealBloomPass.js";
 import { OutputPass } from "./vendor/post/OutputPass.js";
 import { SSAOPass } from "./vendor/post/SSAOPass.js";
+import { clone as cloneSkeleton } from "./vendor/utils/SkeletonUtils.js";
+import { findBones, loadOfficeAssets } from "./cast.mjs";
 import { ROOM_PITCH } from "./layout.mjs";
 import { DESKS, ROOM, STATIONS, stationPosition } from "./layout.mjs";
+
+let activeCast = [];
 
 const SHIRTS = [0x2f5d50, 0x8c4a3a, 0x31456e, 0x6e5830, 0x3e5a34, 0x6a3a52, 0x2f555c, 0x74562e, 0x3d4a38, 0x5a4032];
 const SKIN = [0xf0c7a4, 0xd9a47a, 0xc68642, 0x8d5524, 0xf1d0b5, 0xe0ac69, 0x6b3a22, 0xc49a6c, 0x9a6436, 0xf3d2b8];
 const HAIR = [0x2a211c, 0x4a3428, 0x1c1a19, 0x6b4a32, 0x3a2a24, 0x241816, 0x5a4030, 0x1a1a1a, 0x3d2b22, 0x2c241e];
 
-export async function mountOffice(canvas, { quality = "high", reducedMotion = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality === "high", alpha: false, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality === "high" ? 1.5 : 1));
+export async function mountOffice(canvas, { quality = "high", reducedMotion = false, layout = null } = {}) {
+  const cinematic = quality === "cinematic";
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality !== "low", alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cinematic ? 1.5 : quality === "high" ? 1.25 : 1));
   renderer.setSize(canvas.clientWidth || 800, canvas.clientHeight || 600, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -31,15 +36,24 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   camera.position.set(4.8, 3.15, 4.55);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(env, 0.04).texture;
-  env.dispose();
+  const kit = await loadOfficeAssets().catch(() => null);
+  activeCast = kit?.characters || [];
+  if (kit?.hdr) {
+    kit.hdr.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = pmrem.fromEquirectangular(kit.hdr).texture;
+    kit.hdr.dispose();
+  } else {
+    const env = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(env, 0.04).texture;
+    env.dispose();
+  }
+  document.body.dataset.cast = activeCast.length ? "gltf" : "capsule";
 
   const hemi = new THREE.HemisphereLight(0xd6e6f8, 0x8a7a68, 0.62);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff4e0, 2.5);
   sun.castShadow = true;
-  const map = quality === "high" ? 2048 : 1024;
+  const map = quality === "low" ? 1024 : 2048;
   sun.shadow.mapSize.set(map, map);
   sun.shadow.camera.near = 0.5;
   sun.shadow.camera.far = 40;
@@ -54,7 +68,7 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   const shell = new THREE.Group();
   shell.name = "room-shell-0";
   const filingPapers = [];
-  buildRoom(shell, true, filingPapers);
+  buildRoom(shell, true, filingPapers, kit);
   scene.add(shell);
   buildHallway(scene, 100);
 
@@ -75,15 +89,28 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   });
   let roomX = 0;
   let composer = null;
-  if (quality === "high") {
+  let ssaoState = "off";
+  if (quality !== "low") {
+    const bloom = cinematic ? 0.2 : 0.14;
+    let ssao = null;
+    if (cinematic) {
+      const probe = probeSsao(renderer, scene, camera);
+      ssaoState = probe.ok ? "on" : "rejected";
+      if (probe.ok) {
+        ssao = new SSAOPass(scene, camera, canvas.clientWidth || 800, canvas.clientHeight || 600);
+        ssao.kernelRadius = 10;
+        ssao.minDistance = 0.002;
+        ssao.maxDistance = 0.18;
+      }
+    }
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    // SSAOPass is vendored, but its ambient-occlusion multiply went fully black
-    // on the software GL used here, so the live high path stays bloom plus soft shadows.
-    void SSAOPass;
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.4, 0.82));
+    if (ssao) composer.addPass(ssao);
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), bloom, 0.35, 0.86));
     composer.addPass(new OutputPass());
   }
+  document.body.dataset.ssao = ssaoState;
+  document.body.dataset.quality = quality;
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.42, 0.55, 40),
     new THREE.MeshBasicMaterial({ color: 0xf2c14e, side: THREE.DoubleSide, transparent: true, opacity: 0.95, depthWrite: false }),
@@ -117,11 +144,65 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   }
   resize();
 
+  const movables = [];
+  scene.traverse(obj => {
+    if (obj.userData?.movable && obj.userData.layoutId) movables.push(obj);
+  });
+  applyFurniture(movables, layout);
+  let moveMode = false;
+  let grabbed = null;
+  const dragOffset = new THREE.Vector3();
+  const floorPoint = new THREE.Vector3();
+  const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  let drawerOpen = 0;
+  let drawerTarget = 0;
+
+  function floorAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    return raycaster.ray.intersectPlane(floorPlane, floorPoint) ? floorPoint : null;
+  }
+
+  function pickMovable(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(movables, true);
+    for (const hit of hits) {
+      let obj = hit.object;
+      while (obj) {
+        if (obj.userData?.movable && obj.userData.layoutId) return obj;
+        obj = obj.parent;
+      }
+    }
+    return null;
+  }
+
+  function layoutOf(obj) {
+    return { id: obj.userData.layoutId, x: obj.position.x, z: obj.position.z, rot: obj.rotation.y };
+  }
+
+  function markGrab(obj) {
+    const world = new THREE.Vector3();
+    obj.getWorldPosition(world);
+    ring.position.set(world.x, 0.04, world.z);
+  }
+
   function frame(now) {
     if (!running) return;
     resize();
     if (walk) stepWalk();
     else controls.update();
+    drawerOpen += (drawerTarget - drawerOpen) * 0.08;
+    const cabinet = scene.getObjectByName("station-filing");
+    for (const drawer of cabinet?.userData.drawers || []) {
+      drawer.position.z = drawer.userData.baseZ + drawerOpen * 0.34;
+    }
     for (const person of people.values()) stepPerson(person, now);
     if (composer) composer.render();
     else renderer.render(scene, camera);
@@ -156,7 +237,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
           obj.material.emissiveIntensity = 0.15 + interior * 0.25;
         }
       });
-      renderer.toneMappingExposure = calm ? 1 : light.exposure;
+      renderer.toneMappingExposure = calm ? 1 : (cinematic ? light.exposure * 1.05 : light.exposure);
+      if ("environmentIntensity" in scene) scene.environmentIntensity = calm ? 0.28 : 0.4 + light.sunIntensity * 0.18;
     },
     setClock(text) { paintClock(clockLabel, text); },
     setShelf(count) {
@@ -165,7 +247,11 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
     },
     setAgents(list, activeRoom) {
       const shown = new Set(list.map(agent => agent.id));
-      for (const [id, person] of people) if (!shown.has(id)) person.visible = false;
+      for (const [id, person] of [...people]) {
+        if (shown.has(id)) continue;
+        scene.remove(person);
+        people.delete(id);
+      }
       for (const agent of list) {
         let person = people.get(agent.id);
         if (!person) {
@@ -260,6 +346,50 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       return best;
     },
     cameraPosition() { return camera.position; },
+    report() { return { quality, ssao: ssaoState, cast: activeCast.length ? "gltf" : "capsule" }; },
+    setMove(on) {
+      moveMode = Boolean(on);
+      if (!moveMode) {
+        grabbed = null;
+        controls.enabled = !walk;
+      }
+    },
+    grabPointer(event, phase) {
+      if (!moveMode) return false;
+      if (phase === "down") {
+        grabbed = pickMovable(event.clientX, event.clientY);
+        if (!grabbed) return false;
+        const floor = floorAt(event.clientX, event.clientY);
+        if (floor) {
+          const local = shell.worldToLocal(floor.clone());
+          dragOffset.set(grabbed.position.x - local.x, 0, grabbed.position.z - local.z);
+        }
+        controls.enabled = false;
+        ring.visible = true;
+        markGrab(grabbed);
+        return true;
+      }
+      if (phase === "move" && grabbed && event.buttons) {
+        const floor = floorAt(event.clientX, event.clientY);
+        if (!floor) return true;
+        const local = shell.worldToLocal(floor.clone());
+        grabbed.position.x = THREE.MathUtils.clamp(local.x + dragOffset.x, ROOM.minX + 0.4, ROOM.maxX - 0.4);
+        grabbed.position.z = THREE.MathUtils.clamp(local.z + dragOffset.z, ROOM.minZ + 0.4, ROOM.maxZ - 0.4);
+        markGrab(grabbed);
+        return true;
+      }
+      if (phase === "up" && grabbed) {
+        controls.enabled = !walk;
+        return layoutOf(grabbed);
+      }
+      return false;
+    },
+    rotateGrabbed() {
+      if (!grabbed) return null;
+      grabbed.rotation.y += Math.PI / 12;
+      return layoutOf(grabbed);
+    },
+    openDrawers() { drawerTarget = drawerTarget > 0.5 ? 0 : 1; },
     dispose() {
       running = false;
       document.removeEventListener("visibilitychange", onHide);
@@ -290,6 +420,24 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
 function stepPerson(person, now) {
   if (!person.visible) return;
   const target = person.userData.target;
+  if (person.userData.mixer) {
+    const dx = target.x - person.position.x;
+    const dz = target.z - person.position.z;
+    const dist = Math.hypot(dx, dz);
+    person.userData.walking = dist > 0.08;
+    if (dist > 0.02) {
+      person.position.x += dx * 0.06;
+      person.position.z += dz * 0.06;
+      person.rotation.y = Math.atan2(dx, dz);
+    }
+    const pose = person.userData.walking ? "walk" : (person.userData.pose || "idle");
+    playClip(person, pose);
+    const last = person.userData.last || now;
+    person.userData.last = now;
+    person.userData.mixer.update(Math.min(0.05, Math.max(0, now - last) / 1000));
+    layerPose(person, pose, now);
+    return;
+  }
   const dx = target.x - person.position.x;
   const dz = target.z - person.position.z;
   const dist = Math.hypot(dx, dz);
@@ -364,16 +512,16 @@ function buildHallway(scene, count) {
   }
 }
 
-function buildRoom(scene, detailed = true, filingPapers = []) {
+function buildRoom(scene, detailed = true, filingPapers = [], kit = null) {
   for (const pos of [[-3.2, 2.95, -1.2], [3.2, 2.95, -1.2], [0, 2.95, 2.4]]) {
     const light = new THREE.PointLight(0xffe1b8, 12, 11, 2);
     light.position.set(pos[0], pos[1], pos[2]);
     scene.add(light);
   }
-  const plaster = mat(0xd7d0c4, { roughness: 0.92 });
+  const plaster = kit?.wall || mat(0xd7d0c4, { roughness: 0.92 });
   const trim = mat(0xefeae2, { roughness: 0.8 });
-  const wood = mat(0x8a6844, { map: woodTexture(), roughness: 0.72 });
-  const walnut = mat(0x5c3d2b, { roughness: 0.62 });
+  const wood = kit?.floor || mat(0x8a6844, { map: woodTexture(), roughness: 0.72 });
+  const walnut = kit?.planks || mat(0x5c3d2b, { roughness: 0.62 });
   const metal = mat(0xd5dbe2, { metalness: 0.72, roughness: 0.32 });
   const dark = mat(0x2c3138, { roughness: 0.5, metalness: 0.2 });
   const plant = mat(0x2f6b3c, { roughness: 0.8 });
@@ -399,12 +547,13 @@ function buildRoom(scene, detailed = true, filingPapers = []) {
   rug.userData.decorative = true;
   scene.add(rug);
 
-  DESKS.forEach((desk, index) => addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed));
+  DESKS.forEach((desk, index) => addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed, kit));
   addCopier(scene, metal, dark);
   addTrash(scene, metal);
   addFridge(scene, metal);
   addMicrowave(scene, metal, dark);
-  addFiling(scene, metal, filingPapers);
+  addFiling(scene, walnut, filingPapers);
+  if (kit?.bookcase) addBookcase(scene, kit.bookcase);
   addWhiteboard(scene, trim, dark);
   addInbox(scene, walnut);
   addFeedback(scene, walnut);
@@ -454,9 +603,22 @@ function addNorthWindows(scene, plaster, glassMat) {
   void openings;
 }
 
-function addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed = true) {
+function addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed = true, kit = null) {
   const group = new THREE.Group();
   group.position.set(desk.x, 0, desk.z);
+  group.name = `desk-${index}`;
+  group.userData.movable = true;
+  group.userData.layoutId = `desk-${index}`;
+  if (kit?.desk) {
+    const model = cloneSkeleton(kit.desk);
+    group.add(model);
+    if (kit.chair) {
+      const chair = cloneSkeleton(kit.chair);
+      chair.position.set(0, 0, 0.78);
+      chair.rotation.y = Math.PI;
+      group.add(chair);
+    }
+  }
   const top = box(1.46, 0.06, 0.72, walnut);
   top.position.y = 0.74;
   top.castShadow = true;
@@ -477,7 +639,12 @@ function addDesk(scene, desk, index, walnut, dark, metal, plant, pot, detailed =
   neck.position.set(0, 0.88, -0.28);
   const keys = box(0.46, 0.025, 0.16, dark);
   keys.position.set(0, 0.785, 0.08);
-  group.add(top, leg(-0.64, -0.28), leg(0.64, -0.28), leg(-0.64, 0.28), leg(0.64, 0.28), bezel, screen, neck, keys);
+  if (!kit?.desk) group.add(top, leg(-0.64, -0.28), leg(0.64, -0.28), leg(-0.64, 0.28), leg(0.64, 0.28));
+  group.add(bezel, screen, neck, keys);
+  if (kit?.desk) {
+    scene.add(group);
+    return;
+  }
   const chair = new THREE.Group();
   chair.position.set(0, 0, 0.78);
   const seat = box(0.46, 0.06, 0.46, mat(0x3e4650, { roughness: 0.7 }));
@@ -516,6 +683,8 @@ function addCopier(scene, metal, dark) {
   const group = new THREE.Group();
   group.name = "station-copier";
   group.userData.station = "copier";
+  group.userData.movable = true;
+  group.userData.layoutId = "copier";
   group.position.set(STATIONS.copier.x, 0, STATIONS.copier.z);
   const body = box(0.78, 0.72, 0.62, metal);
   body.position.y = 0.5;
@@ -534,6 +703,8 @@ function addTrash(scene, metal) {
   const group = new THREE.Group();
   group.name = "station-trash";
   group.userData.station = "trash";
+  group.userData.movable = true;
+  group.userData.layoutId = "trash";
   group.position.set(STATIONS.trash.x, 0, STATIONS.trash.z);
   const can = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.52, 20), metal);
   can.position.y = 0.26;
@@ -550,6 +721,8 @@ function addFridge(scene, metal) {
   group.position.set(STATIONS.fridge.x, 0, STATIONS.fridge.z);
   group.name = "station-fridge";
   group.userData.station = "fridge";
+  group.userData.movable = true;
+  group.userData.layoutId = "fridge";
   const body = box(0.7, 1.7, 0.66, metal);
   body.position.y = 0.85;
   body.castShadow = true;
@@ -564,6 +737,8 @@ function addMicrowave(scene, metal, dark) {
   group.position.set(STATIONS.microwave.x, 0, STATIONS.microwave.z);
   group.name = "station-microwave";
   group.userData.station = "microwave";
+  group.userData.movable = true;
+  group.userData.layoutId = "microwave";
   const counter = box(0.7, 0.9, 0.6, mat(0xcfc6b8, { roughness: 0.7 }));
   counter.position.y = 0.45;
   const oven = box(0.52, 0.32, 0.4, metal);
@@ -574,27 +749,59 @@ function addMicrowave(scene, metal, dark) {
   scene.add(group);
 }
 
-function addFiling(scene, metal, filingPapers) {
+function addFiling(scene, wood, filingPapers) {
   const group = new THREE.Group();
   group.position.set(STATIONS.filing.x, 0, STATIONS.filing.z);
   group.name = "station-filing";
   group.userData.station = "filing";
-  const body = box(0.55, 1.15, 0.6, metal);
-  body.position.y = 0.58;
+  group.userData.movable = true;
+  group.userData.layoutId = "filing";
+  const body = box(0.62, 1.2, 0.5, wood);
+  body.position.set(0, 0.6, -0.08);
   body.castShadow = true;
   group.add(body);
+  const drawers = [];
+  const names = ["Master Records", "Working Documents", "Daily"];
   for (let i = 0; i < 3; i += 1) {
-    const pull = box(0.28, 0.03, 0.02, mat(0x222, { metalness: 0.7, roughness: 0.3 }));
-    pull.position.set(0, 0.28 + i * 0.32, 0.31);
-    group.add(pull);
+    const drawer = new THREE.Group();
+    drawer.userData.baseZ = 0.18;
+    drawer.position.set(0, 0.28 + i * 0.34, drawer.userData.baseZ);
+    const front = box(0.54, 0.28, 0.05, wood);
+    const label = labelPlane(names[i]);
+    label.position.set(0, 0, 0.03);
+    const folder = box(0.34, 0.16, 0.22, mat(i === 0 ? 0xf4efe4 : i === 1 ? 0xf2d7a2 : 0xd7e4f4, { roughness: 0.8 }));
+    folder.position.set(0, 0.02, -0.16);
+    const folderLabel = labelPlane(names[i], 256, 64);
+    folderLabel.position.set(0, 0.1, -0.04);
+    drawer.add(front, label, folder, folderLabel);
+    group.add(drawer);
+    drawers.push(drawer);
     const paper = box(0.32, 0.015, 0.22, mat(0xf4efe4, { roughness: 0.8 }));
-    paper.position.set(0, 1.18 + i * 0.02, 0.02);
+    paper.position.set(0, 1.22 + i * 0.02, 0.02);
     paper.visible = false;
     paper.castShadow = true;
     group.add(paper);
     filingPapers.push(paper);
   }
+  group.userData.drawers = drawers;
   scene.add(group);
+}
+
+function addBookcase(scene, template) {
+  const group = new THREE.Group();
+  group.name = "prop-bookcase";
+  group.userData.movable = true;
+  group.userData.layoutId = "bookcase";
+  group.position.set(6.35, 0, -2.35);
+  group.rotation.y = -Math.PI / 2;
+  group.add(cloneSkeleton(template));
+  scene.add(group);
+}
+
+function labelPlane(text, w = 256, h = 64) {
+  const texture = textTexture(text, "", w, h, "#241c16", "#f7f1e4");
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.1), new THREE.MeshBasicMaterial({ map: texture }));
+  return plane;
 }
 
 function addWhiteboard(scene, trim, dark) {
@@ -659,6 +866,7 @@ function addPlant(scene, x, z, plant, potMat) {
 }
 
 function makePerson(agent) {
+  if (activeCast.length) return makeCast(agent);
   const shirt = SHIRTS[agent.index % SHIRTS.length];
   const skin = SKIN[agent.index % SKIN.length];
   const hair = HAIR[agent.index % HAIR.length];
@@ -702,6 +910,116 @@ function makePerson(agent) {
   blob.position.y = 0.02;
   group.add(blob);
   return group;
+}
+
+function makeCast(agent) {
+  const source = activeCast[agent.index % activeCast.length];
+  const group = new THREE.Group();
+  group.userData.agentId = agent.id;
+  group.userData.target = new THREE.Vector3();
+  const model = cloneSkeleton(source.scene);
+  group.add(model);
+  const mixer = new THREE.AnimationMixer(model);
+  const actions = {};
+  for (const clip of source.animations || []) actions[clip.name] = mixer.clipAction(clip, model);
+  group.userData.mixer = mixer;
+  group.userData.actions = actions;
+  group.userData.bones = findBones(model);
+  const label = makeSprite(agent.name.replace(/^Invoice Desk /, ""), "Working");
+  label.position.y = 1.86;
+  group.add(label);
+  group.userData.label = label;
+  return group;
+}
+
+const CLIP_FOR = { walk: "Walk", carry: "Walk_Carry", sit: "SitDown", type: "SitDown", drink: "Idle", talk: "Idle", idle: "Idle" };
+const swingQ = new THREE.Quaternion();
+const swingE = new THREE.Euler();
+
+function playClip(person, pose) {
+  const name = CLIP_FOR[pose] || "Idle";
+  if (person.userData.clipName === name) return;
+  const actions = person.userData.actions || {};
+  const next = actions[name] || actions.Idle;
+  if (!next) return;
+  const prev = person.userData.current;
+  if (prev && prev !== next) prev.fadeOut(0.18);
+  if (name === "SitDown") {
+    next.setLoop(THREE.LoopOnce, 1);
+    next.clampWhenFinished = true;
+  } else {
+    next.setLoop(THREE.LoopRepeat, Infinity);
+    next.clampWhenFinished = false;
+  }
+  next.reset().fadeIn(0.18).play();
+  person.userData.current = next;
+  person.userData.clipName = name;
+}
+
+function layerPose(person, pose, now) {
+  const bones = person.userData.bones || {};
+  const swing = Math.sin(now * 0.01);
+  if (pose === "type" && bones.armL && bones.armR) {
+    swingE.set(0.18 * swing, 0, 0);
+    swingQ.setFromEuler(swingE);
+    bones.armL.quaternion.multiply(swingQ);
+    swingE.set(-0.18 * swing, 0, 0);
+    swingQ.setFromEuler(swingE);
+    bones.armR.quaternion.multiply(swingQ);
+  } else if (pose === "drink" && bones.armR) {
+    swingE.set(-1.05, 0.2, 0.35);
+    swingQ.setFromEuler(swingE);
+    bones.armR.quaternion.multiply(swingQ);
+  } else if (pose === "talk" && bones.head) {
+    swingE.set(0.12 * swing, 0.18 * swing, 0);
+    swingQ.setFromEuler(swingE);
+    bones.head.quaternion.multiply(swingQ);
+  }
+}
+
+function probeSsao(renderer, scene, camera) {
+  const gl = renderer.getContext();
+  const size = new THREE.Vector2();
+  renderer.getSize(size);
+  try {
+    renderer.setSize(64, 64, false);
+    renderer.render(scene, camera);
+    const plain = new Uint8Array(4);
+    gl.readPixels(32, 20, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, plain);
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const ssao = new SSAOPass(scene, camera, 64, 64);
+    ssao.kernelRadius = 8;
+    composer.addPass(ssao);
+    composer.addPass(new OutputPass());
+    composer.setSize(64, 64);
+    composer.render();
+    const shaded = new Uint8Array(4);
+    gl.readPixels(32, 20, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, shaded);
+    composer.dispose();
+    ssao.dispose?.();
+    const lum = px => px[0] + px[1] + px[2];
+    return { ok: lum(plain) > 24 && lum(shaded) > lum(plain) * 0.12 };
+  } catch {
+    return { ok: false };
+  } finally {
+    renderer.setSize(Math.max(1, size.x), Math.max(1, size.y), false);
+  }
+}
+
+function applyFurniture(movables, layout) {
+  if (!layout || typeof layout !== "object") return;
+  for (const obj of movables) {
+    const pose = layout[obj.userData.layoutId];
+    if (!pose) continue;
+    const x = Number(pose.x);
+    const z = Number(pose.z);
+    const rot = Number(pose.rot);
+    if (!Number.isFinite(x) || !Number.isFinite(z)) continue;
+    obj.position.x = THREE.MathUtils.clamp(x, ROOM.minX + 0.3, ROOM.maxX - 0.3);
+    obj.position.z = THREE.MathUtils.clamp(z, ROOM.minZ + 0.3, ROOM.maxZ - 0.3);
+    if (Number.isFinite(rot)) obj.rotation.y = rot;
+  }
 }
 
 function makeSprite(name, status) {
