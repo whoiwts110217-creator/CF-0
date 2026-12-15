@@ -95,7 +95,7 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Round 5 is the connected floor, the dawn crew, and the tool gun. The commit hash is filled in after this commit lands.
+Round 5 is the connected floor, the dawn crew, and the tool gun. Verified commit: `9ae300c`.
 
 Round 4 evidence below was taken on the tree that became `6a5695a`.
 
