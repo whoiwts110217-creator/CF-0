@@ -17,6 +17,7 @@ SCHEMA = "cf0.pages_deployment.v1"
 ROUTES = {
     "": "Caveman Focus",
     "mission-control/": "Mission Control",
+    "mission-control/focus-workspace/": "CF-0 Focus workspace",
     "clarity-card/": "Clarity Card",
     "clarity-brief/": "Clarity Brief",
     "clarity-check/": "Clarity Check",

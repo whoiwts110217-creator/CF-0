@@ -1,0 +1,2500 @@
+{
+  "schema": "cf0.focus_workspace.utterances.v1",
+  "source_count": 1000,
+  "count": 356,
+  "deduped": true,
+  "utterances": [
+    {
+      "id": "utt-0001",
+      "category": "timer",
+      "text": "Start a 25 minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0002",
+      "category": "timer",
+      "text": "Start a 50 minute focus on the first high priority task",
+      "intent": "timer.start_on_task",
+      "executable_without_llm": false
+    },
+    {
+      "id": "utt-0003",
+      "category": "timer",
+      "text": "Pause the timer",
+      "intent": "timer.pause",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0004",
+      "category": "timer",
+      "text": "Resume the timer",
+      "intent": "timer.resume",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0005",
+      "category": "timer",
+      "text": "Stop this session but keep the time I already did",
+      "intent": "timer.stop_save",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0006",
+      "category": "timer",
+      "text": "Reset the timer",
+      "intent": "timer.reset",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0007",
+      "category": "timer",
+      "text": "Skip this break",
+      "intent": "timer.skip",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0008",
+      "category": "timer",
+      "text": "Switch to a short break",
+      "intent": "timer.mode_short_break",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0009",
+      "category": "timer",
+      "text": "Switch to a long break",
+      "intent": "timer.mode_long_break",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0010",
+      "category": "timer",
+      "text": "Give me the 15 minute long break",
+      "intent": "timer.mode_long_break",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0011",
+      "category": "timer",
+      "text": "Set focus to 50 minutes",
+      "intent": "settings.focus_duration",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0012",
+      "category": "timer",
+      "text": "Set short break to 5",
+      "intent": "settings.short_break",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0013",
+      "category": "timer",
+      "text": "Set long break to 15",
+      "intent": "settings.long_break",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0014",
+      "category": "timer",
+      "text": "Don't auto start the next block",
+      "intent": "settings.auto_continue_off",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0015",
+      "category": "timer",
+      "text": "Turn auto continue on",
+      "intent": "settings.auto_continue_on",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0016",
+      "category": "timer",
+      "text": "How much time is left",
+      "intent": "timer.status",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0017",
+      "category": "timer",
+      "text": "What mode am I in",
+      "intent": "timer.status",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0018",
+      "category": "timer",
+      "text": "Go full screen focus",
+      "intent": "timer.fullscreen",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0019",
+      "category": "timer",
+      "text": "Leave full screen",
+      "intent": "timer.fullscreen_off",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0020",
+      "category": "timer",
+      "text": "Don't lose this session if I click around",
+      "intent": "timer.preserve",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0021",
+      "category": "timer",
+      "text": "Confirm before you throw away an active session",
+      "intent": "timer.confirm_discard",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0022",
+      "category": "timer",
+      "text": "I finished early, end it honestly",
+      "intent": "timer.finish_early",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0023",
+      "category": "timer",
+      "text": "Cancel this session, don't count it as focus",
+      "intent": "timer.cancel",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0024",
+      "category": "timer",
+      "text": "That skip should not give me XP",
+      "intent": "progression.anti_farm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0025",
+      "category": "timer",
+      "text": "A one second focus should not level me up",
+      "intent": "progression.anti_farm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0026",
+      "category": "timer",
+      "text": "Pause time is not focus time",
+      "intent": "progression.anti_farm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0027",
+      "category": "timer",
+      "text": "Start focus without a task",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0028",
+      "category": "timer",
+      "text": "Attach this task to the running session",
+      "intent": "timer.bind_task",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0029",
+      "category": "timer",
+      "text": "Change the active task but ask me first",
+      "intent": "timer.change_task_confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0030",
+      "category": "timer",
+      "text": "Offer me a break when this focus ends",
+      "intent": "timer.offer_next",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0031",
+      "category": "timer",
+      "text": "Make the timer a big clock in the room",
+      "intent": "timer.display_digital",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0032",
+      "category": "timer",
+      "text": "Make the timer a big circle",
+      "intent": "timer.display_circular",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0033",
+      "category": "timer",
+      "text": "Keep the timer going if I switch to 2-D",
+      "intent": "timer.preserve",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0034",
+      "category": "timer",
+      "text": "Keep the timer going if I reload",
+      "intent": "timer.preserve",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0035",
+      "category": "timer",
+      "text": "I slept past the end, don't fake a streak of sessions",
+      "intent": "timer.overshoot_honest",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0036",
+      "category": "timer",
+      "text": "Another tab is open, don't double-run the timer",
+      "intent": "timer.multi_tab",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0037",
+      "category": "timer",
+      "text": "Long break every four focuses",
+      "intent": "settings.long_break_cadence",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0038",
+      "category": "timer",
+      "text": "Mute the session sound",
+      "intent": "audio.mute",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0039",
+      "category": "timer",
+      "text": "Play rain if we have a local file, otherwise say it's missing",
+      "intent": "audio.rain",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0040",
+      "category": "timer",
+      "text": "No cafe audio from some random URL",
+      "intent": "audio.local_only",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0041",
+      "category": "timer",
+      "text": "Start a 10-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0042",
+      "category": "timer",
+      "text": "Start a 15-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0043",
+      "category": "timer",
+      "text": "Start a 20-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0044",
+      "category": "timer",
+      "text": "Start a 30-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0045",
+      "category": "timer",
+      "text": "Start a 45-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0046",
+      "category": "timer",
+      "text": "Start a 50-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0047",
+      "category": "timer",
+      "text": "Start a 60-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0048",
+      "category": "timer",
+      "text": "Start a 90-minute focus",
+      "intent": "timer.start",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0049",
+      "category": "timer",
+      "text": "Can you make sure the timer survives a refresh",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0050",
+      "category": "timer",
+      "text": "Don't start the next block until I say so",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0051",
+      "category": "timer",
+      "text": "Count this as interrupted, not completed",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0052",
+      "category": "timer",
+      "text": "Show me yesterday's focus minutes",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0053",
+      "category": "timer",
+      "text": "What's my streak if I only count real sessions",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0054",
+      "category": "timer",
+      "text": "Turn on Calm Mode while I focus",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0055",
+      "category": "timer",
+      "text": "Turn off the bouncing camera",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0056",
+      "category": "timer",
+      "text": "I just want the 2-D timer",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0057",
+      "category": "timer",
+      "text": "Walk me to the focus station",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0058",
+      "category": "timer",
+      "text": "Put the active task on the HUD and in a text label",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0059",
+      "category": "timer",
+      "text": "Don't announce every second to the screen reader",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0060",
+      "category": "timer",
+      "text": "Announce when focus finishes",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0061",
+      "category": "timer",
+      "text": "Reset today's goal to 3 sessions",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0062",
+      "category": "timer",
+      "text": "Set today's goal to 2 hours",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0063",
+      "category": "timer",
+      "text": "How many honest minutes today",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0064",
+      "category": "timer",
+      "text": "Skip should not look like I finished",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0065",
+      "category": "timer",
+      "text": "If storage is blocked, say so, don't pretend you saved the session",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0066",
+      "category": "timer",
+      "text": "Export my sessions as JSON",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0067",
+      "category": "timer",
+      "text": "The break is over, start focus again",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0068",
+      "category": "timer",
+      "text": "Hold on, I'm not ready for the next one",
+      "intent": "timer.misc",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0069",
+      "category": "tasks",
+      "text": "Add a task called follow up on the quote",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0070",
+      "category": "tasks",
+      "text": "Add a high priority task for today",
+      "intent": "task.create_today",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0071",
+      "category": "tasks",
+      "text": "Move my 3 high-priority tasks to tomorrow",
+      "intent": "task.reschedule_top",
+      "executable_without_llm": false
+    },
+    {
+      "id": "utt-0072",
+      "category": "tasks",
+      "text": "Show me today's tasks",
+      "intent": "task.filter_today",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0073",
+      "category": "tasks",
+      "text": "Show overdue",
+      "intent": "task.filter_overdue",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0074",
+      "category": "tasks",
+      "text": "Show unscheduled",
+      "intent": "task.filter_unscheduled",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0075",
+      "category": "tasks",
+      "text": "Show upcoming",
+      "intent": "task.filter_upcoming",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0076",
+      "category": "tasks",
+      "text": "Complete this task",
+      "intent": "task.complete",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0077",
+      "category": "tasks",
+      "text": "Reopen that task",
+      "intent": "task.reopen",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0078",
+      "category": "tasks",
+      "text": "Rename this task",
+      "intent": "task.rename",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0079",
+      "category": "tasks",
+      "text": "Put this in the unscheduled inbox",
+      "intent": "task.unschedule",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0080",
+      "category": "tasks",
+      "text": "Give it a due date tomorrow",
+      "intent": "task.due",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0081",
+      "category": "tasks",
+      "text": "Schedule it for today, due next week",
+      "intent": "task.dates",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0082",
+      "category": "tasks",
+      "text": "Don't shift Today because of UTC",
+      "intent": "task.local_dates",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0083",
+      "category": "tasks",
+      "text": "Filter high priority",
+      "intent": "task.filter_priority",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0084",
+      "category": "tasks",
+      "text": "Sort by due date",
+      "intent": "task.sort_due",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0085",
+      "category": "tasks",
+      "text": "Sort manually",
+      "intent": "task.sort_manual",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0086",
+      "category": "tasks",
+      "text": "Quick add: call the shop back",
+      "intent": "task.quick_add",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0087",
+      "category": "tasks",
+      "text": "Open the detailed editor",
+      "intent": "task.edit_panel",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0088",
+      "category": "tasks",
+      "text": "Delete this task, use the trash can",
+      "intent": "task.delete_via_trash",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0089",
+      "category": "tasks",
+      "text": "Confirm if this is the active focus task",
+      "intent": "task.delete_confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0090",
+      "category": "tasks",
+      "text": "Split this into subtasks but wait for me to accept",
+      "intent": "task.decompose",
+      "executable_without_llm": false
+    },
+    {
+      "id": "utt-0091",
+      "category": "tasks",
+      "text": "Estimate 2 focus sessions",
+      "intent": "task.estimate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0092",
+      "category": "tasks",
+      "text": "Move this task to the website project",
+      "intent": "task.move_project",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0093",
+      "category": "tasks",
+      "text": "Tag this as waiting",
+      "intent": "task.tag",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0094",
+      "category": "tasks",
+      "text": "What's left on the workbench",
+      "intent": "task.list_active",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0095",
+      "category": "tasks",
+      "text": "Add task 1: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0096",
+      "category": "tasks",
+      "text": "Add task 2: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0097",
+      "category": "tasks",
+      "text": "Add task 3: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0098",
+      "category": "tasks",
+      "text": "Add task 4: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0099",
+      "category": "tasks",
+      "text": "Add task 5: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0100",
+      "category": "tasks",
+      "text": "Add task 6: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0101",
+      "category": "tasks",
+      "text": "Add task 7: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0102",
+      "category": "tasks",
+      "text": "Add task 8: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0103",
+      "category": "tasks",
+      "text": "Add task 9: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0104",
+      "category": "tasks",
+      "text": "Add task 10: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0105",
+      "category": "tasks",
+      "text": "Add task 11: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0106",
+      "category": "tasks",
+      "text": "Add task 12: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0107",
+      "category": "tasks",
+      "text": "Add task 13: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0108",
+      "category": "tasks",
+      "text": "Add task 14: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0109",
+      "category": "tasks",
+      "text": "Add task 15: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0110",
+      "category": "tasks",
+      "text": "Add task 16: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0111",
+      "category": "tasks",
+      "text": "Add task 17: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0112",
+      "category": "tasks",
+      "text": "Add task 18: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0113",
+      "category": "tasks",
+      "text": "Add task 19: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0114",
+      "category": "tasks",
+      "text": "Add task 20: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0115",
+      "category": "tasks",
+      "text": "Add task 21: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0116",
+      "category": "tasks",
+      "text": "Add task 22: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0117",
+      "category": "tasks",
+      "text": "Add task 23: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0118",
+      "category": "tasks",
+      "text": "Add task 24: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0119",
+      "category": "tasks",
+      "text": "Add task 25: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0120",
+      "category": "tasks",
+      "text": "Add task 26: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0121",
+      "category": "tasks",
+      "text": "Add task 27: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0122",
+      "category": "tasks",
+      "text": "Add task 28: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0123",
+      "category": "tasks",
+      "text": "Add task 29: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0124",
+      "category": "tasks",
+      "text": "Add task 30: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0125",
+      "category": "tasks",
+      "text": "Add task 31: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0126",
+      "category": "tasks",
+      "text": "Add task 32: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0127",
+      "category": "tasks",
+      "text": "Add task 33: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0128",
+      "category": "tasks",
+      "text": "Add task 34: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0129",
+      "category": "tasks",
+      "text": "Add task 35: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0130",
+      "category": "tasks",
+      "text": "Add task 36: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0131",
+      "category": "tasks",
+      "text": "Add task 37: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0132",
+      "category": "tasks",
+      "text": "Add task 38: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0133",
+      "category": "tasks",
+      "text": "Add task 39: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0134",
+      "category": "tasks",
+      "text": "Add task 40: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0135",
+      "category": "tasks",
+      "text": "Add task 41: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0136",
+      "category": "tasks",
+      "text": "Add task 42: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0137",
+      "category": "tasks",
+      "text": "Add task 43: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0138",
+      "category": "tasks",
+      "text": "Add task 44: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0139",
+      "category": "tasks",
+      "text": "Add task 45: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0140",
+      "category": "tasks",
+      "text": "Add task 46: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0141",
+      "category": "tasks",
+      "text": "Add task 47: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0142",
+      "category": "tasks",
+      "text": "Add task 48: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0143",
+      "category": "tasks",
+      "text": "Add task 49: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0144",
+      "category": "tasks",
+      "text": "Add task 50: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0145",
+      "category": "tasks",
+      "text": "Add task 51: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0146",
+      "category": "tasks",
+      "text": "Add task 52: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0147",
+      "category": "tasks",
+      "text": "Add task 53: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0148",
+      "category": "tasks",
+      "text": "Add task 54: do the next real step and don't invent a fake one",
+      "intent": "task.create",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0149",
+      "category": "navigation_settings",
+      "text": "Create a project for the quote tools",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0150",
+      "category": "navigation_settings",
+      "text": "Rename this project",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0151",
+      "category": "navigation_settings",
+      "text": "Archive this project",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0152",
+      "category": "navigation_settings",
+      "text": "Don't delete a project with tasks unless I confirm",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0153",
+      "category": "navigation_settings",
+      "text": "Show completion percent from real tasks",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0154",
+      "category": "navigation_settings",
+      "text": "Color is decoration, not status",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0155",
+      "category": "navigation_settings",
+      "text": "Open project detail",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0156",
+      "category": "navigation_settings",
+      "text": "Add a task to this project",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0157",
+      "category": "navigation_settings",
+      "text": "New note on this session",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0158",
+      "category": "navigation_settings",
+      "text": "Autosave this note",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0159",
+      "category": "navigation_settings",
+      "text": "Show unsaved if it didn't write",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0160",
+      "category": "navigation_settings",
+      "text": "Search my notes for float gap",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0161",
+      "category": "navigation_settings",
+      "text": "Put this note in the memory palace",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0162",
+      "category": "navigation_settings",
+      "text": "Don't render imported notes as HTML",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0163",
+      "category": "navigation_settings",
+      "text": "Dark mode",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0164",
+      "category": "navigation_settings",
+      "text": "Light mode",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0165",
+      "category": "navigation_settings",
+      "text": "System theme",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0166",
+      "category": "navigation_settings",
+      "text": "Start the week on Monday",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0167",
+      "category": "navigation_settings",
+      "text": "Start the week on Sunday",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0168",
+      "category": "navigation_settings",
+      "text": "Export everything",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0169",
+      "category": "navigation_settings",
+      "text": "Reset local data, ask me twice",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0170",
+      "category": "navigation_settings",
+      "text": "Storage is blocked, warn me",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0171",
+      "category": "navigation_settings",
+      "text": "Another tab is fighting me",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0172",
+      "category": "navigation_settings",
+      "text": "Go to Today",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0173",
+      "category": "navigation_settings",
+      "text": "Go to Tasks",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0174",
+      "category": "navigation_settings",
+      "text": "Take me to Projects",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0175",
+      "category": "navigation_settings",
+      "text": "Open Calendar",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0176",
+      "category": "navigation_settings",
+      "text": "Open Statistics",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0177",
+      "category": "navigation_settings",
+      "text": "Open Settings",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0178",
+      "category": "navigation_settings",
+      "text": "Walk to the work board",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0179",
+      "category": "navigation_settings",
+      "text": "Snap to the invoice desk",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0180",
+      "category": "navigation_settings",
+      "text": "Open the quote calculator",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0181",
+      "category": "navigation_settings",
+      "text": "Show payables",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0182",
+      "category": "navigation_settings",
+      "text": "Open the meeting room",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0183",
+      "category": "navigation_settings",
+      "text": "Open the filing cabinet",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0184",
+      "category": "navigation_settings",
+      "text": "Switch to 2-D",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0185",
+      "category": "navigation_settings",
+      "text": "Switch to 3-D",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0186",
+      "category": "navigation_settings",
+      "text": "Calm Mode on",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0187",
+      "category": "navigation_settings",
+      "text": "I need the keyboard path, not just the tool gun",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0188",
+      "category": "navigation_settings",
+      "text": "Don't trap the pointer, Escape should get me out",
+      "intent": "nav_or_settings",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0189",
+      "category": "sandbox_voice_growth",
+      "text": "When I drop this in the trash, actually delete it",
+      "intent": "trash.drop",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0190",
+      "category": "sandbox_voice_growth",
+      "text": "Undo that delete",
+      "intent": "trash.undo",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0191",
+      "category": "sandbox_voice_growth",
+      "text": "Give me ten seconds to undo",
+      "intent": "trash.undo_window",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0192",
+      "category": "sandbox_voice_growth",
+      "text": "Ask me before trashing a project with tasks",
+      "intent": "trash.confirm_project",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0193",
+      "category": "sandbox_voice_growth",
+      "text": "Ask me before trashing the active session task",
+      "intent": "trash.confirm_active",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0194",
+      "category": "sandbox_voice_growth",
+      "text": "After hard delete it should stay gone when I reload",
+      "intent": "trash.hard_delete",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0195",
+      "category": "sandbox_voice_growth",
+      "text": "Delete this invoice but confirm because it was issued",
+      "intent": "trash.confirm_invoice",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0196",
+      "category": "sandbox_voice_growth",
+      "text": "Keyboard delete, not only drag and drop",
+      "intent": "trash.keyboard",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0197",
+      "category": "sandbox_voice_growth",
+      "text": "Put this on the photocopier and copy it",
+      "intent": "copy.place",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0198",
+      "category": "sandbox_voice_growth",
+      "text": "Make a real copy, new id, add (copy) to the name",
+      "intent": "copy.defaults",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0199",
+      "category": "sandbox_voice_growth",
+      "text": "Don't copy the completion history",
+      "intent": "copy.no_history",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0200",
+      "category": "sandbox_voice_growth",
+      "text": "Copy the project and its tasks",
+      "intent": "copy.deep_project",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0201",
+      "category": "sandbox_voice_growth",
+      "text": "Leave the original alone",
+      "intent": "copy.original_untouched",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0202",
+      "category": "sandbox_voice_growth",
+      "text": "If you don't know how to copy this, don't fail silent",
+      "intent": "copy.unknown_thread",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0203",
+      "category": "sandbox_voice_growth",
+      "text": "Let's argue about the copy rule until it's right",
+      "intent": "copy.negotiate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0204",
+      "category": "sandbox_voice_growth",
+      "text": "Save that as a copy recipe",
+      "intent": "copy.save_recipe",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0205",
+      "category": "sandbox_voice_growth",
+      "text": "Use the recipe next time",
+      "intent": "copy.reuse_recipe",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0206",
+      "category": "sandbox_voice_growth",
+      "text": "Propose a code change for this recipe, but wait for my yes",
+      "intent": "copy.propose_growth",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0207",
+      "category": "sandbox_voice_growth",
+      "text": "Hit the voice box and screenshot this area",
+      "intent": "voice.capture",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0208",
+      "category": "sandbox_voice_growth",
+      "text": "Let me highlight this part",
+      "intent": "voice.annotate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0209",
+      "category": "sandbox_voice_growth",
+      "text": "I'll explain out loud what I want",
+      "intent": "voice.speak",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0210",
+      "category": "sandbox_voice_growth",
+      "text": "If the mic is denied, let me type",
+      "intent": "voice.typed_fallback",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0211",
+      "category": "sandbox_voice_growth",
+      "text": "Keep the thread so I can go back and forth for an hour",
+      "intent": "voice.persist",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0212",
+      "category": "sandbox_voice_growth",
+      "text": "Mark this thread resolved",
+      "intent": "voice.resolve",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0213",
+      "category": "sandbox_voice_growth",
+      "text": "Don't fake an AI answer if there's no key",
+      "intent": "voice.no_mock",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0214",
+      "category": "sandbox_voice_growth",
+      "text": "Delete this recording",
+      "intent": "voice.delete_media",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0215",
+      "category": "sandbox_voice_growth",
+      "text": "Delete the whole thread",
+      "intent": "voice.delete_thread",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0216",
+      "category": "sandbox_voice_growth",
+      "text": "Screenshots stay on this device",
+      "intent": "voice.privacy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0217",
+      "category": "sandbox_voice_growth",
+      "text": "Notice how I actually use this and suggest upgrades",
+      "intent": "growth.observe",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0218",
+      "category": "sandbox_voice_growth",
+      "text": "Suggest a feature, don't ship it behind my back",
+      "intent": "growth.propose",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0219",
+      "category": "sandbox_voice_growth",
+      "text": "Show me the growth proposals",
+      "intent": "growth.list",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0220",
+      "category": "sandbox_voice_growth",
+      "text": "Dismiss that suggestion",
+      "intent": "growth.dismiss",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0221",
+      "category": "sandbox_voice_growth",
+      "text": "You can draft a patch, you cannot push it",
+      "intent": "growth.no_push",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0222",
+      "category": "sandbox_voice_growth",
+      "text": "Don't expand the relay allowlist",
+      "intent": "growth.no_allowlist",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0223",
+      "category": "sandbox_voice_growth",
+      "text": "Don't rewrite your own permissions",
+      "intent": "growth.no_self_auth",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0224",
+      "category": "business",
+      "text": "Start a new quote, empty, no sample numbers",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0225",
+      "category": "business",
+      "text": "Don't load sample data into the live totals",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0226",
+      "category": "business",
+      "text": "Label those rows SAMPLE if I peek at the shell",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0227",
+      "category": "business",
+      "text": "Clear all sample rows",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0228",
+      "category": "business",
+      "text": "Set pieces needed to 7 so I can see the extra bar",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0229",
+      "category": "business",
+      "text": "Show the bar threshold jump before I quote",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0230",
+      "category": "business",
+      "text": "Usable length is 19.5, don't hide the kerf",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0231",
+      "category": "business",
+      "text": "Labor is 8 hours at my shop rate",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0232",
+      "category": "business",
+      "text": "Call markup markup, not margin",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0233",
+      "category": "business",
+      "text": "Set markup to 15 percent",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0234",
+      "category": "business",
+      "text": "If the shop rate already has margin, set markup to 0",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0235",
+      "category": "business",
+      "text": "Add consumables",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0236",
+      "category": "business",
+      "text": "Outside services stay 0 unless I type one",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0237",
+      "category": "business",
+      "text": "Follow-up date one week after the quote",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0238",
+      "category": "business",
+      "text": "Compare this quote to past jobs if I have real ones",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0239",
+      "category": "business",
+      "text": "Don't invent a past job",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0240",
+      "category": "business",
+      "text": "Validate that the piece isn't longer than usable length",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0241",
+      "category": "business",
+      "text": "New invoice from the template shape",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0242",
+      "category": "business",
+      "text": "Add a line for the design job, amount blank until I type it",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0243",
+      "category": "business",
+      "text": "Add a second line for the website update",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0244",
+      "category": "business",
+      "text": "One invoice can carry both jobs",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0245",
+      "category": "business",
+      "text": "Don't put my personal contact details in source code",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0246",
+      "category": "business",
+      "text": "Fill bill-to from the client record I already saved locally",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0247",
+      "category": "business",
+      "text": "Payment terms Net 15",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0248",
+      "category": "business",
+      "text": "Export the invoice, don't email it until I say yes",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0249",
+      "category": "business",
+      "text": "Nothing leaves the building without my yes",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0250",
+      "category": "business",
+      "text": "Show unpaid vendor total",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0251",
+      "category": "business",
+      "text": "Show bills in float gap",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0252",
+      "category": "business",
+      "text": "What's due within 7 days",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0253",
+      "category": "business",
+      "text": "Record a partial payment, don't just flip Paid",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0254",
+      "category": "business",
+      "text": "Add date paid and check number",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0255",
+      "category": "business",
+      "text": "If the check lands after the due date, that's a float gap",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0256",
+      "category": "business",
+      "text": "TIGHT if it's within a week after due",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0257",
+      "category": "business",
+      "text": "OK if the check lands on or before due",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0258",
+      "category": "business",
+      "text": "Add an OVERDUE state, not only check-versus-due",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0259",
+      "category": "business",
+      "text": "Don't stop calculating after five rows",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0260",
+      "category": "business",
+      "text": "Link this bill to the customer invoice",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0261",
+      "category": "business",
+      "text": "Customer names stay local, not in the repo",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0262",
+      "category": "business",
+      "text": "Open the work board",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0263",
+      "category": "business",
+      "text": "What's in NOW",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0264",
+      "category": "business",
+      "text": "Put this in NEXT",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0265",
+      "category": "business",
+      "text": "Move it to BACKLOG",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0266",
+      "category": "business",
+      "text": "Log it as done",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0267",
+      "category": "business",
+      "text": "This item needs my yes",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0268",
+      "category": "business",
+      "text": "Don't do the owner-only item without me",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0269",
+      "category": "business",
+      "text": "Start a meeting prep note",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0270",
+      "category": "business",
+      "text": "Add a risk to the meeting prep",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0271",
+      "category": "business",
+      "text": "Capture this decision",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0272",
+      "category": "business",
+      "text": "Turn that decision into a task",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0273",
+      "category": "business",
+      "text": "Draft a follow-up, do not send",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0274",
+      "category": "business",
+      "text": "Classify this file into Incoming",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0275",
+      "category": "business",
+      "text": "Move it to Master Records",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0276",
+      "category": "business",
+      "text": "Move it to Working Documents",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0277",
+      "category": "business",
+      "text": "I don't have Drive connected, use import export",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0278",
+      "category": "business",
+      "text": "If Drive isn't configured, say so honestly",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0279",
+      "category": "business",
+      "text": "Never auto-import the sample spreadsheet as live shop data",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0280",
+      "category": "business",
+      "text": "Never commit my invoices to GitHub",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0281",
+      "category": "business",
+      "text": "Export a backup zip to this computer",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0282",
+      "category": "business",
+      "text": "Another shop gets a fresh sheet, don't copy rates over",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0283",
+      "category": "business",
+      "text": "Don't promise CAD auto-quoting",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0284",
+      "category": "business",
+      "text": "Use plain words, not a stack of jargon",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0285",
+      "category": "business",
+      "text": "Show an empty payables ledger, not fake vendors",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0286",
+      "category": "business",
+      "text": "I only want real numbers I typed",
+      "intent": "business",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0287",
+      "category": "agents_deploy",
+      "text": "Every agent has to be independent",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0288",
+      "category": "agents_deploy",
+      "text": "Don't let one agent crash the timer",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0289",
+      "category": "agents_deploy",
+      "text": "Stop just this agent",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0290",
+      "category": "agents_deploy",
+      "text": "Reset this agent's memory, not everybody's",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0291",
+      "category": "agents_deploy",
+      "text": "They only talk through the switchboard if I allow it",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0292",
+      "category": "agents_deploy",
+      "text": "Show me this agent's budget",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0293",
+      "category": "agents_deploy",
+      "text": "Pause it when it hits the cap",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0294",
+      "category": "agents_deploy",
+      "text": "Don't start a thousand models at once",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0295",
+      "category": "agents_deploy",
+      "text": "Default them to stopped",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0296",
+      "category": "agents_deploy",
+      "text": "Open the invoice room",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0297",
+      "category": "agents_deploy",
+      "text": "Open the quote room",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0298",
+      "category": "agents_deploy",
+      "text": "Take me to the float gap watch",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0299",
+      "category": "agents_deploy",
+      "text": "Take me to the owner's bridge",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0300",
+      "category": "agents_deploy",
+      "text": "Search for float gap",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0301",
+      "category": "agents_deploy",
+      "text": "Search my voice threads",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0302",
+      "category": "agents_deploy",
+      "text": "Plan my day from real tasks and past focus",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0303",
+      "category": "agents_deploy",
+      "text": "Don't apply the plan until I accept",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0304",
+      "category": "agents_deploy",
+      "text": "Replay yesterday as a timeline",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0305",
+      "category": "agents_deploy",
+      "text": "Ghost my best honest focus day",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0306",
+      "category": "agents_deploy",
+      "text": "Grow the world from real work, not samples",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0307",
+      "category": "agents_deploy",
+      "text": "Deploy to cavemanfocus.com as static files",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0308",
+      "category": "agents_deploy",
+      "text": "Redirect the .si domain to the .com",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0309",
+      "category": "agents_deploy",
+      "text": "Don't break GitHub Pages",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0310",
+      "category": "agents_deploy",
+      "text": "Confirm whether Spaceship can run a Python app before you rely on it",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0311",
+      "category": "agents_deploy",
+      "text": "No API keys in the repo",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0312",
+      "category": "agents_deploy",
+      "text": "HTTPS only",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0313",
+      "category": "agents_deploy",
+      "text": "If WebGL fails, give me 2-D",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0314",
+      "category": "agents_deploy",
+      "text": "This laptop is low RAM, keep it light",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0315",
+      "category": "agents_deploy",
+      "text": "Works offline first",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0316",
+      "category": "agents_deploy",
+      "text": "Double-check empty state on a fresh browser",
+      "intent": "agents_or_deploy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0317",
+      "category": "misc",
+      "text": "Can you make sure the trash can",
+      "intent": "misc.confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0318",
+      "category": "misc",
+      "text": "When I the photocopier, it should actually work",
+      "intent": "misc.functional",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0319",
+      "category": "misc",
+      "text": "Don't fake the voice box",
+      "intent": "misc.honest",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0320",
+      "category": "misc",
+      "text": "Show an honest empty state for the quote math",
+      "intent": "misc.empty",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0321",
+      "category": "misc",
+      "text": "Explain the invoice export in plain words",
+      "intent": "misc.explain",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0322",
+      "category": "misc",
+      "text": "Test that the float gap status survives a reload",
+      "intent": "misc.reload",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0323",
+      "category": "misc",
+      "text": "If the work board isn't set up, tell me what I need",
+      "intent": "misc.setup",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0324",
+      "category": "misc",
+      "text": "Keep agent independence on this device",
+      "intent": "misc.privacy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0325",
+      "category": "misc",
+      "text": "I want to argue with you about Calm Mode until it's right",
+      "intent": "misc.iterate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0326",
+      "category": "misc",
+      "text": "Put the 2-D fallback on the work board",
+      "intent": "misc.board",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0327",
+      "category": "misc",
+      "text": "Can you make sure Drive import",
+      "intent": "misc.confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0328",
+      "category": "misc",
+      "text": "When I the command bar, it should actually work",
+      "intent": "misc.functional",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0329",
+      "category": "misc",
+      "text": "Don't fake the daily planner",
+      "intent": "misc.honest",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0330",
+      "category": "misc",
+      "text": "Show an honest empty state for streaks",
+      "intent": "misc.empty",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0331",
+      "category": "misc",
+      "text": "Explain notifications in plain words",
+      "intent": "misc.explain",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0332",
+      "category": "misc",
+      "text": "Test that mic permission survives a reload",
+      "intent": "misc.reload",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0333",
+      "category": "misc",
+      "text": "If screen capture isn't set up, tell me what I need",
+      "intent": "misc.setup",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0334",
+      "category": "misc",
+      "text": "Keep copy recipes on this device",
+      "intent": "misc.privacy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0335",
+      "category": "misc",
+      "text": "I want to argue with you about growth proposals until it's right",
+      "intent": "misc.iterate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0336",
+      "category": "misc",
+      "text": "Put the focus contract on the work board",
+      "intent": "misc.board",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0337",
+      "category": "misc",
+      "text": "Can you make sure semantic search",
+      "intent": "misc.confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0338",
+      "category": "misc",
+      "text": "When I the memory palace, it should actually work",
+      "intent": "misc.functional",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0339",
+      "category": "misc",
+      "text": "Don't fake payables summaries",
+      "intent": "misc.honest",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0340",
+      "category": "misc",
+      "text": "Show an honest empty state for meeting follow-ups",
+      "intent": "misc.empty",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0341",
+      "category": "misc",
+      "text": "Explain filing classification in plain words",
+      "intent": "misc.explain",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0342",
+      "category": "misc",
+      "text": "Test that HTTPS on the production domain survives a reload",
+      "intent": "misc.reload",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0343",
+      "category": "misc",
+      "text": "If the GitHub Pages preview isn't set up, tell me what I need",
+      "intent": "misc.setup",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0344",
+      "category": "misc",
+      "text": "Keep sample data labels on this device",
+      "intent": "misc.privacy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0345",
+      "category": "misc",
+      "text": "I want to argue with you about partial payments until it's right",
+      "intent": "misc.iterate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0346",
+      "category": "misc",
+      "text": "Put kerf and usable length on the work board",
+      "intent": "misc.board",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0347",
+      "category": "misc",
+      "text": "Can you make sure long-break cadence",
+      "intent": "misc.confirm",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0348",
+      "category": "misc",
+      "text": "When I multi-tab timer ownership, it should actually work",
+      "intent": "misc.functional",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0349",
+      "category": "misc",
+      "text": "Don't fake export backups",
+      "intent": "misc.honest",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0350",
+      "category": "misc",
+      "text": "Show an honest empty state for agent budgets",
+      "intent": "misc.empty",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0351",
+      "category": "misc",
+      "text": "Explain the switchboard in plain words",
+      "intent": "misc.explain",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0352",
+      "category": "misc",
+      "text": "Test that prestige history survives a reload",
+      "intent": "misc.reload",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0353",
+      "category": "misc",
+      "text": "If accessibility labels isn't set up, tell me what I need",
+      "intent": "misc.setup",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0354",
+      "category": "misc",
+      "text": "Keep touch targets on this device",
+      "intent": "misc.privacy",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0355",
+      "category": "misc",
+      "text": "I want to argue with you about reduced motion until it's right",
+      "intent": "misc.iterate",
+      "executable_without_llm": true
+    },
+    {
+      "id": "utt-0356",
+      "category": "misc",
+      "text": "Put the standing rule that nothing goes out without my yes on the work board",
+      "intent": "misc.board",
+      "executable_without_llm": true
+    }
+  ]
+}
