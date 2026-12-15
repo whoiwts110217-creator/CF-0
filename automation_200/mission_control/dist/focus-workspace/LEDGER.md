@@ -70,9 +70,9 @@ Each line is the owner’s round-2 ask, then whether it is done, and whether a b
 
 ## Current verified checkpoint
 
-Round 4 evidence below was taken on this tree. The commit hash is filled in after the commit.
+Round 4 evidence below was taken on the tree that became `6a5695a`.
 
-Commit: pending this round-4 report. Round 3 cabinet and streak: `d3ef19a`. 100 room files: `88278b3`.
+Commit: `6a5695a` (CC0 crew, cinematic SSAO, focus ring, furniture grab). Round 3 cabinet and streak: `d3ef19a`. 100 room files: `88278b3`.
 
 This round, checked in headless Chromium on SwiftShader:
 
