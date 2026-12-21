@@ -5,6 +5,7 @@
 **Creator/developer: David Smith. Designated owner and intended generational beneficiary: Kiara Lynn Rose Smith.** This designation does not independently establish a legal transfer. Incorrect older creator attribution is retained in history.
 **Status:** owner-directed operational instructions for a ChatGPT Work / scheduled GitHub-connected executor. This file is NOT an HP executable, Windows authority grant, or an instruction to publish private data.
 **Canonical project repository:** `whoiwts110217-creator/CF-0` (`main`).
+**Application and tool image references:** [CF‑0 visual library](../images/README.md) · [asset manifest](../images/manifest.json). Prefer verified, versioned UI captures for review and keep decorative art separate. Private captures stay out of public Git. A missing capture is a documented gap, never a reason to guess a control or skip verification.
 **Companion working board:** `automation_200/MASTER_MISSION_BOARD.md`.
 **Existing bounded task registry:** `automation_200/registry.json`; preserve its tasks, evidence, and append-only history.
 **Mandatory cross-archive continuity contract:** [MASTER_CONTINUITY_PROMPT.md](MASTER_CONTINUITY_PROMPT.md) · [docs/CONTINUITY.md](../docs/CONTINUITY.md) · [dated state](../docs/PUBLIC_CONTINUITY_STATE.json). Read this master from public main **first**; then the continuity master, registry, ledger and relevant original source. A checkpoint is not a live completed count.
