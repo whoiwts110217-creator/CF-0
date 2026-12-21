@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "policy": "Artifact and UI evidence only. An indexed image is never authority to act.",
+  "assets": [
+    {
+      "id": "spider-brand-icon-128",
+      "application": "Spider",
+      "kind": "shipped-icon",
+      "status": "verified-source-bytes",
+      "source": "https://github.com/whoiwts110217-creator/spider/blob/main/extension/icons/128.png",
+      "sourceRepository": "whoiwts110217-creator/spider",
+      "sourceRef": "main",
+      "sourcePath": "extension/icons/128.png",
+      "sourceGitBlob": "ff2c264ed25bc3068d94f561f7c2f2e843918731",
+      "sha256": "6bc2f1bae3e8035e0d70e209f16369cb5aa4aba262348721e82ad1d037108256",
+      "width": 128,
+      "height": 128,
+      "visibility": "already-public",
+      "usableForAutomation": false
+    },
+    {
+      "id": "caveman-clicker-ui-windows",
+      "application": "Caveman Focus Auto Clicker",
+      "platform": "Windows",
+      "releaseReference": "https://github.com/whoiwts110217-creator/sphere-site/blob/main/updates/autoclicker/manifest.json",
+      "versionToVerify": "1.5.25",
+      "kind": "ui-capture",
+      "status": "missing-verified-capture",
+      "usableForAutomation": false
+    },
+    {
+      "id": "spider-current-ui",
+      "application": "Spider",
+      "kind": "ui-capture",
+      "status": "missing-verified-capture",
+      "usableForAutomation": false
+    }
+  ]
+}
