@@ -13,7 +13,7 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 
 ## Round 6 checklist
 
-Each line is one ask from the round-6 message. Status is split into implemented, tested, and still open. The floor commit is named at the end of this section once it is on the branch.
+Each line is one ask from the round-6 message. Status is split into implemented, tested, and still open. Verified commit: `e00d74bcae9ed5d06796e63d44928ada009ac085`.
 
 1. **Every built room at the invoice room’s quality, and a hall between them.**
    - Implemented. Quotes, Payables, Work Board, Meetings, Records, the break room, and Owner’s Bridge clone the same CC0 desk, chair, and bookcase, and they share the wood floor and plaster. Each has a window, a ceiling fixture, a plant, and a sign. The hall floor runs in front of those rooms, and each room has a door. Rooms 9 through 100 stay as doors. Walking into one, or picking it from the list, still loads that room’s crew file. Building a full CC0 interior for all 100 rooms was not done: it would instance the same meshes a hundred times on a software renderer that is already near 1 FPS.
