@@ -1,0 +1,6689 @@
+{
+  "schema": "cf0.focus_workspace.task_library.v1",
+  "count": 317,
+  "notes": "Templates for the room-001 office day. Outputs are local cards. No sample customers, prices, or sent documents.",
+  "tasks": [
+    {
+      "id": "beat-arrive",
+      "title": "Arrive and settle in",
+      "category": "arrive",
+      "station": "entrance",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 8,
+      "beat": true,
+      "output": {
+        "kind": "routine",
+        "title": "Arrive and settle in",
+        "body": "On site for this shift. No client meeting has started.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-inbox",
+      "title": "Check the local inbox",
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 18,
+      "beat": true,
+      "output": {
+        "kind": "note",
+        "title": "Check the local inbox",
+        "body": "Triage of cards already in this browser. Nothing was fetched from email.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-coffee",
+      "title": "Coffee break",
+      "category": "coffee",
+      "station": "microwave",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 10,
+      "beat": true,
+      "output": {
+        "kind": "routine",
+        "title": "Coffee break",
+        "body": "Short break. This does not count as focus time.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-standup",
+      "title": "Standup at the whiteboard",
+      "category": "standup",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": true,
+      "output": {
+        "kind": "note",
+        "title": "Standup at the whiteboard",
+        "body": "Day crew names what is in progress. No external calendar was read.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-prep",
+      "title": "Clear the desk before standup",
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": true,
+      "output": {
+        "kind": "routine",
+        "title": "Clear the desk before standup",
+        "body": "Desk cleared. No record was completed.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-lunch",
+      "title": "Lunch",
+      "category": "lunch",
+      "station": "fridge",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": true,
+      "output": {
+        "kind": "routine",
+        "title": "Lunch",
+        "body": "Meal break. Pause time is not focus time.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-print",
+      "title": "Print and photocopy the latest draft",
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": true,
+      "output": {
+        "kind": "filing",
+        "title": "Print and photocopy the latest draft",
+        "body": "A local duplicate is only created when a card is actually dropped on the copier.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-report",
+      "title": "Write the end-of-shift report",
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": true,
+      "output": {
+        "kind": "report",
+        "title": "Write the end-of-shift report",
+        "body": "Shift report from work finished in this browser today.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-handoff",
+      "title": "Hand off notes to the next shift",
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": true,
+      "output": {
+        "kind": "handoff",
+        "title": "Hand off notes to the next shift",
+        "body": "Note left for the next crew. They read it from this device only.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-monitor",
+      "title": "Monitor the local queue",
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": true,
+      "output": {
+        "kind": "note",
+        "title": "Monitor the local queue",
+        "body": "Checked local cards and the activity log. No remote monitor was contacted.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-research",
+      "title": "Overnight research note",
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": true,
+      "output": {
+        "kind": "research",
+        "title": "Overnight research note",
+        "body": "Local research prompt for the owner. No web page was fetched and no source was invented.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-backup",
+      "title": "Prepare a local backup checklist",
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": true,
+      "output": {
+        "kind": "backup",
+        "title": "Prepare a local backup checklist",
+        "body": "Checklist only. Use Export to download the store. Nothing was uploaded.",
+        "sample": false
+      }
+    },
+    {
+      "id": "beat-overnight",
+      "title": "Open overnight coverage",
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": true,
+      "output": {
+        "kind": "note",
+        "title": "Open overnight coverage",
+        "body": "Night crew is covering the office. Day crew is off shift.",
+        "sample": false
+      }
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Draft a blank invoice from the template shape",
+      "output": {
+        "kind": "invoice",
+        "title": "Draft a blank invoice from the template shape",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0001"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Assign the next local invoice number",
+      "output": {
+        "kind": "invoice",
+        "title": "Assign the next local invoice number",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0002"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave bill-to empty on the new draft",
+      "output": {
+        "kind": "invoice",
+        "title": "Leave bill-to empty on the new draft",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0003"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Add a labor line with the amount still blank",
+      "output": {
+        "kind": "invoice",
+        "title": "Add a labor line with the amount still blank",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0004"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Add a materials line with the amount still blank",
+      "output": {
+        "kind": "invoice",
+        "title": "Add a materials line with the amount still blank",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0005"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Put two jobs on one draft invoice",
+      "output": {
+        "kind": "invoice",
+        "title": "Put two jobs on one draft invoice",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0006"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Write an internal note that stays off the send packet",
+      "output": {
+        "kind": "invoice",
+        "title": "Write an internal note that stays off the send packet",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0007"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Set payment terms to a field the owner still has to fill",
+      "output": {
+        "kind": "invoice",
+        "title": "Set payment terms to a field the owner still has to fill",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0008"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Check the draft is not marked issued",
+      "output": {
+        "kind": "invoice",
+        "title": "Check the draft is not marked issued",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0009"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Prepare a local export and stop before any send",
+      "output": {
+        "kind": "invoice",
+        "title": "Prepare a local export and stop before any send",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0010"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "File the draft invoice under Working Documents",
+      "output": {
+        "kind": "invoice",
+        "title": "File the draft invoice under Working Documents",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0011"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Reconcile the draft total against its blank lines",
+      "output": {
+        "kind": "invoice",
+        "title": "Reconcile the draft total against its blank lines",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0012"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note on the draft that nothing was emailed",
+      "output": {
+        "kind": "invoice",
+        "title": "Note on the draft that nothing was emailed",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0013"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Separate the owner identity fields from the line items",
+      "output": {
+        "kind": "invoice",
+        "title": "Separate the owner identity fields from the line items",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0014"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Start a second draft instead of editing an issued invoice",
+      "output": {
+        "kind": "invoice",
+        "title": "Start a second draft instead of editing an issued invoice",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0015"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Copy the invoice number into the handoff note",
+      "output": {
+        "kind": "invoice",
+        "title": "Copy the invoice number into the handoff note",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0016"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Mark the draft valid-until date blank",
+      "output": {
+        "kind": "invoice",
+        "title": "Mark the draft valid-until date blank",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0017"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "List which lines are still missing an amount",
+      "output": {
+        "kind": "invoice",
+        "title": "List which lines are still missing an amount",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0018"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep payment-method notes internal",
+      "output": {
+        "kind": "invoice",
+        "title": "Keep payment-method notes internal",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0019"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Review the draft for a hard-coded client name and remove it",
+      "output": {
+        "kind": "invoice",
+        "title": "Review the draft for a hard-coded client name and remove it",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0020"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Attach the draft to today's work board as NEXT",
+      "output": {
+        "kind": "invoice",
+        "title": "Attach the draft to today's work board as NEXT",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0021"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Confirm the from-field is the owner's local setting, not a sample",
+      "output": {
+        "kind": "invoice",
+        "title": "Confirm the from-field is the owner's local setting, not a sample",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0022"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Hold the draft until the quote it follows is accepted",
+      "output": {
+        "kind": "invoice",
+        "title": "Hold the draft until the quote it follows is accepted",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0023"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Write the draft date as a local calendar date",
+      "output": {
+        "kind": "invoice",
+        "title": "Write the draft date as a local calendar date",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0024"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Check there is no outbound send button on this draft",
+      "output": {
+        "kind": "invoice",
+        "title": "Check there is no outbound send button on this draft",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0025"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Add a third blank line for a return trip",
+      "output": {
+        "kind": "invoice",
+        "title": "Add a third blank line for a return trip",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0026"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Stamp the draft 'not sent'",
+      "output": {
+        "kind": "invoice",
+        "title": "Stamp the draft 'not sent'",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0027"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Compare the draft number with the last local number",
+      "output": {
+        "kind": "invoice",
+        "title": "Compare the draft number with the last local number",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0028"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave tax blank rather than invent a rate",
+      "output": {
+        "kind": "invoice",
+        "title": "Leave tax blank rather than invent a rate",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0029"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Park the draft in the inbox for the owner",
+      "output": {
+        "kind": "invoice",
+        "title": "Park the draft in the inbox for the owner",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0030"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note a follow-up to ask for the bill-to name",
+      "output": {
+        "kind": "invoice",
+        "title": "Note a follow-up to ask for the bill-to name",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0031"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Record that export is a download, not an email",
+      "output": {
+        "kind": "invoice",
+        "title": "Record that export is a download, not an email",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0032"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Strip placeholder totals of zero from the spoken summary",
+      "output": {
+        "kind": "invoice",
+        "title": "Strip placeholder totals of zero from the spoken summary",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0033"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Ask the owner before voiding, and do not void it now",
+      "output": {
+        "kind": "invoice",
+        "title": "Ask the owner before voiding, and do not void it now",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0034"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep the issued flag false",
+      "output": {
+        "kind": "invoice",
+        "title": "Keep the issued flag false",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0035"
+    },
+    {
+      "category": "invoice",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Hand the draft to the auditor on the next pass",
+      "output": {
+        "kind": "invoice",
+        "title": "Hand the draft to the auditor on the next pass",
+        "body": "Draft invoice. Bill-to, amounts, and send state stay blank until the owner fills them. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0036"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Open an empty quote shell with no sample numbers",
+      "output": {
+        "kind": "quote",
+        "title": "Open an empty quote shell with no sample numbers",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0037"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Show where the next stock bar would jump the cost",
+      "output": {
+        "kind": "quote",
+        "title": "Show where the next stock bar would jump the cost",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0038"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Label markup separately from margin",
+      "output": {
+        "kind": "quote",
+        "title": "Label markup separately from margin",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0039"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Check usable length against piece length",
+      "output": {
+        "kind": "quote",
+        "title": "Check usable length against piece length",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0040"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave the shop rate blank until the owner types it",
+      "output": {
+        "kind": "quote",
+        "title": "Leave the shop rate blank until the owner types it",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0041"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Set a follow-up date with no dollar amount",
+      "output": {
+        "kind": "quote",
+        "title": "Set a follow-up date with no dollar amount",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0042"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Compare this shell with an empty past-jobs list",
+      "output": {
+        "kind": "quote",
+        "title": "Compare this shell with an empty past-jobs list",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0043"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Refuse a usable length shorter than one piece",
+      "output": {
+        "kind": "quote",
+        "title": "Refuse a usable length shorter than one piece",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0044"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note kerf and end waste as part of usable length",
+      "output": {
+        "kind": "quote",
+        "title": "Note kerf and end waste as part of usable length",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0045"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep pieces-per-stock visible before the total",
+      "output": {
+        "kind": "quote",
+        "title": "Keep pieces-per-stock visible before the total",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0046"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Do not load sample rows into the live quote",
+      "output": {
+        "kind": "quote",
+        "title": "Do not load sample rows into the live quote",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0047"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Write the customer label as a blank field",
+      "output": {
+        "kind": "quote",
+        "title": "Write the customer label as a blank field",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0048"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Record material type as unset",
+      "output": {
+        "kind": "quote",
+        "title": "Record material type as unset",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0049"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave consumables at blank, not zero disguised as a fact",
+      "output": {
+        "kind": "quote",
+        "title": "Leave consumables at blank, not zero disguised as a fact",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0050"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave outside services blank",
+      "output": {
+        "kind": "quote",
+        "title": "Leave outside services blank",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0051"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Show stock units only after pieces needed is known",
+      "output": {
+        "kind": "quote",
+        "title": "Show stock units only after pieces needed is known",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0052"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Explain the bar threshold in the quote note",
+      "output": {
+        "kind": "quote",
+        "title": "Explain the bar threshold in the quote note",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0053"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep a zero markup distinct from an unknown markup",
+      "output": {
+        "kind": "quote",
+        "title": "Keep a zero markup distinct from an unknown markup",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0054"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Flag a negative length as invalid",
+      "output": {
+        "kind": "quote",
+        "title": "Flag a negative length as invalid",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0055"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Prepare the quote as a draft card in the inbox",
+      "output": {
+        "kind": "quote",
+        "title": "Prepare the quote as a draft card in the inbox",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0056"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note that past jobs are empty until the owner imports them",
+      "output": {
+        "kind": "quote",
+        "title": "Note that past jobs are empty until the owner imports them",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0057"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Write valid-until as blank",
+      "output": {
+        "kind": "quote",
+        "title": "Write valid-until as blank",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0058"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Separate labor hours from the shop rate",
+      "output": {
+        "kind": "quote",
+        "title": "Separate labor hours from the shop rate",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0059"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Do not treat margin math as markup math",
+      "output": {
+        "kind": "quote",
+        "title": "Do not treat margin math as markup math",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0060"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Hold the quote total until cost inputs exist",
+      "output": {
+        "kind": "quote",
+        "title": "Hold the quote total until cost inputs exist",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0061"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "File the quote shell under Working Documents",
+      "output": {
+        "kind": "quote",
+        "title": "File the quote shell under Working Documents",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0062"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Add the quote follow-up to the work board",
+      "output": {
+        "kind": "quote",
+        "title": "Add the quote follow-up to the work board",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0063"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Check the quote number is local and new",
+      "output": {
+        "kind": "quote",
+        "title": "Check the quote number is local and new",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0064"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave stock price blank",
+      "output": {
+        "kind": "quote",
+        "title": "Leave stock price blank",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0065"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Describe the jump when pieces cross the next bar",
+      "output": {
+        "kind": "quote",
+        "title": "Describe the jump when pieces cross the next bar",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0066"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep the quote off any send packet",
+      "output": {
+        "kind": "quote",
+        "title": "Keep the quote off any send packet",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0067"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Ask the owner for piece length instead of guessing",
+      "output": {
+        "kind": "quote",
+        "title": "Ask the owner for piece length instead of guessing",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0068"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Record that SAMPLE rows are not part of this shell",
+      "output": {
+        "kind": "quote",
+        "title": "Record that SAMPLE rows are not part of this shell",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0069"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Hand the shell to the keeper for the next edit",
+      "output": {
+        "kind": "quote",
+        "title": "Hand the shell to the keeper for the next edit",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0070"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note the quote is not an invoice",
+      "output": {
+        "kind": "quote",
+        "title": "Note the quote is not an invoice",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0071"
+    },
+    {
+      "category": "quote",
+      "station": "desk",
+      "shifts": [
+        "day"
+      ],
+      "skills": [
+        "quote.new_empty",
+        "quote.bar_math",
+        "quote.markup",
+        "quote.validate",
+        "quote.compare"
+      ],
+      "durationMin": 25,
+      "beat": false,
+      "title": "List the missing inputs on the card",
+      "output": {
+        "kind": "quote",
+        "title": "List the missing inputs on the card",
+        "body": "Quote shell. No sample prices. Markup and margin stay labeled as different things. The bar-threshold math runs only from numbers the owner enters.",
+        "sample": false
+      },
+      "id": "task-0072"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Read the unpaid total from the local ledger",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Read the unpaid total from the local ledger",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0073"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Report an empty ledger when no vendor rows exist",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Report an empty ledger when no vendor rows exist",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0074"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Compute float gap only when both dates are present",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Compute float gap only when both dates are present",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0075"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Separate amount paid from the billed amount",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Separate amount paid from the billed amount",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0076"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List bills due in the next seven days",
+      "output": {
+        "kind": "payable-summary",
+        "title": "List bills due in the next seven days",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0077"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Mark paid rows as PAID and leave them out of exposure",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Mark paid rows as PAID and leave them out of exposure",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0078"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Flag OVERDUE only from the due date and the local today",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Flag OVERDUE only from the due date and the local today",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0079"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not invent a vendor name to fill the list",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Do not invent a vendor name to fill the list",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0080"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note a partial payment without closing the bill",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Note a partial payment without closing the bill",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0081"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Sum unpaid exposure from stored rows only",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Sum unpaid exposure from stored rows only",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0082"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Show TIGHT and FLOAT GAP as words, not color alone",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Show TIGHT and FLOAT GAP as words, not color alone",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0083"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave the customer-check date blank when it is unknown",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Leave the customer-check date blank when it is unknown",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0084"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Keep SAMPLE rows out of this summary",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Keep SAMPLE rows out of this summary",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0085"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write the cushion as unknown when dates are missing",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Write the cushion as unknown when dates are missing",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0086"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Group unpaid rows for the swing-shift handoff",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Group unpaid rows for the swing-shift handoff",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0087"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Check a bill linked to a customer invoice still on file",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Check a bill linked to a customer invoice still on file",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0088"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Record the reference field as empty until the owner types it",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Record the reference field as empty until the owner types it",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0089"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not mark a bill paid because the summary was opened",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Do not mark a bill paid because the summary was opened",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0090"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List vendor terms as unset",
+      "output": {
+        "kind": "payable-summary",
+        "title": "List vendor terms as unset",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0091"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Prepare the payables note for the owner",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Prepare the payables note for the owner",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0092"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Count due-soon rows from real due dates",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Count due-soon rows from real due dates",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0093"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Ignore trashed bills in the unpaid total",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Ignore trashed bills in the unpaid total",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0094"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "State that no bank was contacted",
+      "output": {
+        "kind": "payable-summary",
+        "title": "State that no bank was contacted",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0095"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Hand the summary to the steward",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Hand the summary to the steward",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0096"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Keep the ledger device-local",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Keep the ledger device-local",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0097"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note which bills have no expected customer date",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Note which bills have no expected customer date",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0098"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Refresh the summary after a bill is edited",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Refresh the summary after a bill is edited",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0099"
+    },
+    {
+      "category": "payables",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "payables.float_gap",
+        "payables.partial",
+        "payables.summary"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write the float-gap definition in the card body",
+      "output": {
+        "kind": "payable-summary",
+        "title": "Write the float-gap definition in the card body",
+        "body": "Summary of vendor bills stored on this device. If none are stored, the unpaid total is zero and the ledger is honestly empty.",
+        "sample": false
+      },
+      "id": "task-0100"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Start a meeting prep note with a blank agenda",
+      "output": {
+        "kind": "meeting",
+        "title": "Start a meeting prep note with a blank agenda",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0101"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add a risk line with no client name",
+      "output": {
+        "kind": "meeting",
+        "title": "Add a risk line with no client name",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0102"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave the decision owner as a role, not a person, until filled",
+      "output": {
+        "kind": "meeting",
+        "title": "Leave the decision owner as a role, not a person, until filled",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0103"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add an empty follow-up the owner can turn into a task",
+      "output": {
+        "kind": "meeting",
+        "title": "Add an empty follow-up the owner can turn into a task",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0104"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write goals as questions still to be answered",
+      "output": {
+        "kind": "meeting",
+        "title": "Write goals as questions still to be answered",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0105"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note that attendee details stay on this device",
+      "output": {
+        "kind": "meeting",
+        "title": "Note that attendee details stay on this device",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0106"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not send a calendar invite",
+      "output": {
+        "kind": "meeting",
+        "title": "Do not send a calendar invite",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0107"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Park the prep note in the inbox",
+      "output": {
+        "kind": "meeting",
+        "title": "Park the prep note in the inbox",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0108"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add a materials question to the agenda",
+      "output": {
+        "kind": "meeting",
+        "title": "Add a materials question to the agenda",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0109"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add a schedule question to the agenda",
+      "output": {
+        "kind": "meeting",
+        "title": "Add a schedule question to the agenda",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0110"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Record that no decision has been made yet",
+      "output": {
+        "kind": "meeting",
+        "title": "Record that no decision has been made yet",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0111"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List open risks as unconfirmed",
+      "output": {
+        "kind": "meeting",
+        "title": "List open risks as unconfirmed",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0112"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Tie the prep note to the quote shell if one exists",
+      "output": {
+        "kind": "meeting",
+        "title": "Tie the prep note to the quote shell if one exists",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0113"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Tie the prep note to the draft invoice if one exists",
+      "output": {
+        "kind": "meeting",
+        "title": "Tie the prep note to the draft invoice if one exists",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0114"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write the meeting date as unset",
+      "output": {
+        "kind": "meeting",
+        "title": "Write the meeting date as unset",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0115"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Keep the note editable after the standup",
+      "output": {
+        "kind": "meeting",
+        "title": "Keep the note editable after the standup",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0116"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Hand the prep note to the guide",
+      "output": {
+        "kind": "meeting",
+        "title": "Hand the prep note to the guide",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0117"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add a 'needs owner yes' line",
+      "output": {
+        "kind": "meeting",
+        "title": "Add a 'needs owner yes' line",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0118"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Separate decisions from discussion",
+      "output": {
+        "kind": "meeting",
+        "title": "Separate decisions from discussion",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0119"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Close the prep only when the owner marks it resolved",
+      "output": {
+        "kind": "meeting",
+        "title": "Close the prep only when the owner marks it resolved",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0120"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "File the prep under Working Documents",
+      "output": {
+        "kind": "meeting",
+        "title": "File the prep under Working Documents",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0121"
+    },
+    {
+      "category": "meeting",
+      "station": "whiteboard",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate",
+        "invoice.create",
+        "invoice.export"
+      ],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave the room name generic",
+      "output": {
+        "kind": "meeting",
+        "title": "Leave the room name generic",
+        "body": "Meeting prep with a blank agenda. No attendees were imported. Nothing is emailed.",
+        "sample": false
+      },
+      "id": "task-0122"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Add a NOW card for the draft the owner is waiting on",
+      "output": {
+        "kind": "task",
+        "title": "Add a NOW card for the draft the owner is waiting on",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0123"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Move a finished local card to Done Log",
+      "output": {
+        "kind": "task",
+        "title": "Move a finished local card to Done Log",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0124"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Park a blocked card in BACKLOG with the blocker named",
+      "output": {
+        "kind": "task",
+        "title": "Park a blocked card in BACKLOG with the blocker named",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0125"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Flag a card as needs owner yes",
+      "output": {
+        "kind": "task",
+        "title": "Flag a card as needs owner yes",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0126"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep the owner role generic until a name is typed",
+      "output": {
+        "kind": "task",
+        "title": "Keep the owner role generic until a name is typed",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0127"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Review NEXT before adding another card",
+      "output": {
+        "kind": "task",
+        "title": "Review NEXT before adding another card",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0128"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Split a vague card into a smaller next step",
+      "output": {
+        "kind": "task",
+        "title": "Split a vague card into a smaller next step",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0129"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Do not invent a completed card to make the board look full",
+      "output": {
+        "kind": "task",
+        "title": "Do not invent a completed card to make the board look full",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0130"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write the blocker in words",
+      "output": {
+        "kind": "task",
+        "title": "Write the blocker in words",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0131"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave DONE cards in the log after the shift",
+      "output": {
+        "kind": "task",
+        "title": "Leave DONE cards in the log after the shift",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0132"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Check NOW is short enough to finish today",
+      "output": {
+        "kind": "task",
+        "title": "Check NOW is short enough to finish today",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0133"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Hand a NEXT card to the incoming shift",
+      "output": {
+        "kind": "task",
+        "title": "Hand a NEXT card to the incoming shift",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0134"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Refuse to clear the board as a reset of history",
+      "output": {
+        "kind": "task",
+        "title": "Refuse to clear the board as a reset of history",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0135"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note which cards have no due date",
+      "output": {
+        "kind": "task",
+        "title": "Note which cards have no due date",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0136"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep sample cards off the board",
+      "output": {
+        "kind": "task",
+        "title": "Keep sample cards off the board",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0137"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Add a follow-up card from the meeting prep",
+      "output": {
+        "kind": "task",
+        "title": "Add a follow-up card from the meeting prep",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0138"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Mark a card waiting on a quote input",
+      "output": {
+        "kind": "task",
+        "title": "Mark a card waiting on a quote input",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0139"
+    },
+    {
+      "category": "board",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [
+        "board.move",
+        "board.owner_gate"
+      ],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Mark a card waiting on a vendor amount",
+      "output": {
+        "kind": "task",
+        "title": "Mark a card waiting on a vendor amount",
+        "body": "Work board card. Column is local. Nobody was assigned outside this browser.",
+        "sample": false
+      },
+      "id": "task-0140"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Sort a card into Incoming \u2014 To Classify",
+      "output": {
+        "kind": "filing",
+        "title": "Sort a card into Incoming \u2014 To Classify",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0141"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Move a finished draft note toward Master Records",
+      "output": {
+        "kind": "filing",
+        "title": "Move a finished draft note toward Master Records",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0142"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave working drafts in Working Documents",
+      "output": {
+        "kind": "filing",
+        "title": "Leave working drafts in Working Documents",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0143"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Do not file a card that is still trashed",
+      "output": {
+        "kind": "filing",
+        "title": "Do not file a card that is still trashed",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0144"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write the folder role on the card",
+      "output": {
+        "kind": "filing",
+        "title": "Write the folder role on the card",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0145"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep account materials out of the public export",
+      "output": {
+        "kind": "filing",
+        "title": "Keep account materials out of the public export",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0146"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note that Drive is not connected",
+      "output": {
+        "kind": "filing",
+        "title": "Note that Drive is not connected",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0147"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Offer import and export instead of a sync",
+      "output": {
+        "kind": "filing",
+        "title": "Offer import and export instead of a sync",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0148"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Check the card has no phone number in the body",
+      "output": {
+        "kind": "filing",
+        "title": "Check the card has no phone number in the body",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0149"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Check the card has no street address in the body",
+      "output": {
+        "kind": "filing",
+        "title": "Check the card has no street address in the body",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0150"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Group today's reports for the cabinet",
+      "output": {
+        "kind": "filing",
+        "title": "Group today's reports for the cabinet",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0151"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave release archives empty until the owner exports",
+      "output": {
+        "kind": "filing",
+        "title": "Leave release archives empty until the owner exports",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0152"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Mark a card unclassified rather than guess a folder",
+      "output": {
+        "kind": "filing",
+        "title": "Mark a card unclassified rather than guess a folder",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0153"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "File the handoff note where the next shift will see it",
+      "output": {
+        "kind": "filing",
+        "title": "File the handoff note where the next shift will see it",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0154"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Separate quote shells from invoices",
+      "output": {
+        "kind": "filing",
+        "title": "Separate quote shells from invoices",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0155"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Separate payables summaries from customer drafts",
+      "output": {
+        "kind": "filing",
+        "title": "Separate payables summaries from customer drafts",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0156"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Refuse to delete a file by filing it",
+      "output": {
+        "kind": "filing",
+        "title": "Refuse to delete a file by filing it",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0157"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note the cabinet is this browser's store",
+      "output": {
+        "kind": "filing",
+        "title": "Note the cabinet is this browser's store",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0158"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "List unclassified cards for the night crew",
+      "output": {
+        "kind": "filing",
+        "title": "List unclassified cards for the night crew",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0159"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Stamp a filed card with the local date",
+      "output": {
+        "kind": "filing",
+        "title": "Stamp a filed card with the local date",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0160"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep a copy's new id when filing the duplicate",
+      "output": {
+        "kind": "filing",
+        "title": "Keep a copy's new id when filing the duplicate",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0161"
+    },
+    {
+      "category": "filing",
+      "station": "filing",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Do not file SAMPLE data as a master record",
+      "output": {
+        "kind": "filing",
+        "title": "Do not file SAMPLE data as a master record",
+        "body": "Filing note for the local cabinet: Incoming, Master Records, Working Documents, or release archives. No Drive upload.",
+        "sample": false
+      },
+      "id": "task-0162"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write a follow-up to fill the quote's missing piece length",
+      "output": {
+        "kind": "task",
+        "title": "Write a follow-up to fill the quote's missing piece length",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0163"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write a follow-up to fill the invoice bill-to",
+      "output": {
+        "kind": "task",
+        "title": "Write a follow-up to fill the invoice bill-to",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0164"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write a follow-up to confirm a vendor due date",
+      "output": {
+        "kind": "task",
+        "title": "Write a follow-up to confirm a vendor due date",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0165"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write a follow-up that needs owner yes before any send",
+      "output": {
+        "kind": "task",
+        "title": "Write a follow-up that needs owner yes before any send",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0166"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Schedule the follow-up as unscheduled until a date is typed",
+      "output": {
+        "kind": "task",
+        "title": "Schedule the follow-up as unscheduled until a date is typed",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0167"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep the follow-up off email",
+      "output": {
+        "kind": "task",
+        "title": "Keep the follow-up off email",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0168"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note the follow-up came from the meeting prep",
+      "output": {
+        "kind": "task",
+        "title": "Note the follow-up came from the meeting prep",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0169"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note the follow-up came from the quote shell",
+      "output": {
+        "kind": "task",
+        "title": "Note the follow-up came from the quote shell",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0170"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave the contact method blank",
+      "output": {
+        "kind": "task",
+        "title": "Leave the contact method blank",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0171"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Put the follow-up in NEXT",
+      "output": {
+        "kind": "task",
+        "title": "Put the follow-up in NEXT",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0172"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Do not mark the follow-up done because the card exists",
+      "output": {
+        "kind": "task",
+        "title": "Do not mark the follow-up done because the card exists",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0173"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Hand the follow-up to the swing crew if the day is ending",
+      "output": {
+        "kind": "task",
+        "title": "Hand the follow-up to the swing crew if the day is ending",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0174"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Record a second follow-up for the backup export",
+      "output": {
+        "kind": "task",
+        "title": "Record a second follow-up for the backup export",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0175"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep the wording free of a customer name",
+      "output": {
+        "kind": "task",
+        "title": "Keep the wording free of a customer name",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0176"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Ask the owner to set the due date",
+      "output": {
+        "kind": "task",
+        "title": "Ask the owner to set the due date",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0177"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Tie the follow-up to a local card id",
+      "output": {
+        "kind": "task",
+        "title": "Tie the follow-up to a local card id",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0178"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave priority normal until the owner changes it",
+      "output": {
+        "kind": "task",
+        "title": "Leave priority normal until the owner changes it",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0179"
+    },
+    {
+      "category": "follow_up",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write the follow-up as a question",
+      "output": {
+        "kind": "task",
+        "title": "Write the follow-up as a question",
+        "body": "Follow-up task. No call was placed. The owner decides whether to contact anyone.",
+        "sample": false
+      },
+      "id": "task-0180"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Prep a call about a blank quote input",
+      "output": {
+        "kind": "note",
+        "title": "Prep a call about a blank quote input",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0181"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Prep a call about a draft invoice that is not issued",
+      "output": {
+        "kind": "note",
+        "title": "Prep a call about a draft invoice that is not issued",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0182"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write three questions and no script that invents answers",
+      "output": {
+        "kind": "note",
+        "title": "Write three questions and no script that invents answers",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0183"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note the call is not recorded",
+      "output": {
+        "kind": "note",
+        "title": "Note the call is not recorded",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0184"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave the number field empty",
+      "output": {
+        "kind": "note",
+        "title": "Leave the number field empty",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0185"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List what must not be promised on the call",
+      "output": {
+        "kind": "note",
+        "title": "List what must not be promised on the call",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0186"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List what the owner still has to look up",
+      "output": {
+        "kind": "note",
+        "title": "List what the owner still has to look up",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0187"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Time-box the prep to this block",
+      "output": {
+        "kind": "note",
+        "title": "Time-box the prep to this block",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0188"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "File the prep with the meeting note",
+      "output": {
+        "kind": "note",
+        "title": "File the prep with the meeting note",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0189"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Add a follow-up placeholder for after the call",
+      "output": {
+        "kind": "note",
+        "title": "Add a follow-up placeholder for after the call",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0190"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not mark a call completed",
+      "output": {
+        "kind": "note",
+        "title": "Do not mark a call completed",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0191"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Keep the other party unnamed",
+      "output": {
+        "kind": "note",
+        "title": "Keep the other party unnamed",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0192"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note that outbound contact needs the owner",
+      "output": {
+        "kind": "note",
+        "title": "Note that outbound contact needs the owner",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0193"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Separate questions about money from questions about schedule",
+      "output": {
+        "kind": "note",
+        "title": "Separate questions about money from questions about schedule",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0194"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Hand the prep to the person at the phone station",
+      "output": {
+        "kind": "note",
+        "title": "Hand the prep to the person at the phone station",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0195"
+    },
+    {
+      "category": "call",
+      "station": "phone",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Stop if the note would require a secret",
+      "output": {
+        "kind": "note",
+        "title": "Stop if the note would require a secret",
+        "body": "Call prep note. No telephone call was placed by the workspace.",
+        "sample": false
+      },
+      "id": "task-0196"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Stack the latest draft for a local copy",
+      "output": {
+        "kind": "filing",
+        "title": "Stack the latest draft for a local copy",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0197"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Check the copier queue is the inbox, not a printer driver",
+      "output": {
+        "kind": "filing",
+        "title": "Check the copier queue is the inbox, not a printer driver",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0198"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Remind the room that copy gives the new card its own id",
+      "output": {
+        "kind": "filing",
+        "title": "Remind the room that copy gives the new card its own id",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0199"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Leave completion history off the copy",
+      "output": {
+        "kind": "filing",
+        "title": "Leave completion history off the copy",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0200"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Leave issued status off the copy",
+      "output": {
+        "kind": "filing",
+        "title": "Leave issued status off the copy",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0201"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Offset the copy so it is not the same card",
+      "output": {
+        "kind": "filing",
+        "title": "Offset the copy so it is not the same card",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0202"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Refuse to copy a card of an unknown kind in silence",
+      "output": {
+        "kind": "filing",
+        "title": "Refuse to copy a card of an unknown kind in silence",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0203"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Open a note if a copy rule is missing",
+      "output": {
+        "kind": "filing",
+        "title": "Open a note if a copy rule is missing",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0204"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Keep the original card untouched",
+      "output": {
+        "kind": "filing",
+        "title": "Keep the original card untouched",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0205"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "File both ids in the handoff",
+      "output": {
+        "kind": "filing",
+        "title": "File both ids in the handoff",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0206"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Do not copy a trashed card",
+      "output": {
+        "kind": "filing",
+        "title": "Do not copy a trashed card",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0207"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Note the copier does not email",
+      "output": {
+        "kind": "filing",
+        "title": "Note the copier does not email",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0208"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Prepare the payables summary for a local copy",
+      "output": {
+        "kind": "filing",
+        "title": "Prepare the payables summary for a local copy",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0209"
+    },
+    {
+      "category": "print",
+      "station": "copier",
+      "shifts": [
+        "day",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Prepare the meeting prep for a local copy",
+      "output": {
+        "kind": "filing",
+        "title": "Prepare the meeting prep for a local copy",
+        "body": "Print desk note. A real duplicate happens only when a card is dropped on the photocopier.",
+        "sample": false
+      },
+      "id": "task-0210"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Read the open draft and list what is blank",
+      "output": {
+        "kind": "note",
+        "title": "Read the open draft and list what is blank",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0211"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Reconcile the work board with the inbox",
+      "output": {
+        "kind": "note",
+        "title": "Reconcile the work board with the inbox",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0212"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Write the next concrete step on the active card",
+      "output": {
+        "kind": "note",
+        "title": "Write the next concrete step on the active card",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0213"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Check today's log for a failed command",
+      "output": {
+        "kind": "note",
+        "title": "Check today's log for a failed command",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0214"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Untangle two cards that describe the same draft",
+      "output": {
+        "kind": "note",
+        "title": "Untangle two cards that describe the same draft",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0215"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Name the station the next card belongs at",
+      "output": {
+        "kind": "note",
+        "title": "Name the station the next card belongs at",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0216"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Review permissions before editing a business card",
+      "output": {
+        "kind": "note",
+        "title": "Review permissions before editing a business card",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0217"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Leave a short note the next person can trust",
+      "output": {
+        "kind": "note",
+        "title": "Leave a short note the next person can trust",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0218"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Compare the shift plan with what actually finished",
+      "output": {
+        "kind": "note",
+        "title": "Compare the shift plan with what actually finished",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0219"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Mark a card blocked instead of forcing it",
+      "output": {
+        "kind": "note",
+        "title": "Mark a card blocked instead of forcing it",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0220"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Collect questions for the owner in one note",
+      "output": {
+        "kind": "note",
+        "title": "Collect questions for the owner in one note",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0221"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Do not create a sample customer to test the form",
+      "output": {
+        "kind": "note",
+        "title": "Do not create a sample customer to test the form",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0222"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Re-read the handoff from the previous crew",
+      "output": {
+        "kind": "note",
+        "title": "Re-read the handoff from the previous crew",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0223"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Check no card claims an email was sent",
+      "output": {
+        "kind": "note",
+        "title": "Check no card claims an email was sent",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0224"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Check no card claims a payment was posted",
+      "output": {
+        "kind": "note",
+        "title": "Check no card claims a payment was posted",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0225"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Update the desk monitor text to the real task",
+      "output": {
+        "kind": "note",
+        "title": "Update the desk monitor text to the real task",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0226"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Sit with one quote input until it is either filled or explicitly blank",
+      "output": {
+        "kind": "note",
+        "title": "Sit with one quote input until it is either filled or explicitly blank",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0227"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Sit with one invoice line until it is either filled or explicitly blank",
+      "output": {
+        "kind": "note",
+        "title": "Sit with one invoice line until it is either filled or explicitly blank",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0228"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Write what was not done, and why",
+      "output": {
+        "kind": "note",
+        "title": "Write what was not done, and why",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0229"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Keep the note shorter than the work",
+      "output": {
+        "kind": "note",
+        "title": "Keep the note shorter than the work",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0230"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "File the deep-work note in Working Documents",
+      "output": {
+        "kind": "note",
+        "title": "File the deep-work note in Working Documents",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0231"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Hand a single next action to the board",
+      "output": {
+        "kind": "note",
+        "title": "Hand a single next action to the board",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0232"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Ignore decorative objects when writing the note",
+      "output": {
+        "kind": "note",
+        "title": "Ignore decorative objects when writing the note",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0233"
+    },
+    {
+      "category": "deep_work",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 30,
+      "beat": false,
+      "title": "Protect the other agents' notes from edits",
+      "output": {
+        "kind": "note",
+        "title": "Protect the other agents' notes from edits",
+        "body": "Deep-work note. This is scheduled office work, not a counted focus session, until the owner starts a focus block.",
+        "sample": false
+      },
+      "id": "task-0234"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "List questions about float gap the owner may want to check",
+      "output": {
+        "kind": "research",
+        "title": "List questions about float gap the owner may want to check",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0235"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "List questions about markup versus margin",
+      "output": {
+        "kind": "research",
+        "title": "List questions about markup versus margin",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0236"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note which public CF-0 docs describe the relay allowlist",
+      "output": {
+        "kind": "research",
+        "title": "Note which public CF-0 docs describe the relay allowlist",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0237"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Write what this office must not send to the relay",
+      "output": {
+        "kind": "research",
+        "title": "Write what this office must not send to the relay",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0238"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Collect words the owner used in saved voice notes",
+      "output": {
+        "kind": "research",
+        "title": "Collect words the owner used in saved voice notes",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0239"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Outline a tomorrow plan without applying it",
+      "output": {
+        "kind": "research",
+        "title": "Outline a tomorrow plan without applying it",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0240"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Mark the outline as not accepted",
+      "output": {
+        "kind": "research",
+        "title": "Mark the outline as not accepted",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0241"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Record that an LLM debrief is unavailable without a configured model",
+      "output": {
+        "kind": "research",
+        "title": "Record that an LLM debrief is unavailable without a configured model",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0242"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Keep the research card device-local",
+      "output": {
+        "kind": "research",
+        "title": "Keep the research card device-local",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0243"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Separate facts in the log from guesses",
+      "output": {
+        "kind": "research",
+        "title": "Separate facts in the log from guesses",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0244"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Ask whether the quote shell needs a past-jobs import",
+      "output": {
+        "kind": "research",
+        "title": "Ask whether the quote shell needs a past-jobs import",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0245"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Ask whether the payables ledger needs a first real row",
+      "output": {
+        "kind": "research",
+        "title": "Ask whether the payables ledger needs a first real row",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0246"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Note the night crew cannot see other agents' private memory",
+      "output": {
+        "kind": "research",
+        "title": "Note the night crew cannot see other agents' private memory",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0247"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Leave a reading list of in-app panels, not web links",
+      "output": {
+        "kind": "research",
+        "title": "Leave a reading list of in-app panels, not web links",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0248"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Do not cite a source that was not opened",
+      "output": {
+        "kind": "research",
+        "title": "Do not cite a source that was not opened",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0249"
+    },
+    {
+      "category": "research",
+      "station": "desk",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 25,
+      "beat": false,
+      "title": "Hand the questions to the morning crew",
+      "output": {
+        "kind": "research",
+        "title": "Hand the questions to the morning crew",
+        "body": "Research card for the owner. No network fetch was made. Sources are not invented.",
+        "sample": false
+      },
+      "id": "task-0250"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Count open cards by kind",
+      "output": {
+        "kind": "note",
+        "title": "Count open cards by kind",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0251"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Count trashed cards still inside the undo window",
+      "output": {
+        "kind": "note",
+        "title": "Count trashed cards still inside the undo window",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0252"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note agents that are stopped or quarantined",
+      "output": {
+        "kind": "note",
+        "title": "Note agents that are stopped or quarantined",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0253"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note whether a focus session is running",
+      "output": {
+        "kind": "note",
+        "title": "Note whether a focus session is running",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0254"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Check the activity log for repeated failed commands",
+      "output": {
+        "kind": "note",
+        "title": "Check the activity log for repeated failed commands",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0255"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Check the inbox for cards marked issued",
+      "output": {
+        "kind": "note",
+        "title": "Check the inbox for cards marked issued",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0256"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write a one-line office status",
+      "output": {
+        "kind": "note",
+        "title": "Write a one-line office status",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0257"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not restart a stopped agent",
+      "output": {
+        "kind": "note",
+        "title": "Do not restart a stopped agent",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0258"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not clear another agent's memory",
+      "output": {
+        "kind": "note",
+        "title": "Do not clear another agent's memory",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0259"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Flag a budget cap if a single agent hit it",
+      "output": {
+        "kind": "note",
+        "title": "Flag a budget cap if a single agent hit it",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0260"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave the monitors on for the next pass",
+      "output": {
+        "kind": "note",
+        "title": "Leave the monitors on for the next pass",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0261"
+    },
+    {
+      "category": "monitor",
+      "station": "desk",
+      "shifts": [
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Record the local time of this pass",
+      "output": {
+        "kind": "note",
+        "title": "Record the local time of this pass",
+        "body": "Monitoring note from the local log and inbox. No external uptime service was queried.",
+        "sample": false
+      },
+      "id": "task-0262"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "List the stores that Export includes",
+      "output": {
+        "kind": "backup",
+        "title": "List the stores that Export includes",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0263"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Remind the owner that screenshots stay out of the default export",
+      "output": {
+        "kind": "backup",
+        "title": "Remind the owner that screenshots stay out of the default export",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0264"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Check the document schema name",
+      "output": {
+        "kind": "backup",
+        "title": "Check the document schema name",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0265"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note the settings key is separate and small",
+      "output": {
+        "kind": "backup",
+        "title": "Note the settings key is separate and small",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0266"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not write the store into the git repo",
+      "output": {
+        "kind": "backup",
+        "title": "Do not write the store into the git repo",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0267"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Do not write the store into the relay queue",
+      "output": {
+        "kind": "backup",
+        "title": "Do not write the store into the relay queue",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0268"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Leave a timestamp for the last export if one was downloaded",
+      "output": {
+        "kind": "backup",
+        "title": "Leave a timestamp for the last export if one was downloaded",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0269"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Write what a restore would replace",
+      "output": {
+        "kind": "backup",
+        "title": "Write what a restore would replace",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0270"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Ask for confirmation before any import",
+      "output": {
+        "kind": "backup",
+        "title": "Ask for confirmation before any import",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0271"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Keep the checklist itself as a card",
+      "output": {
+        "kind": "backup",
+        "title": "Keep the checklist itself as a card",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0272"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Note IndexedDB is per browser origin",
+      "output": {
+        "kind": "backup",
+        "title": "Note IndexedDB is per browser origin",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0273"
+    },
+    {
+      "category": "backup",
+      "station": "filing",
+      "shifts": [
+        "night",
+        "swing"
+      ],
+      "skills": [],
+      "durationMin": 20,
+      "beat": false,
+      "title": "Hand the checklist to the morning crew",
+      "output": {
+        "kind": "backup",
+        "title": "Hand the checklist to the morning crew",
+        "body": "Backup checklist. Export downloads a JSON file to this computer when the owner presses Export. This task does not upload it.",
+        "sample": false
+      },
+      "id": "task-0274"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Separate work cards from routine cards",
+      "output": {
+        "kind": "note",
+        "title": "Separate work cards from routine cards",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0275"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Surface drafts that are still blank",
+      "output": {
+        "kind": "note",
+        "title": "Surface drafts that are still blank",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0276"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Surface cards waiting on owner yes",
+      "output": {
+        "kind": "note",
+        "title": "Surface cards waiting on owner yes",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0277"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave trashed cards out of the active list",
+      "output": {
+        "kind": "note",
+        "title": "Leave trashed cards out of the active list",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0278"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Count cards created today",
+      "output": {
+        "kind": "note",
+        "title": "Count cards created today",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0279"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note a card that failed to copy",
+      "output": {
+        "kind": "note",
+        "title": "Note a card that failed to copy",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0280"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note a card with an unknown type",
+      "output": {
+        "kind": "note",
+        "title": "Note a card with an unknown type",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0281"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Group handoff notes at the top of the mental pile",
+      "output": {
+        "kind": "note",
+        "title": "Group handoff notes at the top of the mental pile",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0282"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Do not delete during a triage pass",
+      "output": {
+        "kind": "note",
+        "title": "Do not delete during a triage pass",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0283"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write what the next reader should open first",
+      "output": {
+        "kind": "note",
+        "title": "Write what the next reader should open first",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0284"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Check the daily summary is present near the end of the day",
+      "output": {
+        "kind": "note",
+        "title": "Check the daily summary is present near the end of the day",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0285"
+    },
+    {
+      "category": "inbox",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Leave the inbox filter honest about hidden routine cards",
+      "output": {
+        "kind": "note",
+        "title": "Leave the inbox filter honest about hidden routine cards",
+        "body": "Inbox pass over local cards only.",
+        "sample": false
+      },
+      "id": "task-0286"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Summarize invoices drafted today",
+      "output": {
+        "kind": "report",
+        "title": "Summarize invoices drafted today",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0287"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Summarize quote shells opened today",
+      "output": {
+        "kind": "report",
+        "title": "Summarize quote shells opened today",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0288"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Summarize payables rows actually stored",
+      "output": {
+        "kind": "report",
+        "title": "Summarize payables rows actually stored",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0289"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "List commands the owner interrupted the day with",
+      "output": {
+        "kind": "report",
+        "title": "List commands the owner interrupted the day with",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0290"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "List agents who were stopped",
+      "output": {
+        "kind": "report",
+        "title": "List agents who were stopped",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0291"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Note focus time only from honest sessions",
+      "output": {
+        "kind": "report",
+        "title": "Note focus time only from honest sessions",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0292"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Separate routine breaks from work products",
+      "output": {
+        "kind": "report",
+        "title": "Separate routine breaks from work products",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0293"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write what the next shift should not redo",
+      "output": {
+        "kind": "report",
+        "title": "Write what the next shift should not redo",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0294"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Write what is still blank",
+      "output": {
+        "kind": "report",
+        "title": "Write what is still blank",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0295"
+    },
+    {
+      "category": "report",
+      "station": "desk",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 15,
+      "beat": false,
+      "title": "Keep the report free of sample totals",
+      "output": {
+        "kind": "report",
+        "title": "Keep the report free of sample totals",
+        "body": "Shift report built from cards and log lines already stored today.",
+        "sample": false
+      },
+      "id": "task-0296"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Name the card the next person should open",
+      "output": {
+        "kind": "handoff",
+        "title": "Name the card the next person should open",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0297"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Name the station that is mid-task",
+      "output": {
+        "kind": "handoff",
+        "title": "Name the station that is mid-task",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0298"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Write the blank fields that are blocking a total",
+      "output": {
+        "kind": "handoff",
+        "title": "Write the blank fields that are blocking a total",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0299"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Write who is coming on shift next",
+      "output": {
+        "kind": "handoff",
+        "title": "Write who is coming on shift next",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0300"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Note a voice request that is still open",
+      "output": {
+        "kind": "handoff",
+        "title": "Note a voice request that is still open",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0301"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Note a feedback thread that is unresolved",
+      "output": {
+        "kind": "handoff",
+        "title": "Note a feedback thread that is unresolved",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0302"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Leave the copier and trash rules in one line",
+      "output": {
+        "kind": "handoff",
+        "title": "Leave the copier and trash rules in one line",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0303"
+    },
+    {
+      "category": "handoff",
+      "station": "inbox",
+      "shifts": [
+        "day",
+        "swing",
+        "night"
+      ],
+      "skills": [],
+      "durationMin": 12,
+      "beat": false,
+      "title": "Do not assign work to a stopped agent",
+      "output": {
+        "kind": "handoff",
+        "title": "Do not assign work to a stopped agent",
+        "body": "Handoff note for the next shift on this device.",
+        "sample": false
+      },
+      "id": "task-0304"
+    }
+  ]
+}

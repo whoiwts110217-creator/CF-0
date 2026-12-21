@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Caveman Focus office workspace. A local 3D room with a day crew, swing crew, and night crew. Voice and typed commands stay on this device.">
+  <title>CF-0 Focus workspace</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#command-input">Skip to command</a>
+  <canvas id="office-canvas" aria-hidden="true"></canvas>
+  <div id="floor-2d" hidden>
+    <p class="floor-note">2D floor. Same agents and cards as the 3D room.</p>
+    <div id="floor-map"></div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">Caveman Focus</p>
+      <h1>CF-0 Focus workspace</h1>
+    </div>
+    <div class="clock-block">
+      <p id="clock-readout" aria-live="polite">--:--</p>
+      <p id="phase-label">—</p>
+    </div>
+    <div class="clock-controls">
+      <div class="speeds" role="group" aria-label="Clock speed">
+        <button type="button" id="speed-1" aria-pressed="true">1×</button>
+        <button type="button" id="speed-10" aria-pressed="false">10×</button>
+        <button type="button" id="speed-60" aria-pressed="false">60×</button>
+      </div>
+      <label class="scrub">Time
+        <input id="time-scrub" type="range" min="0" max="1439" value="540">
+      </label>
+      <button type="button" id="sync-now">Now</button>
+      <button type="button" id="day-tour">Day tour</button>
+      <button type="button" id="walk-toggle" aria-pressed="false">Walk</button>
+      <button type="button" id="move-toggle" aria-pressed="false">Move</button>
+      <button type="button" id="tool-toggle" aria-pressed="false">Tool</button>
+      <button type="button" id="fps-toggle" aria-pressed="false">FPS</button>
+    </div>
+  </header>
+
+  <p id="fallback-banner" class="banner" hidden></p>
+  <p id="office-status" class="status" role="status">Loading the office.</p>
+  <p id="interact-prompt" class="prompt" hidden></p>
+  <div id="perf-readout" hidden>FPS</div>
+  <div id="minimap" aria-label="Floor"></div>
+  <div id="tool-panel" hidden>
+    <p>Tool gun</p>
+    <div class="row">
+      <button type="button" data-spawn="mug">Mug</button>
+      <button type="button" data-spawn="plant">Plant</button>
+      <button type="button" data-spawn="lamp">Lamp</button>
+      <button type="button" data-spawn="papers">Papers</button>
+    </div>
+    <div class="row">
+      <button type="button" id="prop-duplicate">Duplicate</button>
+      <button type="button" id="prop-link">Link</button>
+      <button type="button" id="prop-delete">Delete</button>
+      <button type="button" id="prop-undo">Undo</button>
+    </div>
+  </div>
+  <div id="focus-ring" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="track" cx="60" cy="60" r="52"></circle>
+      <circle id="focus-arc" class="arc" cx="60" cy="60" r="52"></circle>
+    </svg>
+    <p><span id="focus-ring-label">Focus</span><br><span id="focus-ring-time">25:00</span></p>
+  </div>
+
+  <aside class="panel" aria-label="Office records">
+    <section>
+      <div class="row">
+        <h2>Crew</h2>
+        <span id="crew-duty" class="fine"></span>
+        <label>Seed <input id="seed-input" type="number" min="1" max="999999" value="1"></label>
+        <button type="button" id="replay-day">Replay today</button>
+      </div>
+      <ul id="agent-list"></ul>
+    </section>
+    <section>
+      <h2>Work board</h2>
+      <div id="work-board" class="board"></div>
+    </section>
+    <section id="record-editor">
+      <h2 id="editor-title">Record</h2>
+      <div id="editor-body"><p class="fine">Select an invoice, quote, or meeting.</p></div>
+    </section>
+    <section>
+      <h2>Payables</h2>
+      <div id="payables-ledger"></div>
+    </section>
+    <section>
+      <h2>Stats wall</h2>
+      <div id="stats-wall"></div>
+      <div class="row">
+        <button type="button" id="start-break">5 minute break</button>
+        <button type="button" id="start-long-break">15 minute break</button>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Rooms</h2>
+        <span id="room-count" class="fine"></span>
+      </div>
+      <div id="room-list"></div>
+    </section>
+    <section>
+      <h2>Proposals</h2>
+      <ul id="proposal-list"></ul>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Inbox</h2>
+        <label><input id="show-routine" type="checkbox"> Routine</label>
+      </div>
+      <div class="drops">
+        <div id="trash-zone" class="drop" tabindex="0">Trash</div>
+        <div id="copier-zone" class="drop" tabindex="0">Copy</div>
+        <div id="file-zone" class="drop" tabindex="0">File</div>
+        <button type="button" id="save-recipe">Save copy</button>
+        <button type="button" id="run-recipe">Run copy</button>
+      </div>
+      <div id="cabinet"></div>
+      <ul id="inbox-list"></ul>
+    </section>
+    <section>
+      <h2>Log</h2>
+      <ol id="activity-log" aria-live="polite"></ol>
+    </section>
+    <section>
+      <h2>Today</h2>
+      <p id="daily-summary">No daily summary yet.</p>
+      <p id="planner" class="fine"></p>
+      <p id="focus-readout"></p>
+    </section>
+    <details>
+      <summary>Quote, payables, files</summary>
+      <form id="quote-form">
+        <h3>Quote shell</h3>
+        <label>Piece length <input name="pieceLength" inputmode="decimal"></label>
+        <label>Usable length <input name="usableLength" inputmode="decimal"></label>
+        <label>Pieces needed <input name="piecesNeeded" inputmode="numeric"></label>
+        <label>Price per stock <input name="pricePerStock" inputmode="decimal"></label>
+        <label>Labor hours <input name="laborHours" inputmode="decimal"></label>
+        <label>Shop rate <input name="shopRate" inputmode="decimal"></label>
+        <label>Markup % <input name="markupPct" inputmode="decimal"></label>
+        <label>Margin % <input name="marginPct" inputmode="decimal"></label>
+        <button type="submit">Update quote</button>
+        <p id="quote-result"></p>
+      </form>
+      <form id="bill-form">
+        <h3>Vendor bill</h3>
+        <label>Label <input name="label" maxlength="80"></label>
+        <label>Amount <input name="amount" inputmode="decimal"></label>
+        <label>Due <input name="due" type="date"></label>
+        <label>Customer check <input name="expectedCheck" type="date"></label>
+        <button type="submit">Add bill</button>
+      </form>
+      <div class="row">
+        <button type="button" id="export-doc">Export</button>
+        <label class="file">Import <input id="import-doc" type="file" accept="application/json"></label>
+      </div>
+    </details>
+    <details>
+      <summary>View and speech</summary>
+      <label><input id="calm-mode" type="checkbox"> Calm mode</label>
+      <label><input id="view-2d" type="checkbox"> 2D floor</label>
+      <label><input id="speech-replies" type="checkbox" checked> Speak replies</label>
+      <label>Quality
+        <select id="quality">
+          <option value="high">High</option>
+          <option value="cinematic">Cinematic</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <label><input id="auto-continue" type="checkbox"> Auto-continue focus and breaks</label>
+      <label><input id="ambient" type="checkbox"> Office hum</label>
+      <label>Optional model endpoint
+        <input id="llm-endpoint" type="url" placeholder="https://… session only" autocomplete="off">
+      </label>
+      <button type="button" id="llm-send">Send this command to the endpoint</button>
+      <p class="fine">The endpoint is not saved. The office does not call it unless you press that button. No API key is stored.</p>
+    </details>
+  </aside>
+
+  <form id="command-bar" autocomplete="off">
+    <div class="chips">
+      <button type="button" data-command="Hey CF, new invoice from the template shape">Draft invoice</button>
+      <button type="button" data-command="Hey CF, start a new quote, empty, no sample numbers">Empty quote</button>
+      <button type="button" data-command="Hey CF, who is on duty">Who is on duty</button>
+      <button type="button" data-command="Hey CF, start a 25 minute focus">25 min focus</button>
+    </div>
+    <div class="ask">
+      <label class="grow" for="command-input">Hey CF</label>
+      <input id="command-input" name="command" placeholder="Hey CF, new invoice from the template shape">
+      <button type="button" id="talk-btn" aria-pressed="false">Hold to talk</button>
+      <button type="submit" id="command-send">Send</button>
+      <button type="button" id="feedback-open">Feedback</button>
+    </div>
+  </form>
+
+  <div id="toast" class="toast" hidden role="status">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <dialog id="feedback-dialog">
+    <form method="dialog" id="feedback-form">
+      <h2>Feedback for this spot</h2>
+      <p id="feedback-spot"></p>
+      <p id="feedback-capture"></p>
+      <div id="shot-wrap">
+        <img id="shot" alt="Screenshot of the office view">
+        <div id="shot-box" hidden></div>
+      </div>
+      <label for="feedback-text">What should change</label>
+      <textarea id="feedback-text" rows="3"></textarea>
+      <p id="feedback-proposal" class="fine"></p>
+      <div class="row">
+        <button type="button" id="feedback-talk">Hold to talk</button>
+        <button type="submit" value="save">Save note</button>
+        <button type="button" id="feedback-reply">Push back</button>
+        <button type="button" id="feedback-accept">Accept</button>
+        <button type="button" id="feedback-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button type="button" id="confirm-yes">Delete</button>
+        <button type="button" id="confirm-no">Keep</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

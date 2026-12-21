@@ -36,6 +36,10 @@ Paused GitHub Actions workflows are in `archive/workflows/`. They do not run fro
 
 The public website still publishes the archived pages at the same URLs. The publish workflow builds those pages from `archive/`.
 
+## Focus workspace
+
+The personal office is a static page at [automation_200/mission_control/dist/focus-workspace/](automation_200/mission_control/dist/focus-workspace/README.md). It keeps its own browser records. It does not call the relay and it does not add commands to the allowlist.
+
 ## License
 
 MIT. Copyright (c) 2026 David Smith. See [LICENSE](LICENSE). Some archived third-party files, including the Dreamkiller emulator, keep their own notices.

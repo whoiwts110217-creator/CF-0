@@ -43,7 +43,8 @@ let socket, pending = new Map(), id = 0;
 
 async function debugTarget() {
   let portFileFound = false, httpReady = false;
-  for (let i = 0; i < 200; i++) {
+  // A slow runner can still be writing DevToolsActivePort after 20s while Chrome is alive.
+  for (let i = 0; i < 400; i++) {
     if (chromeSpawnCode !== "none" || chrome.exitCode !== null || chrome.signalCode !== null) break;
     try {
       // Chromium writes its chosen ephemeral CDP port to this profile file.
