@@ -11,6 +11,45 @@ Ship one working Caveman Focus office at `automation_200/mission_control/dist/fo
 - Unit tests and a Chromium smoke cover that loop.
 - This ledger names the verified commit, the evidence, and the next step.
 
+## Round 6 checklist
+
+Each line is one ask from the round-6 message. Status is split into implemented, tested, and still open. The floor commit is named at the end of this section once it is on the branch.
+
+1. **Every built room at the invoice room’s quality, and a hall between them.**
+   - Implemented. Quotes, Payables, Work Board, Meetings, Records, the break room, and Owner’s Bridge clone the same CC0 desk, chair, and bookcase, and they share the wood floor and plaster. Each has a window, a ceiling fixture, a plant, and a sign. The hall floor runs in front of those rooms, and each room has a door. Rooms 9 through 100 stay as doors. Walking into one, or picking it from the list, still loads that room’s crew file. Building a full CC0 interior for all 100 rooms was not done: it would instance the same meshes a hundred times on a software renderer that is already near 1 FPS.
+   - Tested. At 10:00, Quote Calculator shows wood floors, black desks, blue chairs, a bookcase, a window, and a ceiling light. The hall shot shows the door openings and the wood floors continuing from room to room.
+   - Still open. The other 92 rooms are doors, not furnished rooms. Wing monitors are flat screens, not the invoice room’s labeled monitors.
+2. **People visible while they are on duty.**
+   - Implemented. The default camera stands in the hall and looks through a wide south opening, so the desks sit in the frame instead of under the lens. Standing spots for the inbox, the door, and the whiteboard are in that view.
+   - Tested in headless Chromium at 1440×900. The panel and the picture:
+     - 06:35, invoice room: “2 on duty.” Witness and Steward are both in the frame.
+     - 10:00, invoice room: “6 on duty.” Keeper, Clerk, Auditor, Archivist, and Guide are in the open. Sentinel is at the right-hand desk, under the crew panel.
+     - 14:00, invoice room: “8 on duty.” Seven people are in the open floor. One is at the far right desk, behind the panel.
+     - 18:00, invoice room: “2 on duty.” Smith and Runner are both at the copier.
+     - 22:00, invoice room: “4 on duty.” Smith, Runner, Witness, and Steward are all in the frame.
+     - 10:00, Quote Calculator: “6 on duty.” Four are clearly in the open (Auditor, Clerk, Keeper, Guide). Archivist and Sentinel are at the back desks, partly behind the bookcase and the panel.
+   - Still open. The crew panel covers the right edge of a 1440-wide window, so the person at that desk is not fully in the picture. A wider window would show them.
+3. **Office life, and a day tour.**
+   - Implemented. The day still follows the task library, so arrivals, desk work, the copier, lunch, and the night handoff happen at the times in that plan. Day tour scrubs dawn, morning, the hall, the quote room in the afternoon, the break room in the evening, and the invoice room at night.
+   - Tested. At 18:00 Smith and Runner are at the copier on their lunch block. The Day tour button is in the clock bar.
+   - Still open. Routes are the library’s stations, not a hand-authored path for every person. The tour hops on a timer. It does not fly the camera on its own between hops.
+4. **Windows, lights, and glass.**
+   - Implemented. Each north window paints a sky, a sun or a moon, and building silhouettes from the time-of-day colors. Ceiling fixtures stay on. The glass is opaque enough that the painted exterior reads. Shadows are the existing soft shadows.
+   - Tested. Dawn windows are pale, 18:00 windows are orange, and 22:00 windows are dark with a light disc.
+   - Still open. The exterior is a painting on the glass, not a street you can walk into. Contact shadows are the renderer’s shadow map, not a separate ambient-occlusion pass in the default quality.
+5. **Tool gun and a spawned prop.**
+   - Implemented. Tool mode parents a gun model to the camera: a dark body and a green grip, in the lower left of the view. Spawn places a mug, plant, lamp, or papers in the foreground. The mug is a cylinder with a handle. Lamp and plant stay disabled until the stats wall unlocks them.
+   - Tested. The tool screenshot shows the gun in the lower left and a white mug on the floor in front of the copier. The status line read “Spawned a mug.” Plant and Lamp were disabled at level 1.
+   - Still open. The gun and the props are original meshes, not CC0 glTF. There is no group gizmo beyond the link.
+6. **XP, a timed planner, and copy-recipe steps.**
+   - Implemented. Level is 1 plus one step per three honest focus blocks. The lamp unlocks at level 2 and the plant at level 3, and the buttons disable until then. The Today planner lists the next block inside two hours, with a clock time. Saving a copy recipe appends a step. Running it copies each step’s latest active card, in order.
+   - Tested. Three unit tests cover the unlocks, the step order, and a planner line inside two hours. 29 unit tests passed.
+   - Still open. Nothing else unlocks. The planner is text, not a clock on the wall.
+7. **The phone-width failure on ba4ef95.**
+   - Implemented. `browser_smoke.mjs` waits 40 seconds for Chrome’s debug port instead of 20. That file is the learning-lab smoke. It does not load the focus workspace.
+   - Tested. On `ba4ef95b3d5e44321ccbfd0ede03bfb19471871a`, pull_request run [49483634614](https://github.com/whoiwts110217-creator/CF-0/actions/runs/49483634614) failed job `source-only-access-tests` at “Test learning lab at phone-width Chromium viewport” after about 20 seconds. The push run of the same workflow on the same commit, [49483627807](https://github.com/whoiwts110217-creator/CF-0/actions/runs/49483627807), succeeded. The failed step is Chrome not writing `DevToolsActivePort` before the wait ended. It is not a focus-workspace assertion. The focus-workspace smoke step was skipped because the learning-lab step failed first.
+   - Still open. The longer wait is in this branch. It has not been proven on a GitHub runner until the checks for this commit finish.
+
 ## Round 5 checklist
 
 Each line is one ask from the round-5 message. Status is split into implemented, tested, and still open.

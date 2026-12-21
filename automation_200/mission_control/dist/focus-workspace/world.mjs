@@ -33,8 +33,8 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb7d4f2);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.08, 180);
-  camera.position.set(0.8, 2.35, 4.7);
+  const camera = new THREE.PerspectiveCamera(68, 1, 0.08, 180);
+  camera.position.set(3.35, 2.02, 8.05);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const kit = await loadOfficeAssets().catch(() => null);
@@ -72,10 +72,10 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
   buildRoom(shell, true, filingPapers, kit);
   scene.add(shell);
   buildHallway(scene, 100);
-  buildWings(scene, name => textTexture(name, "", 512, 128, "#241c16", "#f6f1e7"));
+  buildWings(scene, kit, name => textTexture(name, "", 512, 128, "#241c16", "#f6f1e7"));
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(-0.2, 1.0, -0.5);
+  controls.target.set(0.55, 1.0, -0.35);
   controls.maxDistance = 22;
   controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.08;
@@ -267,9 +267,11 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
       scene.traverse(obj => {
         if (obj.isPointLight) obj.intensity = 8 + interior * 46;
         if (obj.name === "window-glass" && obj.material?.emissive) {
-          obj.material.color.setHex(light.window);
-          obj.material.emissive.setHex(light.window);
-          obj.material.emissiveIntensity = 0.15 + interior * 0.25;
+          obj.material.color.setHex(0xffffff);
+          obj.material.emissive.setHex(0xffffff);
+          obj.material.emissiveIntensity = 0.08;
+          obj.material.opacity = 0.94;
+          paintExterior(obj.material, light);
         }
       });
       renderer.toneMappingExposure = calm ? 1 : (cinematic ? light.exposure * 1.05 : light.exposure);
@@ -320,10 +322,15 @@ export async function mountOffice(canvas, { quality = "high", reducedMotion = fa
         }
       }
     },
+    focusHall() {
+      controls.target.set(16, 1.35, 7.3);
+      camera.position.set(2.4, 2.2, 10.5);
+      controls.update();
+    },
     focusRoom(slot) {
       roomX = slot * ROOM_PITCH;
-      controls.target.set(roomX - 0.2, 1.0, -0.5);
-      if (!walk) camera.position.set(roomX + 0.8, 2.35, 4.7);
+      controls.target.set(roomX + 0.55, 1.0, -0.35);
+      if (!walk) camera.position.set(roomX + 3.35, 2.02, 8.05);
       sun.shadow.camera.left = -14;
       sun.shadow.camera.right = 14;
       sun.shadow.camera.updateProjectionMatrix();
@@ -565,7 +572,7 @@ function buildHallway(scene, count) {
   scene.add(floor);
   for (let i = 0; i < count; i += 1) {
     const door = box(1.1, 2.15, 0.1, mat(0x4e3428, { roughness: 0.55 }));
-    door.position.set(i * ROOM_PITCH, 1.08, 6.2);
+    door.position.set(i * ROOM_PITCH - 5.2, 1.08, 6.12);
     door.userData.station = "door";
     door.userData.roomSlot = i;
     door.name = `door-${i}`;
@@ -589,7 +596,7 @@ function buildRoom(scene, detailed = true, filingPapers = [], kit = null) {
   const plant = mat(0x2f6b3c, { roughness: 0.8 });
   const pot = mat(0xb5523a, { roughness: 0.7 });
   const glassMat = new THREE.MeshStandardMaterial({
-    color: 0xd5e8f8, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.22,
+    color: 0xffffff, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.94,
     emissive: 0xd5e8f8, emissiveIntensity: 0.2,
   });
 
@@ -631,13 +638,48 @@ function buildRoom(scene, detailed = true, filingPapers = [], kit = null) {
   });
 }
 
+function paintExterior(material, light) {
+  if (!material.map) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 128;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    material.map = texture;
+    material.emissiveMap = texture;
+    material.userData.sky = canvas;
+  }
+  const canvas = material.userData.sky;
+  if (!canvas) return;
+  const g = canvas.getContext("2d");
+  const sky = `#${(light.sky >>> 0).toString(16).padStart(6, "0").slice(-6)}`;
+  const glow = `#${(light.window >>> 0).toString(16).padStart(6, "0").slice(-6)}`;
+  const wash = g.createLinearGradient(0, 0, 0, canvas.height);
+  wash.addColorStop(0, sky);
+  wash.addColorStop(0.58, glow);
+  wash.addColorStop(0.58, "#314033");
+  wash.addColorStop(1, "#1d2824");
+  g.fillStyle = wash;
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.fillStyle = light.sunIntensity > 0.35 ? "#ffe7a8" : "#d5deea";
+  g.beginPath();
+  g.arc(48 + ((light.azimuth || 0) % 4) * 40, light.elevation > 0.25 ? 34 : 68, 12, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#243028";
+  for (const [x, h, w] of [[8, 46, 34], [58, 62, 22], [96, 40, 48], [160, 70, 18], [196, 48, 40]]) {
+    g.fillRect(x, 128 - h, w, h);
+  }
+  material.map.needsUpdate = true;
+  if (material.emissiveMap) material.emissiveMap.needsUpdate = true;
+}
+
 function addSolidWalls(scene, plaster) {
-  const southL = box(7.2, ROOM.height, 0.16, plaster);
-  southL.position.set(-4.4, ROOM.height / 2, 6);
-  const southR = box(7.2, ROOM.height, 0.16, plaster);
-  southR.position.set(4.4, ROOM.height / 2, 6);
-  const lintel = box(1.6, 0.95, 0.16, plaster);
-  lintel.position.set(0, 2.67, 6);
+  const southL = box(1.3, ROOM.height, 0.16, plaster);
+  southL.position.set(-7.35, ROOM.height / 2, 6);
+  const southR = box(1.3, ROOM.height, 0.16, plaster);
+  southR.position.set(7.35, ROOM.height / 2, 6);
+  const lintel = box(13.4, 0.42, 0.16, plaster);
+  lintel.position.set(0, 2.94, 6);
   const west = box(0.16, ROOM.height, 12.2, plaster);
   west.position.set(-8, ROOM.height / 2, 0);
   const east = box(0.16, ROOM.height, 12.2, plaster);
@@ -1112,7 +1154,8 @@ function paintBoard(text) {
 
 function makeGun() {
   const group = new THREE.Group();
-  group.position.set(0.35, -0.28, -0.7);
+  group.position.set(0.28, -0.06, -0.95);
+  group.scale.setScalar(2.8);
   const body = new THREE.Mesh(
     new THREE.BoxGeometry(0.08, 0.08, 0.28),
     new THREE.MeshStandardMaterial({ color: 0x2a3138, metalness: 0.4, roughness: 0.45 }),
@@ -1135,18 +1178,22 @@ function propMesh(kind) {
     leaf.position.y = 0.22;
     group.add(pot, leaf);
   } else if (kind === "lamp") {
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.32, 8), new THREE.MeshStandardMaterial({ color: 0x222, metalness: 0.6, roughness: 0.4 }));
-    stem.position.y = 0.16;
-    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.1, 10), new THREE.MeshStandardMaterial({ color: 0xfff1d2, emissive: 0xffe1b0, emissiveIntensity: 0.8 }));
-    shade.position.y = 0.36;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 8), new THREE.MeshStandardMaterial({ color: 0x222, metalness: 0.6, roughness: 0.4 }));
+    stem.position.y = 0.28;
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0xfff1d2, emissive: 0xffe1b0, emissiveIntensity: 0.9 }));
+    shade.position.y = 0.6;
     group.add(stem, shade);
   } else if (kind === "papers") {
     const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.01, 0.2), new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.8 }));
     sheet.position.y = 0.01;
     group.add(sheet);
   } else {
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.08, 12), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 }));
-    mug.position.y = 0.04;
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.4, 20), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.35 }));
+    mug.position.y = 0.2;
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 14), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.35 }));
+    handle.position.set(0.18, 0.14, 0);
+    handle.rotation.y = Math.PI / 2;
+    group.add(handle);
     group.add(mug);
   }
   group.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = true; mesh.receiveShadow = true; } });

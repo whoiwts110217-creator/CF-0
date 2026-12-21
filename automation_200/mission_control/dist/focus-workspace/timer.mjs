@@ -4,6 +4,25 @@ import { dayKeyFromDate } from "./clock.mjs";
 
 export const HONEST_MIN_MS = 60 * 1000;
 
+export function appendRecipeStep(recipes, kind) {
+  const steps = Array.isArray(recipes?.[0]?.steps) ? recipes[0].steps.slice() : [];
+  if (kind) steps.push({ kind: String(kind) });
+  return [{ steps: steps.slice(-8) }];
+}
+
+export function progressFromHonest(honest) {
+  const count = Math.max(0, Number(honest) || 0);
+  const level = 1 + Math.floor(count / 3);
+  return {
+    level,
+    xp: count * 10,
+    unlocks: {
+      lamp: level >= 2,
+      plant: level >= 3,
+    },
+  };
+}
+
 function shiftDayKey(key, delta) {
   const [year, month, day] = String(key || "").split("-").map(Number);
   const date = new Date(year, (month || 1) - 1, day || 1);

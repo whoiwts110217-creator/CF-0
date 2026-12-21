@@ -8,10 +8,10 @@ import { duplicateItem, emptyDocument, HARD_DELETE_MS, softDelete, sweepTrash, u
 import { summarizeBills, floatStatus } from "../dist/focus-workspace/payables.mjs";
 import { quoteFromInputs } from "../dist/focus-workspace/quote.mjs";
 import { bestUtterance, indexUtterances, routeCommand, stripWake } from "../dist/focus-workspace/router.mjs";
-import { blockAt, buildDayPlan, insertInterrupt, isOnDuty } from "../dist/focus-workspace/schedule.mjs";
+import { blockAt, buildDayPlan, insertInterrupt, isOnDuty, upcomingAgenda } from "../dist/focus-workspace/schedule.mjs";
 import { createOffice } from "../dist/focus-workspace/sim.mjs";
 import { createMemoryDriver, defaultSettings, loadDocument, readSettings, saveDocument, writeSettings, SETTINGS_KEY } from "../dist/focus-workspace/storage.mjs";
-import { elapsedMs, pauseFocus, startFocus, streakFromHistory } from "../dist/focus-workspace/timer.mjs";
+import { appendRecipeStep, elapsedMs, pauseFocus, progressFromHonest, startFocus, streakFromHistory } from "../dist/focus-workspace/timer.mjs";
 
 const root = new URL("../dist/focus-workspace/data/", import.meta.url);
 const library = JSON.parse(readFileSync(new URL("task-library.json", root), "utf8")).tasks;
@@ -325,12 +325,12 @@ test("a saved desk, copier, or cabinet pose moves the standing spot", () => {
   assert.notEqual(movedDesk.x, desk.x);
   const copier = stationPosition("copier", 0);
   const movedCopier = placedStation("copier", 0, { copier: { x: 0, z: 0, rot: 0 } });
-  assert.equal(movedCopier.x, copier.x - 5.55);
-  assert.equal(movedCopier.z, copier.z - 4.35);
+  assert.equal(movedCopier.x, copier.x - 1.8);
+  assert.equal(movedCopier.z, copier.z - 3.15);
   const filing = stationPosition("filing", 1);
   const movedFiling = placedStation("filing", 1, { filing: { x: -1, z: 2, rot: 0.2 } });
-  assert.equal(movedFiling.x, -1 + filing.x - 7.15);
-  assert.equal(movedFiling.z, 2 + filing.z - 0.35);
+  assert.ok(Math.abs(movedFiling.x - (-1 + filing.x + 3.4)) < 1e-9);
+  assert.ok(Math.abs(movedFiling.z - (2 + filing.z - 3.05)) < 1e-9);
   assert.deepEqual(placedStation("inbox", 0, { "desk-0": { x: 1, z: 1, rot: 0 } }), stationPosition("inbox", 0));
   assert.deepEqual(placedStation("desk", 0, {}), desk);
 });
@@ -385,6 +385,29 @@ test("the workspace page is static and self-contained", () => {
   assert.match(home, /href="\.\/focus-workspace\/"/);
   assert.doesNotMatch(html, /cdn\.|unpkg|jsdelivr|skypack/i);
   assert.doesNotMatch(html, /Unpacking|GameBoy/i);
+});
+
+test("honest focus unlocks the lamp, then the plant", () => {
+  assert.deepEqual(progressFromHonest(0).unlocks, { lamp: false, plant: false });
+  assert.equal(progressFromHonest(2).level, 1);
+  assert.equal(progressFromHonest(3).unlocks.lamp, true);
+  assert.equal(progressFromHonest(6).unlocks.plant, true);
+  assert.equal(progressFromHonest(6).xp, 60);
+});
+
+test("a copy recipe keeps the steps in order", () => {
+  const first = appendRecipeStep([], "invoice");
+  const second = appendRecipeStep(first, "quote");
+  assert.deepEqual(second[0].steps, [{ kind: "invoice" }, { kind: "quote" }]);
+});
+
+test("the planner lists the next block inside two hours", () => {
+  const plan = buildDayPlan({ agents, library, dayKey: "2026-06-15", seed: 7 });
+  const day = agents.find(agent => agent.shift === "day");
+  const lines = upcomingAgenda(plan, [day], 8 * 60, 120);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], new RegExp(day.name.split(" ").slice(-1)[0]));
+  assert.equal(upcomingAgenda(plan, [day], 20 * 60, 120).length, 0);
 });
 
 test("rejected settings are not overwritten", () => {

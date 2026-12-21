@@ -57,6 +57,21 @@ export function isOnDuty(shift, minute) {
   return (WINDOWS[shift] || []).some(([a, b]) => m >= a && m < b);
 }
 
+export function upcomingAgenda(plan, agents, minute, span = 120) {
+  const now = ((Number(minute) % 1440) + 1440) % 1440;
+  const lines = [];
+  for (const agent of agents || []) {
+    const blocks = plan?.plans?.[agent.id]?.blocks || [];
+    const next = blocks.find(block => block.end > now && block.start < now + span);
+    if (!next) continue;
+    const hh = String(Math.floor(next.start / 60)).padStart(2, "0");
+    const mm = String(next.start % 60).padStart(2, "0");
+    const who = String(agent.name || "").split(" ").slice(-1)[0] || "Crew";
+    lines.push(`${hh}:${mm} ${who} · ${next.title}`);
+  }
+  return lines.slice(0, 6);
+}
+
 export function blockAt(blocks, minute) {
   const m = norm(minute);
   return (blocks || []).find(block => m >= block.start && m < block.end) || null;

@@ -2,7 +2,8 @@ import { floorPercent, placedStation, STATIONS } from "./layout.mjs";
 import { createLlm } from "./llm.mjs";
 import { createOffice } from "./sim.mjs";
 import { createIdbDriver, createMemoryDriver, exportPayload, loadDocument, readSettings, saveDocument, writeSettings } from "./storage.mjs";
-import { elapsedMs, streakFromHistory } from "./timer.mjs";
+import { upcomingAgenda } from "./schedule.mjs";
+import { appendRecipeStep, elapsedMs, progressFromHonest, streakFromHistory } from "./timer.mjs";
 import { createVoice, speak } from "./voice.mjs";
 
 const $ = id => document.getElementById(id);
@@ -303,6 +304,7 @@ function bind() {
   $("prop-undo").onclick = () => undoProp();
   $("save-recipe").onclick = () => saveRecipe();
   $("run-recipe").onclick = () => runRecipe();
+  $("day-tour").onclick = () => startDayTour();
   $("move-toggle").onclick = () => {
     const on = document.body.dataset.move !== "true";
     document.body.dataset.move = on ? "true" : "false";
@@ -586,10 +588,13 @@ function paint(force) {
   const duty = crew.filter(agent => agent.onDuty);
   const planner = $("planner");
   if (planner) {
-    planner.textContent = duty.length
-      ? duty.slice(0, 4).map(agent => `${agent.name.split(" ").slice(-1)} · ${agent.task}`).join("\n")
-      : "Nobody from this room is on shift this hour.";
+    const lines = upcomingAgenda(office.plan(), duty, snap.minute, 120);
+    planner.textContent = lines.length
+      ? lines.join("\n")
+      : "Nobody from this room is on shift in the next two hours.";
   }
+  paintUnlocks();
+  document.body.dataset.duty = String(duty.length);
   const agentSig = crew.map(agent => `${agent.id}:${agent.status}:${agent.task}:${agent.lifecycle}:${agent.station}`).join("|")
     + JSON.stringify(settings.preferences.furniture || {});
   if (agentSig !== lastAgents || force) {
@@ -850,9 +855,8 @@ function paintStats(dayKey) {
   const head = document.createElement("p");
   head.className = "fine";
   head.id = "streak-readout";
-  const honest = doc.honestCompletions || 0;
-  const level = 1 + Math.floor(honest / 3);
-  head.textContent = `Level ${level}. ${honest * 10} XP. Current streak: ${streak.current} day(s). Best streak: ${streak.best}. Honest focus blocks: ${honest}. A break does not add to either.`;
+  const progress = progressFromHonest(doc.honestCompletions || 0);
+  head.textContent = `Level ${progress.level}. ${progress.xp} XP. Lamp ${progress.unlocks.lamp ? "unlocked" : "locks until level 2"}. Plant ${progress.unlocks.plant ? "unlocked" : "locks until level 3"}. Current streak: ${streak.current} day(s). Best streak: ${streak.best}. Honest focus blocks: ${progress.xp / 10}. A break does not add to either.`;
   host.append(head);
   for (const [day, count] of days) {
     const row = document.createElement("div");
@@ -1009,7 +1013,7 @@ function rememberProps() {
 
 function spawnProp(kind) {
   rememberProps();
-  const prop = { id: `prop-${Date.now().toString(36)}`, kind, x: 0.4, z: 1.4, rot: 0, link: "" };
+  const prop = { id: `prop-${Date.now().toString(36)}`, kind, x: 0.15, z: 2.55, rot: 0.6, link: "" };
   office.document().props.push(prop);
   world?.spawnProp(prop);
   heldProp = prop.id;
@@ -1064,17 +1068,65 @@ function undoProp() {
 function saveRecipe() {
   const item = office.document().items.find(row => row.id === selectedId && row.status === "active");
   if (!item) { setStatus("Select a card before saving a copy recipe."); return; }
-  office.document().copyRecipes = [{ kind: item.kind, label: item.kind }];
+  office.document().copyRecipes = appendRecipeStep(office.document().copyRecipes, item.kind);
   persist();
-  setStatus(`Saved a ${item.kind} copy recipe on this device.`);
+  const count = office.document().copyRecipes[0].steps.length;
+  setStatus(`Recipe step ${count}: copy a ${item.kind}.`);
 }
 
 function runRecipe() {
-  const recipe = office.document().copyRecipes?.[0];
-  if (!recipe) { setStatus("No copy recipe yet."); return; }
-  const item = [...office.document().items].reverse().find(row => row.kind === recipe.kind && row.status === "active");
-  if (!item) { setStatus(`No active ${recipe.kind} to copy.`); return; }
-  voidCopy(item.id);
+  const steps = office.document().copyRecipes?.[0]?.steps || [];
+  if (!steps.length) { setStatus("No copy recipe yet."); return; }
+  let copied = 0;
+  for (const step of steps) {
+    const item = [...office.document().items].reverse().find(row => row.kind === step.kind && row.status === "active");
+    if (!item) continue;
+    voidCopy(item.id);
+    copied += 1;
+  }
+  setStatus(copied ? `Copied ${copied} recipe step${copied === 1 ? "" : "s"}.` : "No active cards match this recipe.");
+}
+
+function paintUnlocks() {
+  const progress = progressFromHonest(office?.document()?.honestCompletions || 0);
+  for (const button of document.querySelectorAll("[data-spawn]")) {
+    const kind = button.dataset.spawn;
+    const locked = Object.hasOwn(progress.unlocks, kind) && !progress.unlocks[kind];
+    button.disabled = locked;
+    button.title = locked ? `Unlocks at level ${kind === "lamp" ? 2 : 3}` : "";
+  }
+}
+
+let tourTimer = 0;
+function startDayTour() {
+  const stops = [
+    { minute: 395, room: 0 },
+    { minute: 600, room: 0 },
+    { minute: 700, hall: true },
+    { minute: 840, room: 2 },
+    { minute: 1080, room: 6 },
+    { minute: 1320, room: 0 },
+  ];
+  let step = 0;
+  clearInterval(tourTimer);
+  const hop = () => {
+    const stop = stops[step];
+    office.scrubToMinute(stop.minute);
+    if (stop.hall) world?.focusHall();
+    else {
+      const room = building.rooms[stop.room];
+      if (room) void chooseRoom(room);
+    }
+    paint(true);
+    step += 1;
+    if (step >= stops.length) {
+      clearInterval(tourTimer);
+      setStatus("Day tour finished.");
+    }
+  };
+  hop();
+  tourTimer = setInterval(hop, 2400);
+  setStatus("Day tour. Dawn, morning, afternoon, evening, night.");
 }
 
 function stationPoint(agent) {

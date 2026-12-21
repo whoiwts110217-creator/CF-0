@@ -13,9 +13,9 @@ export const STATIONS = {
   inbox: { x: -6.2, z: 4.2, label: "Inbox" },
   whiteboard: { x: -7.55, z: -0.3, label: "Whiteboard" },
   phone: { x: 0.1, z: -4.55, label: "Phone" },
-  copier: { x: 5.55, z: 4.35, label: "Photocopier" },
-  trash: { x: 4.05, z: 4.5, label: "Trash" },
-  filing: { x: 7.15, z: 0.35, label: "Filing cabinet" },
+  copier: { x: 1.8, z: 3.15, label: "Photocopier" },
+  trash: { x: 3.3, z: 3.15, label: "Trash" },
+  filing: { x: -3.4, z: 3.05, label: "Filing cabinet" },
   fridge: { x: 6.65, z: -4.5, label: "Fridge" },
   microwave: { x: 5.05, z: -4.5, label: "Microwave" },
   feedback: { x: -4.55, z: 4.65, label: "Feedback box" },
@@ -28,11 +28,9 @@ export function stationPosition(station, index = 0) {
     return { x: desk.x, z: desk.z + 0.78 };
   }
   const base = STATIONS[station] || STATIONS.inbox;
-  if (station === "whiteboard") {
-    return { x: -6.85, z: -2.15 + (index % 6) * 0.72 };
-  }
-  if (station === "inbox") return { x: -1.6, z: 2.15 };
-  if (station === "entrance") return { x: -1.4 + (index % 5) * 0.7, z: 2.7 };
+  if (station === "inbox") return { x: -0.4 + (index % 3) * 0.7, z: 2.35 };
+  if (station === "entrance") return { x: -1.2 + (index % 4) * 0.8, z: 2.15 };
+  if (station === "whiteboard") return { x: -2.2 + (index % 4) * 0.85, z: -1.45 };
   const col = index % 3;
   return { x: base.x + (col - 1) * 0.38, z: base.z + Math.floor(index / 3) * 0.32 };
 }
